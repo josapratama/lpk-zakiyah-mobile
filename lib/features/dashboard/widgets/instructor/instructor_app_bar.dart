@@ -18,7 +18,7 @@ class InstructorAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       title: const Text('Instructor Dashboard'),
-      backgroundColor: Colors.teal,
+      backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       elevation: 0,
       actions: [
         IconButton(

@@ -121,7 +121,10 @@ class InstructorDrawer extends StatelessWidget {
     return DrawerHeader(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [Colors.teal, Colors.tealAccent],
+          colors: [
+            Color.fromARGB(255, 130, 160, 130),
+            Color.fromARGB(255, 100, 140, 100),
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -133,7 +136,11 @@ class InstructorDrawer extends StatelessWidget {
           const CircleAvatar(
             radius: 30,
             backgroundColor: Colors.white,
-            child: Icon(Icons.school, size: 35, color: Colors.teal),
+            child: Icon(
+              Icons.school,
+              size: 35,
+              color: Color.fromARGB(255, 130, 160, 130),
+            ),
           ),
           const SizedBox(height: 10),
           Text(

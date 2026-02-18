@@ -71,6 +71,8 @@ class RouteGuardService {
       // Route based on role
       if (userData.isAdmin) {
         return '/admin/dashboard';
+      } else if (userData.isInstructor) {
+        return '/instructor/dashboard';
       } else {
         return '/user/dashboard';
       }

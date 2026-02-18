@@ -12,7 +12,10 @@ class InstructorWelcomeSection extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Colors.teal, Colors.tealAccent],
+          colors: [
+            Color.fromARGB(255, 130, 160, 130),
+            Color.fromARGB(255, 100, 140, 100),
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -28,7 +31,7 @@ class InstructorWelcomeSection extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Colors.teal,
+                color: Color.fromARGB(255, 130, 160, 130),
               ),
             ),
           ),
