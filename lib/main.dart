@@ -12,6 +12,7 @@ import 'core/providers/language_provider.dart';
 import 'features/auth/screens/intro_screen.dart';
 import 'features/auth/screens/login_page.dart';
 import 'features/auth/screens/register_page.dart';
+import 'features/auth/screens/forgot_password_page.dart';
 import 'features/auth/screens/pending_approval_page.dart';
 
 // Features - Dashboard
@@ -78,6 +79,7 @@ class MyApp extends StatelessWidget {
         AppRoutes.intro: (context) => IntroScreen(),
         AppRoutes.login: (context) => const LoginPage(),
         '/register': (context) => const RegisterPage(),
+        '/forgot-password': (context) => const ForgotPasswordPage(),
         '/pending-approval': (context) => const PendingApprovalPage(),
         '/admin-setup': (context) =>
             const AdminSetupPage(), // 🔧 Setup admin pertama
