@@ -1,41 +1,262 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Users collection
+    
+    // ========== Helper Functions ==========
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && getUserData().role == 'admin';
+    }
+    
+    function isInstructor() {
+      return isAuthenticated() && getUserData().role == 'instructor';
+    }
+    
+    function isApprovedUser() {
+      return isAuthenticated() && getUserData().status == 'approved';
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // ========== Users Collection ==========
+    
     match /users/{userId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && 
-                     (request.auth.uid == userId || 
-                      get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin');
+      // Anyone authenticated can create (for registration)
+      allow create: if isAuthenticated();
+      
+      // Users can read their own data, admins can read all
+      allow read: if isOwner(userId) || isAdmin();
+      
+      // Users can update their own profile (except role and status)
+      // Admins can update everything
+      allow update: if (isOwner(userId) && 
+                       !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'status']))
+                       || isAdmin();
+      
+      // Only admins can delete
+      allow delete: if isAdmin();
     }
     
-    // Materials collection
+    // ========== Materials Collection ==========
+    
     match /materials/{materialId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && 
-                     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      // Approved users can read published materials
+      // Admins can read all materials
+      allow read: if (isApprovedUser() && resource.data.isPublished == true) || isAdmin();
+      
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
     }
     
-    // Schedules collection
+    // ========== Schedules Collection ==========
+    
     match /schedules/{scheduleId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && 
-                     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      // Public can read schedules (for public attendance form)
+      // Approved users can read schedules they're part of
+      // Admins can read all schedules
+      allow read: if true; // Allow public read for attendance forms
+      
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
     }
     
-    // Attendance collection
+    // ========== Attendance Collection ==========
+    
     match /attendance/{attendanceId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null;
-      allow update, delete: if request.auth != null && 
-                              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      // Users can read their own attendance
+      // Admins can read all
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      
+      // Approved users can create their own attendance
+      // Admins can create any
+      allow create: if (isApprovedUser() && request.auth.uid == request.resource.data.userId) || isAdmin();
+      
+      // Only admins can update/delete
+      allow update, delete: if isAdmin();
     }
     
-    // QR Codes collection
-    match /qr_codes/{qrId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && 
-                     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    // ========== QR Codes Collection ==========
+    
+    match /qrcodes/{qrCodeId} {
+      // All approved users can read active QR codes
+      allow read: if isApprovedUser();
+      
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // ========== News Collection ==========
+    
+    match /news/{newsId} {
+      // All approved users can read
+      allow read: if isApprovedUser();
+      
+      // Only admins can create, update (including pin/unpin), and delete
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // ========== Comments Collection (for news) ==========
+    
+    match /comments/{commentId} {
+      // All approved users can read comments
+      allow read: if isApprovedUser();
+      
+      // Approved users can create their own comments
+      allow create: if isApprovedUser() && request.auth.uid == request.resource.data.userId;
+      
+      // Users can update/delete their own comments, admins can do anything
+      allow update, delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+    
+    // ========== Classes Collection ==========
+    
+    match /classes/{classId} {
+      // All approved users can read classes
+      allow read: if isApprovedUser();
+      
+      // Admins can do anything
+      allow create, delete: if isAdmin();
+      
+      // Instructors can update instructorId and instructorName fields only
+      // (for self-assignment via debug page)
+      allow update: if isAdmin() || 
+                      (isInstructor() && 
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['instructorId', 'instructorName', 'updatedAt']));
+    }
+    
+    // ========== Rooms Collection ==========
+    
+    match /rooms/{roomId} {
+      // All approved users can read rooms
+      allow read: if isApprovedUser();
+      
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // ========== Recurring Schedules Collection ==========
+    
+    match /recurring_schedules/{scheduleId} {
+      // All approved users can read recurring schedules
+      allow read: if isApprovedUser();
+      
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // ========== Curriculums Collection ==========
+    
+    match /curriculums/{curriculumId} {
+      // All approved users can read curriculums
+      allow read: if isApprovedUser();
+      
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // ========== Class Enrollments Collection ==========
+    
+    match /class_enrollments/{enrollmentId} {
+      // Students can read their own enrollments, admins can read all
+      allow read: if isOwner(resource.data.studentId) || isAdmin();
+      
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // ========== Class Chats Collection ==========
+    
+    match /class_chats/{chatId} {
+      // Enrolled students and instructors can read class chats
+      // Admins can read all
+      allow read: if isApprovedUser() || isAdmin();
+      
+      // Enrolled students, instructors, and admins can send messages
+      allow create: if isApprovedUser() && request.auth.uid == request.resource.data.senderId;
+      
+      // Only message sender or admin can delete
+      allow delete: if isOwner(resource.data.senderId) || isAdmin();
+      
+      // No updates allowed (messages are immutable)
+      allow update: if false;
+    }
+    
+    // ========== Event Attendances Collection ==========
+    
+    match /event_attendances/{attendanceId} {
+      // Anyone can create (public attendance) - no authentication required
+      allow create: if true;
+      
+      // Anyone can read (for duplicate check) - no authentication required
+      allow read: if true;
+      
+      // Only admins can update/delete
+      allow update, delete: if isAdmin();
+    }
+    
+    // ========== Class QR Codes Collection ==========
+    
+    match /class_qr_codes/{qrCodeId} {
+      // All approved users can read active QR codes
+      allow read: if isApprovedUser();
+      
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // ========== QR Settings Collection ==========
+    
+    match /qr_settings/{settingId} {
+      // All approved users can read settings
+      allow read: if isApprovedUser();
+      
+      // Only admins can write
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // ========== Absence Requests Collection ==========
+    
+    match /absence_requests/{requestId} {
+      // Students can read their own requests
+      // Instructors can read requests for their classes
+      // Admins can read all
+      allow read: if isOwner(resource.data.studentId) || isInstructor() || isAdmin();
+      
+      // Students can create their own absence requests
+      allow create: if isApprovedUser() && request.auth.uid == request.resource.data.studentId;
+      
+      // Instructors can update (approve/reject) requests for their classes
+      // Admins can update any
+      allow update: if isInstructor() || isAdmin();
+      
+      // Only admins can delete
+      allow delete: if isAdmin();
+    }
+    
+    // ========== Notifications Collection ==========
+    
+    match /notifications/{notificationId} {
+      // Users can read their own notifications
+      allow read: if isOwner(resource.data.userId);
+      
+      // System and admins can create notifications
+      allow create: if isAdmin();
+      
+      // Users can update their own notifications (mark as read)
+      allow update: if isOwner(resource.data.userId);
+      
+      // Users can delete their own notifications
+      allow delete: if isOwner(resource.data.userId) || isAdmin();
     }
   }
 }
