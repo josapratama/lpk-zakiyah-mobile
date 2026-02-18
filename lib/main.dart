@@ -5,8 +5,7 @@ import 'firebase_options.dart';
 
 // Core
 import 'core/routes/app_routes.dart';
-import 'core/services/auth/auth_service.dart';
-import 'core/services/auth/route_guard_service.dart';
+import 'core/services/services_exports.dart';
 import 'core/providers/language_provider.dart';
 
 // Features - Auth
@@ -16,20 +15,10 @@ import 'features/auth/screens/register_page.dart';
 import 'features/auth/screens/pending_approval_page.dart';
 
 // Features - Dashboard
-import 'features/dashboard/screens/main_wrapper.dart';
-import 'features/dashboard/screens/admin/admin_dashboard_page.dart';
-import 'features/dashboard/screens/instructor/instructor_dashboard_page.dart';
+import 'features/dashboard/dashboard_exports.dart';
 
 // Features - Admin
-import 'features/admin/screens/user_management/user_management_page.dart';
-import 'features/admin/screens/material_management/material_management_page.dart';
-import 'features/admin/screens/schedule_management/event_schedule_management_page.dart';
-import 'features/admin/screens/user_management/admin_setup_page.dart';
-import 'features/admin/screens/reports/attendance_report_page.dart';
-import 'features/admin/screens/class_management/class_management_page.dart';
-import 'features/admin/screens/room_management/room_management_page.dart';
-import 'features/admin/screens/schedule_management/recurring_schedule_management_page.dart';
-import 'features/admin/screens/news_management/news_management_page.dart';
+import 'features/admin/admin_exports.dart';
 
 // Features - Materials
 import 'features/materials/screens/user_materials_page.dart';
