@@ -176,6 +176,25 @@ class AttendanceService {
     });
   }
 
+  // Get attendance by specific date (for admin)
+  Stream<List<AttendanceModel>> getAttendanceByDate(DateTime date) {
+    return _attendanceCollection.snapshots().map((snapshot) {
+      // Get all and filter + sort in client side
+      final attendances = snapshot.docs
+          .map((doc) => AttendanceModel.fromFirestore(doc))
+          .where((attendance) {
+        return attendance.checkInTime.year == date.year &&
+            attendance.checkInTime.month == date.month &&
+            attendance.checkInTime.day == date.day;
+      }).toList();
+
+      // Sort by checkInTime ascending
+      attendances.sort((a, b) => a.checkInTime.compareTo(b.checkInTime));
+
+      return attendances;
+    });
+  }
+
   // Get attendance statistics
   Future<Map<String, dynamic>> getAttendanceStats(String userId) async {
     try {
