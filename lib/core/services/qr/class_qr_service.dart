@@ -115,18 +115,22 @@ class ClassQRService {
       final startOfDay = DateTime(date.year, date.month, date.day);
       final endOfDay = startOfDay.add(const Duration(days: 1));
 
+      // Query with minimal filters to avoid composite index
       final snapshot = await _qrCodesCollection
           .where('classId', isEqualTo: classId)
-          .where('classDate',
-              isGreaterThanOrEqualTo: Timestamp.fromDate(startOfDay))
-          .where('classDate', isLessThan: Timestamp.fromDate(endOfDay))
           .where('isActive', isEqualTo: true)
-          .limit(1)
           .get();
 
-      if (snapshot.docs.isEmpty) return null;
+      // Filter by date in client side
+      for (var doc in snapshot.docs) {
+        final qrCode = ClassQRCodeModel.fromFirestore(doc);
+        if (qrCode.classDate.isAfter(startOfDay) &&
+            qrCode.classDate.isBefore(endOfDay)) {
+          return qrCode;
+        }
+      }
 
-      return ClassQRCodeModel.fromFirestore(snapshot.docs.first);
+      return null;
     } catch (e) {
       throw Exception('Failed to get active QR code: $e');
     }
@@ -212,44 +216,56 @@ class ClassQRService {
       final settings = await getQRSettings();
       if (!settings.autoGenerate) return;
 
+      // Parse start and end times
+      final startTimeParts = schedule.startTime.split(':');
+      final startHour = int.parse(startTimeParts[0]);
+      final startMinute = int.parse(startTimeParts[1]);
+
+      final endTimeParts = schedule.endTime.split(':');
+      final endHour = int.parse(endTimeParts[0]);
+      final endMinute = int.parse(endTimeParts[1]);
+
       // Generate QR codes for each class session in the date range
       DateTime currentDate = startDate;
       while (currentDate.isBefore(endDate) ||
           currentDate.isAtSameMomentAs(endDate)) {
-        // Check if this day matches the schedule
-        if (_isDayMatch(currentDate, schedule.dayOfWeek)) {
-          // Check if QR code already exists for this date
-          final existing = await getActiveQRCodeForClass(
-            schedule.classId,
-            currentDate,
-          );
-
-          if (existing == null) {
-            // Create class session times for this date
-            final startTime = DateTime(
-              currentDate.year,
-              currentDate.month,
-              currentDate.day,
-              schedule.startTime.hour,
-              schedule.startTime.minute,
+        // Check if this day matches the schedule (weekday: 1=Monday, 7=Sunday)
+        if (schedule.daysOfWeek.contains(currentDate.weekday)) {
+          // Check if date is within schedule validity period
+          if (schedule.isValidForDate(currentDate)) {
+            // Check if QR code already exists for this date
+            final existing = await getActiveQRCodeForClass(
+              schedule.classId,
+              currentDate,
             );
 
-            final endTime = DateTime(
-              currentDate.year,
-              currentDate.month,
-              currentDate.day,
-              schedule.endTime.hour,
-              schedule.endTime.minute,
-            );
+            if (existing == null) {
+              // Create class session times for this date
+              final startTime = DateTime(
+                currentDate.year,
+                currentDate.month,
+                currentDate.day,
+                startHour,
+                startMinute,
+              );
 
-            // Generate QR code
-            await generateQRCodeForClass(
-              classId: schedule.classId,
-              className: schedule.className,
-              classDate: currentDate,
-              startTime: startTime,
-              endTime: endTime,
-            );
+              final endTime = DateTime(
+                currentDate.year,
+                currentDate.month,
+                currentDate.day,
+                endHour,
+                endMinute,
+              );
+
+              // Generate QR code
+              await generateQRCodeForClass(
+                classId: schedule.classId,
+                className: schedule.className,
+                classDate: currentDate,
+                startTime: startTime,
+                endTime: endTime,
+              );
+            }
           }
         }
 
@@ -258,20 +274,6 @@ class ClassQRService {
     } catch (e) {
       throw Exception('Failed to auto-generate QR codes: $e');
     }
-  }
-
-  // Helper to check if date matches day of week
-  bool _isDayMatch(DateTime date, String dayOfWeek) {
-    final dayNames = [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday'
-    ];
-    return dayNames[date.weekday - 1] == dayOfWeek;
   }
 
   // Clean up expired QR codes (can be run periodically)
@@ -290,8 +292,6 @@ class ClassQRService {
       throw Exception('Failed to cleanup expired QR codes: $e');
     }
   }
-}
-
 
   // Generate QR codes for next N weeks for a recurring schedule
   Future<void> generateQRCodesForNextWeeks(

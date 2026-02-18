@@ -27,8 +27,9 @@ class AbsenceRequestService {
       // Upload proof image if provided
       if (proofImage != null) {
         imageUrl = await _storageService.uploadFile(
-          proofImage,
-          'absence_proofs/$studentId/${DateTime.now().millisecondsSinceEpoch}',
+          file: proofImage,
+          path:
+              'absence_proofs/$studentId/${DateTime.now().millisecondsSinceEpoch}',
         );
       }
 
@@ -73,14 +74,22 @@ class AbsenceRequestService {
       return Stream.value([]);
     }
 
+    // Query without orderBy to avoid composite index requirement
+    // We'll sort in client side
     return _absenceRequestsCollection
         .where('classId', whereIn: classIds)
         .where('status', isEqualTo: 'pending')
-        .orderBy('createdAt', descending: true)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => AbsenceRequestModel.fromFirestore(doc))
-            .toList());
+        .map((snapshot) {
+      final requests = snapshot.docs
+          .map((doc) => AbsenceRequestModel.fromFirestore(doc))
+          .toList();
+
+      // Sort by createdAt descending in client side
+      requests.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
+      return requests;
+    });
   }
 
   // Get all absence requests for a class
@@ -189,7 +198,8 @@ class AbsenceRequestService {
       int rejected = 0;
 
       for (var doc in snapshot.docs) {
-        final status = doc.data()?['status'] ?? '';
+        final data = doc.data() as Map<String, dynamic>?;
+        final status = data?['status'] ?? '';
         if (status == 'pending') pending++;
         if (status == 'approved') approved++;
         if (status == 'rejected') rejected++;
