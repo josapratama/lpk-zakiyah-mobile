@@ -12,7 +12,6 @@ import 'core/providers/language_provider.dart';
 // Features - Auth
 import 'features/auth/screens/intro_screen.dart';
 import 'features/auth/screens/login_page.dart';
-import 'features/auth/screens/sign_in_screen.dart';
 import 'features/auth/screens/register_page.dart';
 import 'features/auth/screens/pending_approval_page.dart';
 
@@ -23,8 +22,13 @@ import 'features/dashboard/screens/admin_dashboard_page.dart';
 // Features - Admin
 import 'features/admin/screens/user_management_page.dart';
 import 'features/admin/screens/material_management_page.dart';
-import 'features/admin/screens/schedule_management_page.dart';
+import 'features/admin/screens/event_schedule_management_page.dart';
 import 'features/admin/screens/admin_setup_page.dart';
+import 'features/admin/screens/attendance_report_page.dart';
+import 'features/admin/screens/class_management_page.dart';
+import 'features/admin/screens/room_management_page.dart';
+import 'features/admin/screens/recurring_schedule_management_page.dart';
+import 'features/admin/screens/news_management_page.dart';
 
 // Features - Materials
 import 'features/materials/screens/user_materials_page.dart';
@@ -46,6 +50,9 @@ import 'features/settings/screens/admin_settings_page.dart'
 
 // Features - Chat
 import 'features/chat/screens/chat_bot_page.dart';
+
+// Features - Public
+import 'features/public/screens/public_event_attendance_form_page.dart';
 
 void main() async {
   // Ensure Flutter is initialized
@@ -80,7 +87,6 @@ class MyApp extends StatelessWidget {
         '/': (context) => const AuthChecker(),
         AppRoutes.intro: (context) => IntroScreen(),
         AppRoutes.login: (context) => const LoginPage(),
-        AppRoutes.signIn: (context) => SignInPage(),
         '/register': (context) => const RegisterPage(),
         '/pending-approval': (context) => const PendingApprovalPage(),
         '/admin-setup': (context) =>
@@ -89,9 +95,28 @@ class MyApp extends StatelessWidget {
         '/admin/dashboard': (context) => const AdminDashboardPage(),
         '/admin/users': (context) => const UserManagementPage(),
         '/admin/materials': (context) => const MaterialManagementPage(),
-        '/admin/schedules': (context) => const ScheduleManagementPage(),
+        '/admin/schedules': (context) => const EventScheduleManagementPage(),
+        '/admin/news': (context) => const NewsManagementPage(),
+        '/admin/attendance': (context) => const AttendanceReportPage(),
+        '/admin/classes': (context) => const ClassManagementPage(),
+        '/admin/rooms': (context) => const RoomManagementPage(),
+        '/admin/recurring-schedules': (context) =>
+            const RecurringScheduleManagementPage(),
         '/user/materials': (context) => const UserMaterialsPage(),
         '/user/schedules': (context) => const UserSchedulesPage(),
+        // Public attendance form (accessible without login)
+        '/attendance': (context) {
+          // Get event ID from route arguments
+          final args = ModalRoute.of(context)?.settings.arguments
+              as Map<String, dynamic>?;
+          final eventId = args?['event'] as String?;
+          if (eventId == null) {
+            return const Scaffold(
+              body: Center(child: Text('Invalid event link')),
+            );
+          }
+          return PublicEventAttendanceFormPage(scheduleId: eventId);
+        },
         AppRoutes.dashboard: (context) => MainWrapper(),
         AppRoutes.absensiKaryawan: (context) => AbsensiKaryawanPage(),
         AppRoutes.akun: (context) => AkunPage(),
