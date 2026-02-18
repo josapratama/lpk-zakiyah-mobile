@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../models/user_model.dart';
 
 class UserService {
   final CollectionReference _usersCollection =
@@ -77,7 +78,20 @@ class UserService {
   }
 
   // Get all users (admin only)
-  Stream<List<Map<String, dynamic>>> getAllUsers() {
+  Future<List<UserModel>> getAllUsers() async {
+    try {
+      final snapshot = await _usersCollection.get();
+      return snapshot.docs
+          .map((doc) =>
+              UserModel.fromJson(doc.data() as Map<String, dynamic>, doc.id))
+          .toList();
+    } catch (e) {
+      throw Exception('Failed to get all users: $e');
+    }
+  }
+
+  // Get all users stream (admin only)
+  Stream<List<Map<String, dynamic>>> getAllUsersStream() {
     return _usersCollection.snapshots().map((snapshot) => snapshot.docs
         .map((doc) => {
               'id': doc.id,

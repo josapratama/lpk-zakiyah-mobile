@@ -96,7 +96,7 @@ class AuthService {
           await _firestore.collection('users').doc(userId).set({
             'email': userCredential.user!.email,
             'displayName': userCredential.user!.displayName ?? 'User',
-            'role': 'user',
+            'role': 'user', // Default to user role for Google sign-in
             'status': 'pending', // Waiting for admin approval
             'userType': 'siswa', // Default type
             'phoneNumber': userCredential.user!.phoneNumber ?? '',
@@ -226,12 +226,16 @@ class AuthService {
         // Update display name
         await credential.user!.updateDisplayName(displayName);
 
+        // Determine role based on userType
+        // karyawan -> instructor role, siswa -> user role
+        final role = userType == 'karyawan' ? 'instructor' : 'user';
+
         // Create Firestore user document with pending status
         final now = DateTime.now();
         await _firestore.collection('users').doc(credential.user!.uid).set({
           'email': email,
           'displayName': displayName,
-          'role': 'user',
+          'role': role,
           'status': 'pending', // Waiting for admin approval
           'userType': userType,
           'phoneNumber': phoneNumber,

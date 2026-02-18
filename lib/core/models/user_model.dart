@@ -4,7 +4,7 @@ class UserModel {
   final String id;
   final String email;
   final String displayName;
-  final String role; // 'admin' | 'user'
+  final String role; // 'admin' | 'user' | 'instructor'
   final String status; // 'pending' | 'approved' | 'rejected' | 'suspended'
   final String userType; // 'siswa' | 'karyawan' | 'admin'
   final String? phoneNumber;
@@ -43,6 +43,8 @@ class UserModel {
   bool get isRejected => status == 'rejected';
   bool get isSuspended => status == 'suspended';
   bool get isAdmin => role == 'admin';
+  bool get isInstructor => role == 'instructor';
+  bool get isUser => role == 'user';
   bool get canLogin => isApproved && !isSuspended;
 
   // JSON serialization
