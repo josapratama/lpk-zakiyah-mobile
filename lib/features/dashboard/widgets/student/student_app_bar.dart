@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/providers/language_provider.dart';
-import '../../../berita/screens/create_news_page.dart';
+// import '../../../news/screens/create_news_page.dart'; // TODO: Create news pages
 import '../../../settings/screens/notification_sound_page.dart';
 import '../../../settings/screens/language_selector_page.dart';
 import '../../../settings/screens/setting_page.dart';
@@ -16,9 +16,9 @@ class StudentAppBar extends StatelessWidget implements PreferredSizeWidget {
   void _onMenuItemSelected(BuildContext context, String value) {
     switch (value) {
       case 'create_news':
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const CreateNewsPage()),
+        // TODO: Navigate to create news page
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Fitur dalam pengembangan')),
         );
         break;
       case 'notifications':

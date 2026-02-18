@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../absensi/screens/presensi_qr_code_page.dart';
+// import '../../../absensi/screens/presensi_qr_code_page.dart'; // REMOVED: Old absensi folder
 
 class StudentAttendanceReminder extends StatelessWidget {
   final bool hasCheckedInToday;
@@ -75,12 +75,8 @@ class StudentAttendanceReminder extends StatelessWidget {
           const SizedBox(width: 8),
           ElevatedButton(
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => PresensiQRCodePage(),
-                ),
-              );
+              // Navigate to QR scanner page (new attendance system)
+              Navigator.pushNamed(context, '/user/qr-scanner');
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.white,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 class AkreditasiPage extends StatefulWidget {
-  const AkreditasiPage({Key? key}) : super(key: key);
+  const AkreditasiPage.AccreditationPage({Key? key}) : super(key: key);
 
   @override
   _AkreditasiPageState createState() => _AkreditasiPageState();

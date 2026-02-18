@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../akademik/screens/jadwal_page.dart';
-import '../../../akademik/screens/cek_nilai_page.dart';
-import '../../../akademik/screens/data_akademik_page.dart';
-import '../../../chat/screens/konsultasi_instruktur_page.dart';
-import '../../../akademik/screens/tugas_akhir_page.dart';
-import '../../../akademik/screens/kemajuan_belajar_page.dart';
+import '../../../academic/screens/schedule_page.dart';
+import '../../../academic/screens/check_grades_page.dart';
+import '../../../academic/screens/academic_data_page.dart';
+import '../../../chat/screens/instructor_consultation_page.dart';
+import '../../../academic/screens/final_project_page.dart';
+import '../../../academic/screens/learning_progress_page.dart';
 
 class StudentQuickActions extends StatelessWidget {
   const StudentQuickActions({super.key});
@@ -51,7 +51,7 @@ class StudentQuickActions extends StatelessWidget {
                 color: Colors.blue,
                 onTap: () => Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => JadwalPage()),
+                  MaterialPageRoute(builder: (context) => SchedulePage()),
                 ),
               ),
               _QuickActionItem(
@@ -60,7 +60,9 @@ class StudentQuickActions extends StatelessWidget {
                 color: Colors.purple,
                 onTap: () => Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const CekNilaiPage()),
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          const CekNilaiPage.CheckGradesPage()),
                 ),
               ),
               _QuickActionItem(
@@ -70,7 +72,8 @@ class StudentQuickActions extends StatelessWidget {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) => const DataAkademikPage()),
+                      builder: (context) =>
+                          const DataAkademikPage.AcademicDataPage()),
                 ),
               ),
               _QuickActionItem(
@@ -80,7 +83,7 @@ class StudentQuickActions extends StatelessWidget {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => KonsultasiInstrukturPage(),
+                    builder: (context) => InstructorConsultationPage(),
                   ),
                 ),
               ),
@@ -90,7 +93,7 @@ class StudentQuickActions extends StatelessWidget {
                 color: Colors.indigo,
                 onTap: () => Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => TugasAkhirPage()),
+                  MaterialPageRoute(builder: (context) => FinalProjectPage()),
                 ),
               ),
               _QuickActionItem(
@@ -100,7 +103,7 @@ class StudentQuickActions extends StatelessWidget {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => KemajuanBelajarPage(),
+                    builder: (context) => LearningProgressPage(),
                   ),
                 ),
               ),

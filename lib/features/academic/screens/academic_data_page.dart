@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 class DataAkademikPage extends StatelessWidget {
-  const DataAkademikPage({Key? key}) : super(key: key);
+  const DataAkademikPage.AcademicDataPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

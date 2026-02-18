@@ -10,14 +10,14 @@ import '../../../core/providers/language_provider.dart';
 import '../../settings/screens/setting_page.dart';
 import '../../settings/screens/language_selector_page.dart';
 import '../../auth/screens/login_page.dart';
-import 'kelola_akun_page.dart';
-import '../../akademik/screens/cek_nilai_page.dart';
-import '../../akademik/screens/jadwal_page.dart';
-import '../../akademik/screens/kemajuan_belajar_page.dart';
-import '../../absensi/screens/absensi_karyawan_page.dart';
+import 'manage_account_page.dart';
+import '../../academic/screens/check_grades_page.dart';
+import '../../academic/screens/schedule_page.dart';
+import '../../academic/screens/learning_progress_page.dart';
+// import '../../absensi/screens/absensi_karyawan_page.dart'; // REMOVED: Old absensi folder
 
 class AkunPage extends StatefulWidget {
-  const AkunPage({super.key});
+  const AkunPage.AccountPage({super.key});
 
   @override
   State<AkunPage> createState() => _AkunPageState();
@@ -191,7 +191,7 @@ class _AkunPageState extends State<AkunPage> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => KelolaAkunPage(),
+                                  builder: (context) => ManageAccountPage(),
                                 ),
                               );
                             },
@@ -253,7 +253,7 @@ class _AkunPageState extends State<AkunPage> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => JadwalPage(),
+                              builder: (context) => SchedulePage(),
                             ),
                           );
                         },
@@ -267,7 +267,8 @@ class _AkunPageState extends State<AkunPage> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const CekNilaiPage(),
+                              builder: (context) =>
+                                  const CekNilaiPage.CheckGradesPage(),
                             ),
                           );
                         },
@@ -281,7 +282,7 @@ class _AkunPageState extends State<AkunPage> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => KemajuanBelajarPage(),
+                              builder: (context) => LearningProgressPage(),
                             ),
                           );
                         },
@@ -292,10 +293,10 @@ class _AkunPageState extends State<AkunPage> {
                         title: 'Riwayat Absensi',
                         subtitle: 'Lihat riwayat kehadiran',
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => AbsensiKaryawanPage(),
+                          // TODO: Navigate to attendance history page
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Fitur dalam pengembangan'),
                             ),
                           );
                         },

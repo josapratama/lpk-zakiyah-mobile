@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CekNilaiPage extends StatefulWidget {
-  const CekNilaiPage({Key? key}) : super(key: key);
+  const CekNilaiPage.CheckGradesPage({Key? key}) : super(key: key);
 
   @override
   _CekNilaiPageState createState() => _CekNilaiPageState();
@@ -68,11 +68,6 @@ class _CekNilaiPageState extends State<CekNilaiPage> {
               ],
             ),
             const SizedBox(height: 20),
-
-           
-          
-
-          
           ],
         ),
       ),

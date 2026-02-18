@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class JadwalPage extends StatelessWidget {
+class SchedulePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

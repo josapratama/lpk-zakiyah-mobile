@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/news_model.dart';
-import '../../../berita/screens/news_feed_page.dart';
-import '../../../berita/screens/news_detail_page.dart';
+// import '../../../news/screens/news_feed_page.dart'; // TODO: Create news pages
+// import '../../../news/screens/news_detail_page.dart'; // TODO: Create news pages
 
 class StudentNewsCarousel extends StatefulWidget {
   const StudentNewsCarousel({super.key});
@@ -52,10 +52,9 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
               ),
               TextButton(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const NewsFeedPage()),
+                  // TODO: Navigate to news feed page
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Fitur dalam pengembangan')),
                   );
                 },
                 child: const Text('Lihat Semua'),
@@ -133,12 +132,10 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
                         final news = displayNews[index];
                         return GestureDetector(
                           onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    NewsDetailPage(news: news),
-                              ),
+                            // TODO: Navigate to news detail page
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                  content: Text('Fitur dalam pengembangan')),
                             );
                           },
                           child: Container(

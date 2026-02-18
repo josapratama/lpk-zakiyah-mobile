@@ -7,12 +7,12 @@ class UserAccount {
   UserAccount({required this.name, required this.email});
 }
 
-class KelolaAkunPage extends StatefulWidget {
+class ManageAccountPage extends StatefulWidget {
   @override
-  _KelolaAkunPageState createState() => _KelolaAkunPageState();
+  _ManageAccountPageState createState() => _ManageAccountPageState();
 }
 
-class _KelolaAkunPageState extends State<KelolaAkunPage> {
+class _ManageAccountPageState extends State<ManageAccountPage> {
   // Daftar akun yang tersedia
   final List<UserAccount> _accounts = [
     UserAccount(name: 'Akun 1', email: 'akun1@example.com'),
@@ -72,7 +72,8 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         ListTile(
-                          leading: Icon(Icons.account_circle, color: Colors.grey),
+                          leading:
+                              Icon(Icons.account_circle, color: Colors.grey),
                           title: Text('Ganti Akun'),
                           onTap: () {
                             Navigator.pop(context); // Tutup bottom sheet
@@ -80,7 +81,8 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                           },
                         ),
                         ListTile(
-                          leading: Icon(Icons.person_add_alt_sharp, color: Colors.grey),
+                          leading: Icon(Icons.person_add_alt_sharp,
+                              color: Colors.grey),
                           title: Text('Tambah Akun'),
                           onTap: () {
                             // Handle tambah akun
@@ -89,7 +91,8 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                           },
                         ),
                         ListTile(
-                          leading: Icon(Icons.auto_delete_outlined, color: Colors.grey),
+                          leading: Icon(Icons.auto_delete_outlined,
+                              color: Colors.grey),
                           title: Text('Hapus Akun'),
                           onTap: () {
                             // Handle hapus akun
@@ -114,7 +117,9 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
             child: Row(
               children: [
                 Text(
-                  _activeAccount != null ? _activeAccount!.name : 'Tidak ada akun aktif',
+                  _activeAccount != null
+                      ? _activeAccount!.name
+                      : 'Tidak ada akun aktif',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
                 ),
                 SizedBox(width: 8),
@@ -180,7 +185,8 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
             TextButton(
               onPressed: () {
                 if (_activeAccount != null) {
-                  _deleteAccount(_activeAccount!); // Hapus akun yang sedang aktif
+                  _deleteAccount(
+                      _activeAccount!); // Hapus akun yang sedang aktif
                 }
               },
               child: Text('Hapus'),

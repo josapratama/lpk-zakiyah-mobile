@@ -42,12 +42,8 @@ import 'features/materials/screens/user_materials_page.dart';
 // Features - Schedules
 import 'features/schedules/screens/user_schedules_page.dart';
 
-// Features - Absensi
-import 'features/absensi/screens/absensi_karyawan_page.dart';
-import 'features/absensi/screens/admin_qr_generator_page.dart';
-
 // Features - Profile
-import 'features/profile/screens/akun_page.dart';
+import 'features/profile/screens/account_page.dart';
 
 // Features - Settings
 import 'features/settings/screens/setting_page.dart';
@@ -185,12 +181,12 @@ class MyApp extends StatelessWidget {
         '/user/materials': (context) => const UserMaterialsPage(),
         '/user/schedules': (context) => const UserSchedulesPage(),
         AppRoutes.dashboard: (context) => const MainWrapper(),
-        AppRoutes.absensiKaryawan: (context) => AbsensiKaryawanPage(),
-        AppRoutes.akun: (context) => AkunPage(),
+        // AppRoutes.absensiKaryawan: (context) => AbsensiKaryawanPage(), // REMOVED: Old absensi
+        AppRoutes.akun: (context) => AkunPage.AccountPage(),
         AppRoutes.setting: (context) => const SettingPage(),
         AppRoutes.chatBot: (context) => ChatBotPage(),
         '/admin-settings': (context) => const AdminSettingsPage(),
-        '/admin-qr-generator': (context) => const AdminQRGeneratorPage(),
+        // '/admin-qr-generator': (context) => const AdminQRGeneratorPage(), // REMOVED: Old absensi
       },
     );
   }

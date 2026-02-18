@@ -4,7 +4,7 @@ import 'package:iconsax/iconsax.dart';
 import 'student/student_dashboard_page.dart';
 import '../../../shared/widgets/search_widget.dart';
 import '../../chat/screens/messenger_page.dart';
-import '../../profile/screens/akun_page.dart';
+import '../../profile/screens/account_page.dart';
 
 class MainWrapper extends StatefulWidget {
   const MainWrapper({super.key});
@@ -21,7 +21,7 @@ class _MainWrapperState extends State<MainWrapper> {
     StudentDashboardPage(),
     SearchPage(),
     MessengerPage(),
-    AkunPage(),
+    AkunPage.AccountPage(),
   ];
 
   @override

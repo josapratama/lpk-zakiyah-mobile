@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class TugasAkhirPage extends StatelessWidget {
+class FinalProjectPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

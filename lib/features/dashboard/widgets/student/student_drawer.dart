@@ -3,14 +3,14 @@ import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/providers/language_provider.dart';
-import '../../../profile/screens/akun_page.dart';
-import '../../../berita/screens/news_feed_page.dart';
-import '../../../akademik/screens/jadwal_page.dart';
-import '../../../akademik/screens/cek_nilai_page.dart';
-import '../../../akademik/screens/data_akademik_page.dart';
+import '../../../profile/screens/account_page.dart';
+// import '../../../news/screens/news_feed_page.dart'; // TODO: Create news pages
+import '../../../academic/screens/schedule_page.dart';
+import '../../../academic/screens/check_grades_page.dart';
+import '../../../academic/screens/academic_data_page.dart';
 import '../../../settings/screens/user_guide_page.dart';
 import '../../../settings/screens/about_app_page.dart';
-import '../../../settings/screens/akreditasi_page.dart';
+import '../../../settings/screens/accreditation_page.dart';
 import '../../../settings/screens/setting_page.dart';
 
 class StudentDrawer extends StatelessWidget {
@@ -112,7 +112,7 @@ class StudentDrawer extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => const AkunPage()),
+                            builder: (context) => const AkunPage.AccountPage()),
                       );
                     },
                   ),
@@ -122,10 +122,10 @@ class StudentDrawer extends StatelessWidget {
                     title: 'Berita',
                     onTap: () {
                       Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const NewsFeedPage()),
+                      // TODO: Navigate to news feed page
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                            content: Text('Fitur dalam pengembangan')),
                       );
                     },
                   ),
@@ -137,7 +137,7 @@ class StudentDrawer extends StatelessWidget {
                       Navigator.pop(context);
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => JadwalPage()),
+                        MaterialPageRoute(builder: (context) => SchedulePage()),
                       );
                     },
                   ),
@@ -165,7 +165,8 @@ class StudentDrawer extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => const CekNilaiPage()),
+                            builder: (context) =>
+                                const CekNilaiPage.CheckGradesPage()),
                       );
                     },
                   ),
@@ -177,7 +178,8 @@ class StudentDrawer extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => const DataAkademikPage()),
+                            builder: (context) =>
+                                const DataAkademikPage.AcademicDataPage()),
                       );
                     },
                   ),
@@ -213,7 +215,8 @@ class StudentDrawer extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => const AkreditasiPage()),
+                            builder: (context) =>
+                                const AkreditasiPage.AccreditationPage()),
                       );
                     },
                   ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class KemajuanBelajarPage extends StatelessWidget {
+class LearningProgressPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -27,8 +27,8 @@ class KemajuanBelajarPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('MUJIB IKHSAN',
-                      style: TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.bold)),
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                   SizedBox(height: 4),
                   RichText(
                     text: TextSpan(

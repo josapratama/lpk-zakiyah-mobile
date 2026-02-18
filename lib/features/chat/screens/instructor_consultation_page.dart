@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
-class KonsultasiInstrukturPage extends StatefulWidget {
+class InstructorConsultationPage extends StatefulWidget {
   @override
-  _KonsultasiInstrukturPageState createState() =>
-      _KonsultasiInstrukturPageState();
+  _InstructorConsultationPageState createState() =>
+      _InstructorConsultationPageState();
 }
 
-class _KonsultasiInstrukturPageState extends State<KonsultasiInstrukturPage> {
-  String _selectedYear = 'Pilih';  // Default selected year
+class _InstructorConsultationPageState
+    extends State<InstructorConsultationPage> {
+  String _selectedYear = 'Pilih'; // Default selected year
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,8 @@ class _KonsultasiInstrukturPageState extends State<KonsultasiInstrukturPage> {
           IconButton(
             icon: Icon(Icons.search),
             onPressed: () {
-              showSearch(context: context, delegate: KonsultasiSearchDelegate());
+              showSearch(
+                  context: context, delegate: KonsultasiSearchDelegate());
             },
           ),
         ],
@@ -81,8 +83,6 @@ class _KonsultasiInstrukturPageState extends State<KonsultasiInstrukturPage> {
           ],
         ),
       ),
-      
-     
     );
   }
 }
@@ -90,7 +90,17 @@ class _KonsultasiInstrukturPageState extends State<KonsultasiInstrukturPage> {
 class TahunSelectionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final years = ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
+    final years = [
+      '2018',
+      '2019',
+      '2020',
+      '2021',
+      '2022',
+      '2023',
+      '2024',
+      '2025',
+      '2026'
+    ];
 
     return Scaffold(
       appBar: AppBar(
