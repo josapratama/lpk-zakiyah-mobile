@@ -3,23 +3,57 @@
     "platforms": {
       "android": {
         "default": {
-          "projectId": "your-project-id",
-          "appId": "your-app-id",
+          "projectId": "lpk-zakiyah-5981b",
+          "appId": "1:835303251189:android:1c349b1b1965cb79d239bc",
           "fileOutput": "android/app/google-services.json"
         }
       },
       "dart": {
         "lib/firebase_options.dart": {
-          "projectId": "your-project-id",
+          "projectId": "lpk-zakiyah-5981b",
           "configurations": {
-            "android": "your-android-app-id",
-            "ios": "your-ios-app-id",
-            "macos": "your-macos-app-id",
-            "web": "your-web-app-id",
-            "windows": "your-windows-app-id"
+            "android": "1:835303251189:android:1c349b1b1965cb79d239bc",
+            "ios": "1:835303251189:ios:849d35fc8975a86dd239bc",
+            "macos": "1:835303251189:ios:849d35fc8975a86dd239bc",
+            "web": "1:835303251189:web:8f89a6c61a234eb8d239bc",
+            "windows": "1:835303251189:web:2fe08f342fb72e6cd239bc"
           }
         }
       }
     }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(jpg|jpeg|gif|png|svg|webp|ico)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=31536000"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=31536000"
+          }
+        ]
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
   }
 }

@@ -64,5 +64,6 @@ lib/firebase_options.dart
 firebase.json
 firestore.rules
 firestore.indexes.json
+.firebaserc
 
 docs/
