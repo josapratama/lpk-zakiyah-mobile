@@ -105,9 +105,9 @@ class _RegisterPageState extends State<RegisterPage>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Colors.purple[700]!,
-              Colors.deepPurple[500]!,
-              Colors.indigo[400]!,
+              const Color(0xFF4CAF50),
+              const Color(0xFF66BB6A),
+              const Color(0xFF81C784),
             ],
           ),
         ),
@@ -159,16 +159,17 @@ class _RegisterPageState extends State<RegisterPage>
                                   Container(
                                     padding: const EdgeInsets.all(16),
                                     decoration: BoxDecoration(
-                                      gradient: LinearGradient(
+                                      gradient: const LinearGradient(
                                         colors: [
-                                          Colors.purple[400]!,
-                                          Colors.deepPurple[600]!,
+                                          Color(0xFF4CAF50),
+                                          Color(0xFF388E3C),
                                         ],
                                       ),
                                       shape: BoxShape.circle,
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.purple.withOpacity(0.3),
+                                          color: const Color(0xFF4CAF50)
+                                              .withOpacity(0.3),
                                           blurRadius: 20,
                                           offset: const Offset(0, 10),
                                         ),
@@ -391,16 +392,17 @@ class _RegisterPageState extends State<RegisterPage>
                               width: double.infinity,
                               height: 56,
                               decoration: BoxDecoration(
-                                gradient: LinearGradient(
+                                gradient: const LinearGradient(
                                   colors: [
-                                    Colors.purple[600]!,
-                                    Colors.deepPurple[700]!,
+                                    Color(0xFF4CAF50),
+                                    Color(0xFF388E3C),
                                   ],
                                 ),
                                 borderRadius: BorderRadius.circular(16),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.purple.withOpacity(0.3),
+                                    color: const Color(0xFF4CAF50)
+                                        .withOpacity(0.3),
                                     blurRadius: 20,
                                     offset: const Offset(0, 10),
                                   ),
@@ -462,8 +464,8 @@ class _RegisterPageState extends State<RegisterPage>
                                   ),
                                   child: Text(
                                     isIndonesian ? 'Masuk' : 'Login',
-                                    style: TextStyle(
-                                      color: Colors.purple[700],
+                                    style: const TextStyle(
+                                      color: Color(0xFF4CAF50),
                                       fontWeight: FontWeight.bold,
                                       fontSize: 14,
                                     ),
@@ -510,7 +512,7 @@ class _RegisterPageState extends State<RegisterPage>
         style: const TextStyle(fontSize: 15),
         decoration: InputDecoration(
           labelText: label,
-          prefixIcon: Icon(icon, color: Colors.purple[600]),
+          prefixIcon: Icon(icon, color: const Color(0xFF4CAF50)),
           suffixIcon: suffixIcon,
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(
@@ -537,8 +539,8 @@ class _RegisterPageState extends State<RegisterPage>
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           gradient: isSelected
-              ? LinearGradient(
-                  colors: [Colors.purple[400]!, Colors.deepPurple[600]!],
+              ? const LinearGradient(
+                  colors: [Color(0xFF4CAF50), Color(0xFF388E3C)],
                 )
               : null,
           color: isSelected ? null : Colors.grey[100],
@@ -550,7 +552,7 @@ class _RegisterPageState extends State<RegisterPage>
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: Colors.purple.withOpacity(0.3),
+                    color: const Color(0xFF4CAF50).withOpacity(0.3),
                     blurRadius: 15,
                     offset: const Offset(0, 8),
                   ),

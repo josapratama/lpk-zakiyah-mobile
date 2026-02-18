@@ -124,9 +124,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Colors.blue[700]!,
-              Colors.cyan[500]!,
-              Colors.teal[400]!,
+              const Color(0xFF4CAF50),
+              const Color(0xFF66BB6A),
+              const Color(0xFF81C784),
             ],
           ),
         ),
@@ -180,16 +180,17 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                 Container(
                                   padding: const EdgeInsets.all(20),
                                   decoration: BoxDecoration(
-                                    gradient: LinearGradient(
+                                    gradient: const LinearGradient(
                                       colors: [
-                                        Colors.blue[400]!,
-                                        Colors.cyan[600]!,
+                                        Color(0xFF4CAF50),
+                                        Color(0xFF388E3C),
                                       ],
                                     ),
                                     shape: BoxShape.circle,
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.blue.withOpacity(0.3),
+                                        color: const Color(0xFF4CAF50)
+                                            .withOpacity(0.3),
                                         blurRadius: 20,
                                         offset: const Offset(0, 10),
                                       ),
@@ -245,8 +246,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                     decoration: InputDecoration(
                                       labelText: 'Email',
                                       hintText: 'your@email.com',
-                                      prefixIcon: Icon(Icons.email_outlined,
-                                          color: Colors.blue[600]),
+                                      prefixIcon: const Icon(
+                                          Icons.email_outlined,
+                                          color: Color(0xFF4CAF50)),
                                       border: InputBorder.none,
                                       contentPadding:
                                           const EdgeInsets.symmetric(
@@ -278,16 +280,17 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                   width: double.infinity,
                                   height: 56,
                                   decoration: BoxDecoration(
-                                    gradient: LinearGradient(
+                                    gradient: const LinearGradient(
                                       colors: [
-                                        Colors.blue[600]!,
-                                        Colors.cyan[700]!,
+                                        Color(0xFF4CAF50),
+                                        Color(0xFF388E3C),
                                       ],
                                     ),
                                     borderRadius: BorderRadius.circular(16),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.blue.withOpacity(0.3),
+                                        color: const Color(0xFF4CAF50)
+                                            .withOpacity(0.3),
                                         blurRadius: 20,
                                         offset: const Offset(0, 10),
                                       ),
@@ -385,16 +388,17 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                   width: double.infinity,
                                   height: 56,
                                   decoration: BoxDecoration(
-                                    gradient: LinearGradient(
+                                    gradient: const LinearGradient(
                                       colors: [
-                                        Colors.blue[600]!,
-                                        Colors.cyan[700]!,
+                                        Color(0xFF4CAF50),
+                                        Color(0xFF388E3C),
                                       ],
                                     ),
                                     borderRadius: BorderRadius.circular(16),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.blue.withOpacity(0.3),
+                                        color: const Color(0xFF4CAF50)
+                                            .withOpacity(0.3),
                                         blurRadius: 20,
                                         offset: const Offset(0, 10),
                                       ),
@@ -434,8 +438,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                     isIndonesian
                                         ? 'Kembali ke Login'
                                         : 'Back to Login',
-                                    style: TextStyle(
-                                      color: Colors.blue[700],
+                                    style: const TextStyle(
+                                      color: Color(0xFF4CAF50),
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14,
                                     ),
@@ -448,10 +452,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                               Container(
                                 padding: const EdgeInsets.all(16),
                                 decoration: BoxDecoration(
-                                  color: Colors.blue[50],
+                                  color: Colors.green[50],
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: Colors.blue[100]!,
+                                    color: Colors.green[100]!,
                                     width: 1,
                                   ),
                                 ),
@@ -459,7 +463,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                   children: [
                                     Icon(
                                       Icons.info_outline_rounded,
-                                      color: Colors.blue[700],
+                                      color: Colors.green[700],
                                       size: 24,
                                     ),
                                     const SizedBox(width: 12),
@@ -470,7 +474,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                             : 'If you don\'t receive the email, check your spam folder or resend after a few minutes',
                                         style: TextStyle(
                                           fontSize: 12,
-                                          color: Colors.blue[900],
+                                          color: Colors.green[900],
                                           height: 1.4,
                                         ),
                                       ),
