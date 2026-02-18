@@ -16,8 +16,9 @@ import 'features/auth/screens/register_page.dart';
 import 'features/auth/screens/pending_approval_page.dart';
 
 // Features - Dashboard
-import 'features/dashboard/screens/dashboard_page.dart';
-import 'features/dashboard/screens/admin_dashboard_page.dart';
+import 'features/dashboard/screens/main_wrapper.dart';
+import 'features/dashboard/screens/admin/admin_dashboard_page.dart';
+import 'features/dashboard/screens/instructor/instructor_dashboard_page.dart';
 
 // Features - Admin
 import 'features/admin/screens/user_management_page.dart';
@@ -91,8 +92,9 @@ class MyApp extends StatelessWidget {
         '/pending-approval': (context) => const PendingApprovalPage(),
         '/admin-setup': (context) =>
             const AdminSetupPage(), // 🔧 Setup admin pertama
-        '/user/dashboard': (context) => MainWrapper(),
+        '/user/dashboard': (context) => const MainWrapper(),
         '/admin/dashboard': (context) => const AdminDashboardPage(),
+        '/instructor/dashboard': (context) => const InstructorDashboardPage(),
         '/admin/users': (context) => const UserManagementPage(),
         '/admin/materials': (context) => const MaterialManagementPage(),
         '/admin/schedules': (context) => const EventScheduleManagementPage(),
@@ -117,7 +119,7 @@ class MyApp extends StatelessWidget {
           }
           return PublicEventAttendanceFormPage(scheduleId: eventId);
         },
-        AppRoutes.dashboard: (context) => MainWrapper(),
+        AppRoutes.dashboard: (context) => const MainWrapper(),
         AppRoutes.absensiKaryawan: (context) => AbsensiKaryawanPage(),
         AppRoutes.akun: (context) => AkunPage(),
         AppRoutes.setting: (context) => const SettingPage(),
