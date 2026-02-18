@@ -324,28 +324,46 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
           () => Navigator.pushNamed(context, '/admin-qr-generator'),
         ),
         _buildActionCard(
+          'Manage Classes',
+          Icons.class_,
+          Colors.deepPurple,
+          () => Navigator.pushNamed(context, '/admin/classes'),
+        ),
+        _buildActionCard(
+          'Manage Rooms',
+          Icons.meeting_room,
+          Colors.teal,
+          () => Navigator.pushNamed(context, '/admin/rooms'),
+        ),
+        _buildActionCard(
+          'Recurring Schedules',
+          Icons.repeat,
+          Colors.indigo,
+          () => Navigator.pushNamed(context, '/admin/recurring-schedules'),
+        ),
+        _buildActionCard(
           'Manage Materials',
           Icons.book,
           Colors.green,
           () => Navigator.pushNamed(context, '/admin/materials'),
         ),
         _buildActionCard(
-          'Manage Schedules',
+          'One-Time Events',
           Icons.calendar_month,
           Colors.purple,
           () => Navigator.pushNamed(context, '/admin/schedules'),
         ),
         _buildActionCard(
-          'View Attendance',
-          Icons.fact_check,
-          Colors.teal,
-          () => Navigator.pushNamed(context, '/admin/attendance'),
+          'News Management',
+          Icons.newspaper,
+          Colors.cyan,
+          () => Navigator.pushNamed(context, '/admin/news'),
         ),
         _buildActionCard(
-          'Manage Users',
-          Icons.manage_accounts,
-          Colors.indigo,
-          () => Navigator.pushNamed(context, '/admin/users'),
+          'View Attendance',
+          Icons.fact_check,
+          Colors.pink,
+          () => Navigator.pushNamed(context, '/admin/attendance'),
         ),
       ],
     );
@@ -458,6 +476,30 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.class_),
+            title: const Text('Class Management'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, '/admin/classes');
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.meeting_room),
+            title: const Text('Room Management'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, '/admin/rooms');
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.repeat),
+            title: const Text('Recurring Schedules'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, '/admin/recurring-schedules');
+            },
+          ),
+          ListTile(
             leading: const Icon(Icons.book),
             title: const Text('Material Management'),
             onTap: () {
@@ -467,10 +509,18 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
           ),
           ListTile(
             leading: const Icon(Icons.calendar_month),
-            title: const Text('Schedule Management'),
+            title: const Text('One-Time Events'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/admin/schedules');
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.newspaper),
+            title: const Text('News Management'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, '/admin/news');
             },
           ),
           ListTile(

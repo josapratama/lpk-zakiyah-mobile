@@ -10,6 +10,7 @@ class NewsModel {
   final DateTime createdAt;
   final List<String> likes; // List of user IDs who liked
   final int commentCount;
+  final bool isPinned; // For important news that appear at top
 
   NewsModel({
     required this.id,
@@ -21,6 +22,7 @@ class NewsModel {
     required this.createdAt,
     this.likes = const [],
     this.commentCount = 0,
+    this.isPinned = false,
   });
 
   // From Firestore
@@ -36,6 +38,7 @@ class NewsModel {
       createdAt: (data['createdAt'] as Timestamp).toDate(),
       likes: List<String>.from(data['likes'] ?? []),
       commentCount: data['commentCount'] ?? 0,
+      isPinned: data['isPinned'] ?? false,
     );
   }
 
@@ -50,6 +53,7 @@ class NewsModel {
       'createdAt': Timestamp.fromDate(createdAt),
       'likes': likes,
       'commentCount': commentCount,
+      'isPinned': isPinned,
     };
   }
 

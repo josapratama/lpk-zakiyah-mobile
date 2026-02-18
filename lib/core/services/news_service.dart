@@ -10,12 +10,24 @@ class NewsService {
       _firestore.collection('comments');
 
   // Get all news (stream for real-time updates)
+  // Pinned news appear at top, then sorted by date
   Stream<List<NewsModel>> getNewsStream() {
     return _newsCollection
         .orderBy('createdAt', descending: true)
         .snapshots()
-        .map((snapshot) =>
-            snapshot.docs.map((doc) => NewsModel.fromFirestore(doc)).toList());
+        .map((snapshot) {
+      final newsList =
+          snapshot.docs.map((doc) => NewsModel.fromFirestore(doc)).toList();
+
+      // Sort: pinned first, then by date
+      newsList.sort((a, b) {
+        if (a.isPinned && !b.isPinned) return -1;
+        if (!a.isPinned && b.isPinned) return 1;
+        return b.createdAt.compareTo(a.createdAt);
+      });
+
+      return newsList;
+    });
   }
 
   // Get single news
@@ -38,6 +50,7 @@ class NewsService {
     String? imageUrl,
     required String authorId,
     required String authorName,
+    bool isPinned = false,
   }) async {
     try {
       final news = NewsModel(
@@ -48,6 +61,7 @@ class NewsService {
         authorId: authorId,
         authorName: authorName,
         createdAt: DateTime.now(),
+        isPinned: isPinned,
       );
 
       final docRef = await _newsCollection.add(news.toFirestore());
@@ -148,6 +162,60 @@ class NewsService {
       });
     } catch (e) {
       throw Exception('Failed to delete comment: $e');
+    }
+  }
+
+  // Toggle pin status (admin only)
+  Future<void> togglePin(String newsId) async {
+    try {
+      final docRef = _newsCollection.doc(newsId);
+      final doc = await docRef.get();
+
+      if (!doc.exists) throw Exception('News not found');
+
+      final news = NewsModel.fromFirestore(doc);
+      await docRef.update({'isPinned': !news.isPinned});
+    } catch (e) {
+      throw Exception('Failed to toggle pin: $e');
+    }
+  }
+
+  // Update news (admin only)
+  Future<void> updateNews({
+    required String newsId,
+    String? title,
+    String? content,
+    String? imageUrl,
+    bool? isPinned,
+  }) async {
+    try {
+      final Map<String, dynamic> updates = {};
+      if (title != null) updates['title'] = title;
+      if (content != null) updates['content'] = content;
+      if (imageUrl != null) updates['imageUrl'] = imageUrl;
+      if (isPinned != null) updates['isPinned'] = isPinned;
+
+      await _newsCollection.doc(newsId).update(updates);
+    } catch (e) {
+      throw Exception('Failed to update news: $e');
+    }
+  }
+
+  // Delete news (admin only)
+  Future<void> deleteNews(String newsId) async {
+    try {
+      // Delete all comments for this news
+      final commentsSnapshot =
+          await _commentsCollection.where('newsId', isEqualTo: newsId).get();
+
+      for (var doc in commentsSnapshot.docs) {
+        await doc.reference.delete();
+      }
+
+      // Delete the news
+      await _newsCollection.doc(newsId).delete();
+    } catch (e) {
+      throw Exception('Failed to delete news: $e');
     }
   }
 }
