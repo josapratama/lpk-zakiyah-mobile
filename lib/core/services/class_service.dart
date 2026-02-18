@@ -134,4 +134,35 @@ class ClassService {
       throw Exception('Failed to update class status: $e');
     }
   }
+
+  /// Get classes by instructor ID
+  Future<List<ClassModel>> getInstructorClasses(String instructorId) async {
+    try {
+      final snapshot = await _firestore
+          .collection(_collection)
+          .where('instructorId', isEqualTo: instructorId)
+          .get();
+
+      return snapshot.docs
+          .map((doc) => ClassModel.fromJson(doc.data(), doc.id))
+          .toList();
+    } catch (e) {
+      throw Exception('Failed to get instructor classes: $e');
+    }
+  }
+
+  /// Get class enrollments (students in a class)
+  Future<List<Map<String, dynamic>>> getClassEnrollments(String classId) async {
+    try {
+      final classDoc =
+          await _firestore.collection(_collection).doc(classId).get();
+      if (!classDoc.exists) return [];
+
+      final enrolledStudents =
+          classDoc.data()?['enrolledStudents'] as List<dynamic>? ?? [];
+      return enrolledStudents.map((e) => e as Map<String, dynamic>).toList();
+    } catch (e) {
+      throw Exception('Failed to get class enrollments: $e');
+    }
+  }
 }
