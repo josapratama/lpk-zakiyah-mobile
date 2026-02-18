@@ -22,6 +22,13 @@ class InstructorAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       actions: [
         IconButton(
+          icon: const Icon(Icons.bug_report),
+          tooltip: 'Debug Info',
+          onPressed: () {
+            Navigator.pushNamed(context, '/instructor/debug');
+          },
+        ),
+        IconButton(
           icon: const Icon(Icons.refresh),
           onPressed: onRefresh,
         ),

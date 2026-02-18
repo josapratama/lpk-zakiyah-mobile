@@ -21,6 +21,21 @@ import 'features/dashboard/dashboard_exports.dart';
 // Features - Admin
 import 'features/admin/admin_exports.dart';
 
+// Features - Instructor
+import 'features/instructor/screens/instructor_classes_page.dart';
+import 'features/instructor/screens/instructor_debug_page.dart';
+import 'features/instructor/screens/instructor_students_page.dart';
+import 'features/instructor/screens/instructor_schedule_page.dart';
+import 'features/instructor/screens/instructor_attendance_page.dart';
+import 'features/instructor/screens/instructor_materials_page.dart';
+import 'features/instructor/screens/instructor_messages_page.dart';
+import 'features/instructor/screens/absence_approval_page.dart';
+import 'features/instructor/screens/instructor_qr_page.dart';
+
+// Features - Student
+import 'features/student/screens/absence_request_page.dart';
+import 'features/student/screens/qr_attendance_scanner_page.dart';
+
 // Features - Materials
 import 'features/materials/screens/user_materials_page.dart';
 
@@ -74,8 +89,67 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'LPK Zakiyah',
       initialRoute: '/',
+      onGenerateRoute: (settings) {
+        // Handle /attendance route with query parameters for public access
+        if (settings.name?.startsWith('/attendance') == true) {
+          final uri = Uri.parse(settings.name ?? '');
+          final eventId = uri.queryParameters['event'];
+
+          if (eventId == null || eventId.isEmpty) {
+            return MaterialPageRoute(
+              builder: (context) => const Scaffold(
+                body: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.error_outline, size: 64, color: Colors.red),
+                      SizedBox(height: 16),
+                      Text(
+                        'Invalid Event Link',
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
+                      SizedBox(height: 8),
+                      Text('Event ID tidak ditemukan dalam URL'),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }
+
+          return MaterialPageRoute(
+            builder: (context) =>
+                PublicEventAttendanceFormPage(scheduleId: eventId),
+          );
+        }
+
+        // Check if root path should show public attendance or auth checker
+        if (settings.name == '/') {
+          // Check URL for attendance route in fragment (for Flutter web)
+          final currentUri = Uri.base;
+          if (currentUri.fragment.contains('/attendance')) {
+            // Extract event ID from fragment
+            final fragmentUri = Uri.parse(currentUri.fragment);
+            final eventId = fragmentUri.queryParameters['event'];
+
+            if (eventId != null && eventId.isNotEmpty) {
+              return MaterialPageRoute(
+                builder: (context) =>
+                    PublicEventAttendanceFormPage(scheduleId: eventId),
+              );
+            }
+          }
+
+          // Default: show auth checker
+          return MaterialPageRoute(
+            builder: (context) => const AuthChecker(),
+          );
+        }
+
+        return null;
+      },
       routes: {
-        '/': (context) => const AuthChecker(),
         AppRoutes.intro: (context) => IntroScreen(),
         AppRoutes.login: (context) => const LoginPage(),
         '/register': (context) => const RegisterPage(),
@@ -86,6 +160,18 @@ class MyApp extends StatelessWidget {
         '/user/dashboard': (context) => const MainWrapper(),
         '/admin/dashboard': (context) => const AdminDashboardPage(),
         '/instructor/dashboard': (context) => const InstructorDashboardPage(),
+        '/instructor/debug': (context) => const InstructorDebugPage(),
+        '/instructor/classes': (context) => const InstructorClassesPage(),
+        '/instructor/students': (context) => const InstructorStudentsPage(),
+        '/instructor/schedule': (context) => const InstructorSchedulePage(),
+        '/instructor/attendance': (context) => const InstructorAttendancePage(),
+        '/instructor/materials': (context) => const InstructorMaterialsPage(),
+        '/instructor/messages': (context) => const InstructorMessagesPage(),
+        '/instructor/absence-approval': (context) =>
+            const AbsenceApprovalPage(),
+        '/instructor/qr-codes': (context) => const InstructorQRPage(),
+        '/user/absence-request': (context) => const AbsenceRequestPage(),
+        '/user/qr-scanner': (context) => const QRAttendanceScannerPage(),
         '/admin/users': (context) => const UserManagementPage(),
         '/admin/materials': (context) => const MaterialManagementPage(),
         '/admin/schedules': (context) => const EventScheduleManagementPage(),
@@ -98,19 +184,6 @@ class MyApp extends StatelessWidget {
         '/admin/qr-settings': (context) => const QRSettingsPage(),
         '/user/materials': (context) => const UserMaterialsPage(),
         '/user/schedules': (context) => const UserSchedulesPage(),
-        // Public attendance form (accessible without login)
-        '/attendance': (context) {
-          // Get event ID from route arguments
-          final args = ModalRoute.of(context)?.settings.arguments
-              as Map<String, dynamic>?;
-          final eventId = args?['event'] as String?;
-          if (eventId == null) {
-            return const Scaffold(
-              body: Center(child: Text('Invalid event link')),
-            );
-          }
-          return PublicEventAttendanceFormPage(scheduleId: eventId);
-        },
         AppRoutes.dashboard: (context) => const MainWrapper(),
         AppRoutes.absensiKaryawan: (context) => AbsensiKaryawanPage(),
         AppRoutes.akun: (context) => AkunPage(),
@@ -142,7 +215,48 @@ class _AuthCheckerState extends State<AuthChecker> {
   }
 
   Future<void> _checkLoginStatus() async {
-    // Check if user is logged in and session is still valid
+    // IMPORTANT: Check if this is a public attendance URL FIRST
+    // This must be checked BEFORE any authentication logic
+    final currentUri = Uri.base;
+
+    // Check both path and fragment for /attendance route
+    final isPublicAttendance = currentUri.path.contains('/attendance') ||
+        currentUri.fragment.contains('/attendance');
+
+    if (isPublicAttendance) {
+      // Extract event ID from URL
+      String? eventId;
+
+      // Try to get from fragment first (Flutter web uses hash routing)
+      if (currentUri.fragment.contains('/attendance')) {
+        final fragmentPath = currentUri.fragment;
+        final queryStart = fragmentPath.indexOf('?');
+        if (queryStart != -1) {
+          final queryString = fragmentPath.substring(queryStart + 1);
+          final params = Uri.splitQueryString(queryString);
+          eventId = params['event'];
+        }
+      }
+
+      // Try to get from path query parameters
+      if (eventId == null) {
+        eventId = currentUri.queryParameters['event'];
+      }
+
+      if (eventId != null && eventId.isNotEmpty && mounted) {
+        // Navigate to public attendance form WITHOUT authentication
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                PublicEventAttendanceFormPage(scheduleId: eventId!),
+          ),
+        );
+        return;
+      }
+    }
+
+    // Normal authentication flow for other routes
     final isLoggedIn = await _authService.isLoggedIn();
 
     if (!mounted) return;
