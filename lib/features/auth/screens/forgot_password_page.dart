@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/providers/language_provider.dart';
+import '../widgets/forgot_password_header.dart';
+import '../widgets/forgot_password_form.dart';
+import '../widgets/forgot_password_button.dart';
+import '../widgets/forgot_password_success.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
@@ -25,6 +29,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
   @override
   void initState() {
     super.initState();
+    _initializeAnimations();
+  }
+
+  void _initializeAnimations() {
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1500),
@@ -61,55 +69,62 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
           _emailSent = true;
           _isLoading = false;
         });
-
-        // Show success message
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Row(
-              children: [
-                const Icon(Icons.check_circle, color: Colors.white),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    Provider.of<LanguageProvider>(context, listen: false)
-                                .locale
-                                .languageCode ==
-                            'id'
-                        ? 'Email reset password telah dikirim!'
-                        : 'Password reset email has been sent!',
-                  ),
-                ),
-              ],
-            ),
-            backgroundColor: Colors.green[600],
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-          ),
-        );
+        _showSuccessSnackBar();
       }
     } catch (e) {
       if (mounted) {
         setState(() => _isLoading = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Row(
-              children: [
-                const Icon(Icons.error_outline, color: Colors.white),
-                const SizedBox(width: 12),
-                Expanded(child: Text(e.toString())),
-              ],
-            ),
-            backgroundColor: Colors.red[600],
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-          ),
-        );
+        _showErrorSnackBar(e.toString());
       }
     }
+  }
+
+  void _showSuccessSnackBar() {
+    final isIndonesian = Provider.of<LanguageProvider>(context, listen: false)
+            .locale
+            .languageCode ==
+        'id';
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Row(
+          children: [
+            const Icon(Icons.check_circle, color: Colors.white),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                isIndonesian
+                    ? 'Email reset password telah dikirim!'
+                    : 'Password reset email has been sent!',
+              ),
+            ),
+          ],
+        ),
+        backgroundColor: Colors.green[600],
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+    );
+  }
+
+  void _showErrorSnackBar(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Row(
+          children: [
+            const Icon(Icons.error_outline, color: Colors.white),
+            const SizedBox(width: 12),
+            Expanded(child: Text(message)),
+          ],
+        ),
+        backgroundColor: Colors.red[600],
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+    );
   }
 
   @override
@@ -119,14 +134,14 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
 
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              const Color(0xFF4CAF50),
-              const Color(0xFF66BB6A),
-              const Color(0xFF81C784),
+              Color(0xFF4CAF50),
+              Color(0xFF66BB6A),
+              Color(0xFF81C784),
             ],
           ),
         ),
@@ -175,256 +190,35 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                             children: [
                               const SizedBox(height: 20),
 
-                              // Icon and Header
+                              // Content based on state
                               if (!_emailSent) ...[
-                                Container(
-                                  padding: const EdgeInsets.all(20),
-                                  decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                      colors: [
-                                        Color(0xFF4CAF50),
-                                        Color(0xFF388E3C),
-                                      ],
-                                    ),
-                                    shape: BoxShape.circle,
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: const Color(0xFF4CAF50)
-                                            .withOpacity(0.3),
-                                        blurRadius: 20,
-                                        offset: const Offset(0, 10),
-                                      ),
-                                    ],
-                                  ),
-                                  child: const Icon(
-                                    Icons.lock_reset_rounded,
-                                    size: 50,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                const SizedBox(height: 24),
-                                Text(
-                                  isIndonesian
-                                      ? 'Lupa Password?'
-                                      : 'Forgot Password?',
-                                  style: const TextStyle(
-                                    fontSize: 28,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.black87,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20),
-                                  child: Text(
-                                    isIndonesian
-                                        ? 'Masukkan email Anda dan kami akan mengirimkan link untuk reset password'
-                                        : 'Enter your email and we will send you a link to reset your password',
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Colors.grey[600],
-                                      height: 1.5,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ),
+                                ForgotPasswordHeader(
+                                    isIndonesian: isIndonesian),
                                 const SizedBox(height: 40),
-
-                                // Email Field
-                                Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.grey[50],
-                                    borderRadius: BorderRadius.circular(16),
-                                    border:
-                                        Border.all(color: Colors.grey[200]!),
-                                  ),
-                                  child: TextFormField(
-                                    controller: _emailController,
-                                    keyboardType: TextInputType.emailAddress,
-                                    style: const TextStyle(fontSize: 15),
-                                    decoration: InputDecoration(
-                                      labelText: 'Email',
-                                      hintText: 'your@email.com',
-                                      prefixIcon: const Icon(
-                                          Icons.email_outlined,
-                                          color: Color(0xFF4CAF50)),
-                                      border: InputBorder.none,
-                                      contentPadding:
-                                          const EdgeInsets.symmetric(
-                                        horizontal: 20,
-                                        vertical: 16,
-                                      ),
-                                      labelStyle:
-                                          TextStyle(color: Colors.grey[600]),
-                                    ),
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return isIndonesian
-                                            ? 'Email harus diisi'
-                                            : 'Email is required';
-                                      }
-                                      if (!value.contains('@')) {
-                                        return isIndonesian
-                                            ? 'Format email tidak valid'
-                                            : 'Invalid email format';
-                                      }
-                                      return null;
-                                    },
-                                  ),
+                                ForgotPasswordForm(
+                                  emailController: _emailController,
+                                  isIndonesian: isIndonesian,
                                 ),
                                 const SizedBox(height: 32),
-
-                                // Send Button
-                                Container(
-                                  width: double.infinity,
-                                  height: 56,
-                                  decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                      colors: [
-                                        Color(0xFF4CAF50),
-                                        Color(0xFF388E3C),
-                                      ],
-                                    ),
-                                    borderRadius: BorderRadius.circular(16),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: const Color(0xFF4CAF50)
-                                            .withOpacity(0.3),
-                                        blurRadius: 20,
-                                        offset: const Offset(0, 10),
-                                      ),
-                                    ],
-                                  ),
-                                  child: ElevatedButton(
-                                    onPressed:
-                                        _isLoading ? null : _sendResetEmail,
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.transparent,
-                                      shadowColor: Colors.transparent,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(16),
-                                      ),
-                                    ),
-                                    child: _isLoading
-                                        ? const SizedBox(
-                                            height: 24,
-                                            width: 24,
-                                            child: CircularProgressIndicator(
-                                              color: Colors.white,
-                                              strokeWidth: 2.5,
-                                            ),
-                                          )
-                                        : Text(
-                                            isIndonesian
-                                                ? 'Kirim Link Reset'
-                                                : 'Send Reset Link',
-                                            style: const TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.white,
-                                              letterSpacing: 0.5,
-                                            ),
-                                          ),
-                                  ),
+                                ForgotPasswordButton(
+                                  isLoading: _isLoading,
+                                  onPressed: _sendResetEmail,
+                                  buttonText: isIndonesian
+                                      ? 'Kirim Link Reset'
+                                      : 'Send Reset Link',
                                 ),
                               ] else ...[
-                                // Success State
-                                Container(
-                                  padding: const EdgeInsets.all(20),
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        Colors.green[400]!,
-                                        Colors.teal[600]!,
-                                      ],
-                                    ),
-                                    shape: BoxShape.circle,
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.green.withOpacity(0.3),
-                                        blurRadius: 20,
-                                        offset: const Offset(0, 10),
-                                      ),
-                                    ],
-                                  ),
-                                  child: const Icon(
-                                    Icons.mark_email_read_rounded,
-                                    size: 50,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                const SizedBox(height: 24),
-                                Text(
-                                  isIndonesian
-                                      ? 'Email Terkirim!'
-                                      : 'Email Sent!',
-                                  style: const TextStyle(
-                                    fontSize: 28,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.black87,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20),
-                                  child: Text(
-                                    isIndonesian
-                                        ? 'Kami telah mengirimkan link reset password ke ${_emailController.text}. Silakan cek email Anda.'
-                                        : 'We have sent a password reset link to ${_emailController.text}. Please check your email.',
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Colors.grey[600],
-                                      height: 1.5,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
+                                ForgotPasswordSuccess(
+                                  email: _emailController.text,
+                                  isIndonesian: isIndonesian,
                                 ),
                                 const SizedBox(height: 40),
-
-                                // Back to Login Button
-                                Container(
-                                  width: double.infinity,
-                                  height: 56,
-                                  decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                      colors: [
-                                        Color(0xFF4CAF50),
-                                        Color(0xFF388E3C),
-                                      ],
-                                    ),
-                                    borderRadius: BorderRadius.circular(16),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: const Color(0xFF4CAF50)
-                                            .withOpacity(0.3),
-                                        blurRadius: 20,
-                                        offset: const Offset(0, 10),
-                                      ),
-                                    ],
-                                  ),
-                                  child: ElevatedButton(
-                                    onPressed: () => Navigator.pop(context),
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.transparent,
-                                      shadowColor: Colors.transparent,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(16),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      isIndonesian
-                                          ? 'Kembali ke Login'
-                                          : 'Back to Login',
-                                      style: const TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
-                                        letterSpacing: 0.5,
-                                      ),
-                                    ),
-                                  ),
+                                ForgotPasswordButton(
+                                  isLoading: false,
+                                  onPressed: () => Navigator.pop(context),
+                                  buttonText: isIndonesian
+                                      ? 'Kembali ke Login'
+                                      : 'Back to Login',
                                 ),
                               ],
 
