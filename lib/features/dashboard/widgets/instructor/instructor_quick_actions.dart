@@ -20,16 +20,17 @@ class InstructorQuickActions extends StatelessWidget {
           onTap: () => Navigator.pushNamed(context, '/instructor/classes'),
         ),
         _ActionCard(
-          title: 'My Students',
-          icon: Icons.people,
+          title: 'QR Codes',
+          icon: Icons.qr_code,
           color: Colors.blue,
-          onTap: () => Navigator.pushNamed(context, '/instructor/students'),
+          onTap: () => Navigator.pushNamed(context, '/instructor/qr-codes'),
         ),
         _ActionCard(
-          title: 'My Schedule',
-          icon: Icons.calendar_month,
+          title: 'Absence Approval',
+          icon: Icons.approval,
           color: Colors.orange,
-          onTap: () => Navigator.pushNamed(context, '/instructor/schedule'),
+          onTap: () =>
+              Navigator.pushNamed(context, '/instructor/absence-approval'),
         ),
         _ActionCard(
           title: 'Attendance',
@@ -79,7 +80,7 @@ class _ActionCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.1),
+              color: Colors.grey.withValues(alpha: 0.1),
               spreadRadius: 1,
               blurRadius: 4,
               offset: const Offset(0, 2),
@@ -92,7 +93,7 @@ class _ActionCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
+                color: color.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, color: color, size: 28),

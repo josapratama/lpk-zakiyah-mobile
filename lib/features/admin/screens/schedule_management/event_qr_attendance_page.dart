@@ -27,13 +27,10 @@ class _EventQRAttendancePageState extends State<EventQRAttendancePage> {
 
   @override
   Widget build(BuildContext context) {
-    // QR data contains full URL for web access
-    // Format: https://your-domain.com/attendance?event={scheduleId}
-    // For development/testing, use a placeholder URL
+    // QR data contains full URL for web access via Firebase Hosting
+    // Format: https://your-firebase-app.web.app/attendance?event={scheduleId}
     final qrData =
-        'https://lpkzakiyah.com/attendance?event=${widget.schedule.id}';
-    // Alternative for local testing:
-    // final qrData = 'lpkzakiyah://attendance?event=${widget.schedule.id}';
+        'https://lpk-zakiyah-5981b.web.app/#/attendance?event=${widget.schedule.id}';
 
     return Scaffold(
       appBar: AppBar(

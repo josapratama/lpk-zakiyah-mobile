@@ -21,6 +21,7 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
 
   bool _isProcessing = false;
   bool _hasScanned = false;
+  bool _torchEnabled = false;
 
   @override
   void dispose() {
@@ -45,26 +46,17 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
         iconTheme: const IconThemeData(color: Colors.white),
         actions: [
           IconButton(
-            icon: ValueListenableBuilder(
-              valueListenable: _controller.torchState,
-              builder: (context, state, child) {
-                switch (state) {
-                  case TorchState.off:
-                    return const Icon(Icons.flash_off, color: Colors.grey);
-                  case TorchState.on:
-                    return const Icon(Icons.flash_on, color: Colors.yellow);
-                }
-              },
+            icon: Icon(
+              _torchEnabled ? Icons.flash_on : Icons.flash_off,
+              color: _torchEnabled ? Colors.yellow : Colors.grey,
             ),
-            onPressed: () => _controller.toggleTorch(),
+            onPressed: () {
+              setState(() => _torchEnabled = !_torchEnabled);
+              _controller.toggleTorch();
+            },
           ),
           IconButton(
-            icon: ValueListenableBuilder(
-              valueListenable: _controller.cameraFacingState,
-              builder: (context, state, child) {
-                return const Icon(Icons.cameraswitch);
-              },
-            ),
+            icon: const Icon(Icons.cameraswitch),
             onPressed: () => _controller.switchCamera(),
           ),
         ],
@@ -264,11 +256,14 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
       }
 
       // Record attendance
-      await _attendanceService.checkIn(
+      await _attendanceService.recordClassAttendance(
         userId: user.uid,
         userName: user.displayName ?? user.email ?? 'Student',
+        userEmail: user.email ?? '',
         classId: validation['classId'],
         className: validation['className'],
+        qrCodeId: validation['qrCodeId'],
+        classDate: validation['classDate'],
       );
 
       // Show success

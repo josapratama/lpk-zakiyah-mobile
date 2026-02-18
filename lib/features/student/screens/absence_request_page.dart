@@ -377,8 +377,7 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    DateFormat('EEEE, dd MMMM yyyy', 'id_ID')
-                        .format(_selectedDate),
+                    DateFormat('EEEE, dd MMMM yyyy').format(_selectedDate),
                     style: const TextStyle(fontSize: 16),
                   ),
                   const Icon(Icons.arrow_drop_down),

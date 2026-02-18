@@ -175,7 +175,7 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
             ),
             items: _classesWithQR.map((item) {
               final classItem = item['class'];
-              return DropdownMenuItem(
+              return DropdownMenuItem<String>(
                 value: classItem.id,
                 child: Text(classItem.name),
               );

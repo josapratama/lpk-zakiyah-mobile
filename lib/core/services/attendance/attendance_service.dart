@@ -252,4 +252,45 @@ class AttendanceService {
       return false;
     }
   }
+
+  // Record class attendance (for class QR code system)
+  Future<void> recordClassAttendance({
+    required String userId,
+    required String userName,
+    required String userEmail,
+    required String classId,
+    required String className,
+    required String qrCodeId,
+    required DateTime classDate,
+  }) async {
+    try {
+      // Check if already attended this class session
+      final existingAttendance = await _attendanceCollection
+          .where('userId', isEqualTo: userId)
+          .where('qrCodeId', isEqualTo: qrCodeId)
+          .limit(1)
+          .get();
+
+      if (existingAttendance.docs.isNotEmpty) {
+        throw Exception('Anda sudah presensi untuk kelas ini');
+      }
+
+      // Record attendance
+      final now = DateTime.now();
+      await _attendanceCollection.add({
+        'userId': userId,
+        'userName': userName,
+        'userEmail': userEmail,
+        'classId': classId,
+        'className': className,
+        'qrCodeId': qrCodeId,
+        'classDate': Timestamp.fromDate(classDate),
+        'checkInTime': Timestamp.fromDate(now),
+        'status': 'hadir',
+        'createdAt': Timestamp.fromDate(now),
+      });
+    } catch (e) {
+      throw Exception('Failed to record class attendance: $e');
+    }
+  }
 }

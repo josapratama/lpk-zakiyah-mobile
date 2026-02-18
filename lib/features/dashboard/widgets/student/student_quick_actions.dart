@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../absensi/screens/presensi_qr_code_page.dart';
 import '../../../akademik/screens/jadwal_page.dart';
 import '../../../akademik/screens/cek_nilai_page.dart';
 import '../../../akademik/screens/data_akademik_page.dart';
 import '../../../chat/screens/konsultasi_instruktur_page.dart';
 import '../../../akademik/screens/tugas_akhir_page.dart';
 import '../../../akademik/screens/kemajuan_belajar_page.dart';
-import '../../../settings/screens/akreditasi_page.dart';
 
 class StudentQuickActions extends StatelessWidget {
   const StudentQuickActions({super.key});
@@ -36,14 +34,16 @@ class StudentQuickActions extends StatelessWidget {
             children: [
               _QuickActionItem(
                 icon: Iconsax.scan_barcode,
-                label: 'Presensi',
+                label: 'Scan QR',
                 color: Colors.green,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => PresensiQRCodePage(),
-                  ),
-                ),
+                onTap: () => Navigator.pushNamed(context, '/user/qr-scanner'),
+              ),
+              _QuickActionItem(
+                icon: Iconsax.note_text,
+                label: 'Izin/Sakit',
+                color: Colors.orange,
+                onTap: () =>
+                    Navigator.pushNamed(context, '/user/absence-request'),
               ),
               _QuickActionItem(
                 icon: Iconsax.calendar,
@@ -66,7 +66,7 @@ class StudentQuickActions extends StatelessWidget {
               _QuickActionItem(
                 icon: Iconsax.book,
                 label: 'Akademik',
-                color: Colors.orange,
+                color: Colors.red,
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -87,7 +87,7 @@ class StudentQuickActions extends StatelessWidget {
               _QuickActionItem(
                 icon: Iconsax.document_text,
                 label: 'Tugas',
-                color: Colors.red,
+                color: Colors.indigo,
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => TugasAkhirPage()),
@@ -96,22 +96,12 @@ class StudentQuickActions extends StatelessWidget {
               _QuickActionItem(
                 icon: Iconsax.chart,
                 label: 'Progress',
-                color: Colors.indigo,
+                color: Colors.amber,
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => KemajuanBelajarPage(),
                   ),
-                ),
-              ),
-              _QuickActionItem(
-                icon: Iconsax.medal_star,
-                label: 'Akreditasi',
-                color: Colors.amber,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const AkreditasiPage()),
                 ),
               ),
             ],

@@ -142,6 +142,22 @@ class StudentDrawer extends StatelessWidget {
                     },
                   ),
                   _DrawerItem(
+                    icon: Iconsax.scan_barcode,
+                    title: 'Scan QR Presensi',
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, '/user/qr-scanner');
+                    },
+                  ),
+                  _DrawerItem(
+                    icon: Iconsax.note_text,
+                    title: 'Ajukan Izin/Sakit',
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, '/user/absence-request');
+                    },
+                  ),
+                  _DrawerItem(
                     icon: Iconsax.task_square,
                     title: 'Cek Nilai',
                     onTap: () {
