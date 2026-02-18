@@ -4,9 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/providers/language_provider.dart';
 import '../../../profile/screens/akun_page.dart';
-import '../../../profile/screens/kelola_akun_page.dart';
 import '../../../berita/screens/news_feed_page.dart';
-import '../../../berita/screens/create_news_page.dart';
 import '../../../akademik/screens/jadwal_page.dart';
 import '../../../akademik/screens/cek_nilai_page.dart';
 import '../../../akademik/screens/data_akademik_page.dart';
@@ -113,19 +111,8 @@ class StudentDrawer extends StatelessWidget {
                       Navigator.pop(context);
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => AkunPage()),
-                      );
-                    },
-                  ),
-                  _DrawerItem(
-                    icon: Iconsax.edit,
-                    title: 'Kelola Akun',
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
                         MaterialPageRoute(
-                            builder: (context) => KelolaAkunPage()),
+                            builder: (context) => const AkunPage()),
                       );
                     },
                   ),
@@ -139,18 +126,6 @@ class StudentDrawer extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                             builder: (context) => const NewsFeedPage()),
-                      );
-                    },
-                  ),
-                  _DrawerItem(
-                    icon: Iconsax.add_square,
-                    title: 'Buat Berita',
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const CreateNewsPage()),
                       );
                     },
                   ),
@@ -227,14 +202,6 @@ class StudentDrawer extends StatelessWidget {
                     },
                   ),
                   const Divider(height: 1, thickness: 1),
-                  _DrawerItem(
-                    icon: Iconsax.crown,
-                    title: 'Admin Panel',
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.pushNamed(context, '/admin-settings');
-                    },
-                  ),
                   _DrawerItem(
                     icon: Iconsax.setting_2,
                     title: lang.t('settings'),
