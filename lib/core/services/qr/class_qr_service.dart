@@ -291,3 +291,32 @@ class ClassQRService {
     }
   }
 }
+
+
+  // Generate QR codes for next N weeks for a recurring schedule
+  Future<void> generateQRCodesForNextWeeks(
+    RecurringScheduleModel schedule,
+    int weeks,
+  ) async {
+    final startDate = DateTime.now();
+    final endDate = startDate.add(Duration(days: weeks * 7));
+    await autoGenerateQRCodesForSchedule(schedule, startDate, endDate);
+  }
+
+  // Batch generate QR codes for all active recurring schedules
+  Future<void> batchGenerateQRCodesForAllSchedules({
+    required List<RecurringScheduleModel> schedules,
+    int weeksAhead = 2,
+  }) async {
+    try {
+      final startDate = DateTime.now();
+      final endDate = startDate.add(Duration(days: weeksAhead * 7));
+
+      for (var schedule in schedules) {
+        await autoGenerateQRCodesForSchedule(schedule, startDate, endDate);
+      }
+    } catch (e) {
+      throw Exception('Failed to batch generate QR codes: $e');
+    }
+  }
+}
