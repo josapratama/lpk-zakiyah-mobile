@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import '../../berita/screens/news_feed_page.dart';
+import '../../../berita/screens/news_feed_page.dart';
 
-class RecentNewsCarousel extends StatefulWidget {
-  const RecentNewsCarousel({super.key});
+class StudentNewsCarousel extends StatefulWidget {
+  const StudentNewsCarousel({super.key});
 
   @override
-  State<RecentNewsCarousel> createState() => _RecentNewsCarouselState();
+  State<StudentNewsCarousel> createState() => _StudentNewsCarouselState();
 }
 
-class _RecentNewsCarouselState extends State<RecentNewsCarousel> {
+class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
   final PageController _pageController = PageController(viewportFraction: 0.9);
   int _currentPage = 0;
 

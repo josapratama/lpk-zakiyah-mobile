@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
-import '../../../core/services/auth_service.dart';
-import '../../../core/providers/language_provider.dart';
-import '../../profile/screens/akun_page.dart';
-import '../../profile/screens/kelola_akun_page.dart';
-import '../../berita/screens/news_feed_page.dart';
-import '../../berita/screens/create_news_page.dart';
-import '../../akademik/screens/jadwal_page.dart';
-import '../../akademik/screens/cek_nilai_page.dart';
-import '../../akademik/screens/data_akademik_page.dart';
-import '../../settings/screens/user_guide_page.dart';
-import '../../settings/screens/about_app_page.dart';
-import '../../settings/screens/akreditasi_page.dart';
-import '../../settings/screens/setting_page.dart';
+import '../../../../core/services/auth_service.dart';
+import '../../../../core/providers/language_provider.dart';
+import '../../../profile/screens/akun_page.dart';
+import '../../../profile/screens/kelola_akun_page.dart';
+import '../../../berita/screens/news_feed_page.dart';
+import '../../../berita/screens/create_news_page.dart';
+import '../../../akademik/screens/jadwal_page.dart';
+import '../../../akademik/screens/cek_nilai_page.dart';
+import '../../../akademik/screens/data_akademik_page.dart';
+import '../../../settings/screens/user_guide_page.dart';
+import '../../../settings/screens/about_app_page.dart';
+import '../../../settings/screens/akreditasi_page.dart';
+import '../../../settings/screens/setting_page.dart';
 
-class DashboardDrawer extends StatelessWidget {
+class StudentDrawer extends StatelessWidget {
   final AuthService authService;
   final VoidCallback onLogout;
 
-  const DashboardDrawer({
+  const StudentDrawer({
     super.key,
     required this.authService,
     required this.onLogout,

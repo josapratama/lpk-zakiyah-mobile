@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../core/services/auth_service.dart';
+import '../../../../core/services/auth_service.dart';
 
-class DashboardHeader extends StatelessWidget {
+class StudentHeader extends StatelessWidget {
   final DateTime selectedDate;
   final VoidCallback onDateTap;
   final AuthService authService;
 
-  const DashboardHeader({
+  const StudentHeader({
     super.key,
     required this.selectedDate,
     required this.onDateTap,

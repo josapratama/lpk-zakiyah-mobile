@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
-class StatisticsSection extends StatelessWidget {
-  const StatisticsSection({super.key});
+class StudentStatisticsGrid extends StatelessWidget {
+  const StudentStatisticsGrid({super.key});
 
   @override
   Widget build(BuildContext context) {

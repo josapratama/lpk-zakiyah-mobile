@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
 import 'package:iconsax/iconsax.dart';
-import 'dashboard_page.dart';
+import 'student/student_dashboard_page.dart';
 import '../../../shared/widgets/search_widget.dart';
 import '../../chat/screens/messenger_page.dart';
 import '../../profile/screens/akun_page.dart';
@@ -18,7 +18,7 @@ class _MainWrapperState extends State<MainWrapper> {
   late PageController _pageController;
 
   final List<Widget> _pages = [
-    DashboardPage(),
+    StudentDashboardPage(),
     SearchPage(),
     MessengerPage(),
     AkunPage(),

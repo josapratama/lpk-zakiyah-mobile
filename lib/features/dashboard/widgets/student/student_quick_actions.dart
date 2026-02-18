@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../absensi/screens/presensi_qr_code_page.dart';
-import '../../akademik/screens/jadwal_page.dart';
-import '../../akademik/screens/cek_nilai_page.dart';
-import '../../akademik/screens/data_akademik_page.dart';
-import '../../chat/screens/konsultasi_instruktur_page.dart';
-import '../../akademik/screens/tugas_akhir_page.dart';
-import '../../akademik/screens/kemajuan_belajar_page.dart';
-import '../../settings/screens/akreditasi_page.dart';
+import '../../../absensi/screens/presensi_qr_code_page.dart';
+import '../../../akademik/screens/jadwal_page.dart';
+import '../../../akademik/screens/cek_nilai_page.dart';
+import '../../../akademik/screens/data_akademik_page.dart';
+import '../../../chat/screens/konsultasi_instruktur_page.dart';
+import '../../../akademik/screens/tugas_akhir_page.dart';
+import '../../../akademik/screens/kemajuan_belajar_page.dart';
+import '../../../settings/screens/akreditasi_page.dart';
 
-class QuickActionsGrid extends StatelessWidget {
-  const QuickActionsGrid({super.key});
+class StudentQuickActions extends StatelessWidget {
+  const StudentQuickActions({super.key});
 
   @override
   Widget build(BuildContext context) {

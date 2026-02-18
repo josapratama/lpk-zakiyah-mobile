@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../absensi/screens/presensi_qr_code_page.dart';
+import '../../../absensi/screens/presensi_qr_code_page.dart';
 
-class AttendanceReminderCard extends StatelessWidget {
+class StudentAttendanceReminder extends StatelessWidget {
   final bool hasCheckedInToday;
   final bool isLoading;
 
-  const AttendanceReminderCard({
+  const StudentAttendanceReminder({
     super.key,
     required this.hasCheckedInToday,
     required this.isLoading,

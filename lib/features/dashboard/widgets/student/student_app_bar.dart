@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
-import '../../../core/providers/language_provider.dart';
-import '../../berita/screens/create_news_page.dart';
-import '../../settings/screens/notification_sound_page.dart';
-import '../../settings/screens/language_selector_page.dart';
-import '../../settings/screens/setting_page.dart';
+import '../../../../core/providers/language_provider.dart';
+import '../../../berita/screens/create_news_page.dart';
+import '../../../settings/screens/notification_sound_page.dart';
+import '../../../settings/screens/language_selector_page.dart';
+import '../../../settings/screens/setting_page.dart';
 
-class DashboardAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const DashboardAppBar({super.key});
+class StudentAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const StudentAppBar({super.key});
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);

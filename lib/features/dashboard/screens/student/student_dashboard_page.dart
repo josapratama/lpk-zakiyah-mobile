@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
-import '../../../core/services/auth_service.dart';
-import '../../../core/services/attendance_service.dart';
-import '../../../core/providers/language_provider.dart';
-import '../../auth/screens/login_page.dart';
-import '../widgets/dashboard_app_bar.dart';
-import '../widgets/dashboard_header.dart';
-import '../widgets/attendance_reminder_card.dart';
-import '../widgets/statistics_section.dart';
-import '../widgets/quick_actions_grid.dart';
-import '../widgets/recent_news_carousel.dart';
-import '../widgets/dashboard_drawer.dart';
+import '../../../../core/services/auth_service.dart';
+import '../../../../core/services/attendance_service.dart';
+import '../../../../core/providers/language_provider.dart';
+import '../../../auth/screens/login_page.dart';
+import '../../widgets/student/student_app_bar.dart';
+import '../../widgets/student/student_header.dart';
+import '../../widgets/student/student_attendance_reminder.dart';
+import '../../widgets/student/student_statistics_grid.dart';
+import '../../widgets/student/student_quick_actions.dart';
+import '../../widgets/student/student_news_carousel.dart';
+import '../../widgets/student/student_drawer.dart';
 
-class DashboardPage extends StatefulWidget {
-  const DashboardPage({super.key});
+class StudentDashboardPage extends StatefulWidget {
+  const StudentDashboardPage({super.key});
 
   @override
-  State<DashboardPage> createState() => _DashboardPageState();
+  State<StudentDashboardPage> createState() => _StudentDashboardPageState();
 }
 
-class _DashboardPageState extends State<DashboardPage> {
+class _StudentDashboardPageState extends State<StudentDashboardPage> {
   final AuthService _authService = AuthService();
   final AttendanceService _attendanceService = AttendanceService();
   DateTime _selectedDate = DateTime.now();
@@ -129,8 +129,8 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-      appBar: const DashboardAppBar(),
-      drawer: DashboardDrawer(
+      appBar: const StudentAppBar(),
+      drawer: StudentDrawer(
         authService: _authService,
         onLogout: _showLogoutDialog,
       ),
@@ -138,26 +138,26 @@ class _DashboardPageState extends State<DashboardPage> {
         child: Column(
           children: [
             // Header with Calendar
-            DashboardHeader(
+            StudentHeader(
               selectedDate: _selectedDate,
               onDateTap: _selectDate,
               authService: _authService,
             ),
 
             // Attendance Reminder Card
-            AttendanceReminderCard(
+            StudentAttendanceReminder(
               hasCheckedInToday: _hasCheckedInToday,
               isLoading: _isLoadingAttendance,
             ),
 
             // Statistics Cards
-            const StatisticsSection(),
+            const StudentStatisticsGrid(),
 
             // Quick Actions
-            const QuickActionsGrid(),
+            const StudentQuickActions(),
 
             // Recent News
-            const RecentNewsCarousel(),
+            const StudentNewsCarousel(),
 
             const SizedBox(height: 20),
           ],
