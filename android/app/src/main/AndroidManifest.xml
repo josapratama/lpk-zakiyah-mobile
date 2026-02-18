@@ -36,6 +36,19 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- Deep Link Intent Filter for Event Attendance -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                
+                <!-- Custom scheme -->
+                <data android:scheme="lpkzakiyah" android:host="attendance" />
+                
+                <!-- HTTPS URLs -->
+                <data android:scheme="https" android:host="lpkzakiyah.com" android:pathPrefix="/attendance" />
+            </intent-filter>
         </activity>
 
         <!-- This is needed by Flutter to generate GeneratedPluginRegistrant.java -->
