@@ -20,12 +20,6 @@ class AdminQuickActions extends StatelessWidget {
           onTap: () => Navigator.pushNamed(context, '/admin/users'),
         ),
         _ActionCard(
-          title: 'Generate QR Code',
-          icon: Icons.qr_code,
-          color: Colors.blue,
-          onTap: () => Navigator.pushNamed(context, '/admin-qr-generator'),
-        ),
-        _ActionCard(
           title: 'Manage Classes',
           icon: Icons.class_,
           color: Colors.deepPurple,
@@ -67,6 +61,12 @@ class AdminQuickActions extends StatelessWidget {
           icon: Icons.fact_check,
           color: Colors.pink,
           onTap: () => Navigator.pushNamed(context, '/admin/attendance'),
+        ),
+        _ActionCard(
+          title: 'QR Settings',
+          icon: Icons.qr_code_2,
+          color: Colors.blue,
+          onTap: () => Navigator.pushNamed(context, '/admin/qr-settings'),
         ),
       ],
     );

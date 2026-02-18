@@ -1,0 +1,293 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'dart:math';
+import '../../models/class_qr_code_model.dart';
+import '../../models/recurring_schedule_model.dart';
+
+class ClassQRService {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  CollectionReference get _qrCodesCollection =>
+      _firestore.collection('class_qr_codes');
+  CollectionReference get _settingsCollection =>
+      _firestore.collection('qr_settings');
+
+  // Get QR settings
+  Future<QRCodeSettings> getQRSettings() async {
+    try {
+      final doc = await _settingsCollection.doc('default').get();
+      if (doc.exists) {
+        return QRCodeSettings.fromFirestore(doc);
+      }
+      // Return default settings if not exists
+      return QRCodeSettings(
+        id: 'default',
+        bufferMinutesBefore: 30,
+        bufferMinutesAfter: 0,
+        autoGenerate: true,
+        updatedAt: DateTime.now(),
+        updatedBy: 'system',
+      );
+    } catch (e) {
+      throw Exception('Failed to get QR settings: $e');
+    }
+  }
+
+  // Update QR settings
+  Future<void> updateQRSettings({
+    required int bufferMinutesBefore,
+    required int bufferMinutesAfter,
+    required bool autoGenerate,
+    required String updatedBy,
+  }) async {
+    try {
+      final settings = QRCodeSettings(
+        id: 'default',
+        bufferMinutesBefore: bufferMinutesBefore,
+        bufferMinutesAfter: bufferMinutesAfter,
+        autoGenerate: autoGenerate,
+        updatedAt: DateTime.now(),
+        updatedBy: updatedBy,
+      );
+
+      await _settingsCollection.doc('default').set(settings.toFirestore());
+    } catch (e) {
+      throw Exception('Failed to update QR settings: $e');
+    }
+  }
+
+  // Generate unique QR code data
+  String _generateQRCodeData(String classId, DateTime classDate) {
+    final random = Random();
+    final timestamp = classDate.millisecondsSinceEpoch;
+    final randomStr = random.nextInt(999999).toString().padLeft(6, '0');
+    return 'CLASS_${classId}_${timestamp}_$randomStr';
+  }
+
+  // Generate QR code for a class session
+  Future<String> generateQRCodeForClass({
+    required String classId,
+    required String className,
+    required DateTime classDate,
+    required DateTime startTime,
+    required DateTime endTime,
+  }) async {
+    try {
+      final settings = await getQRSettings();
+
+      // Calculate QR validity period
+      final qrValidFrom = startTime.subtract(
+        Duration(minutes: settings.bufferMinutesBefore),
+      );
+      final qrValidUntil = endTime.add(
+        Duration(minutes: settings.bufferMinutesAfter),
+      );
+
+      // Generate unique QR code data
+      final qrCodeData = _generateQRCodeData(classId, classDate);
+
+      final qrCode = ClassQRCodeModel(
+        id: '',
+        classId: classId,
+        className: className,
+        classDate: classDate,
+        startTime: startTime,
+        endTime: endTime,
+        qrValidFrom: qrValidFrom,
+        qrValidUntil: qrValidUntil,
+        qrCodeData: qrCodeData,
+        isActive: true,
+        createdAt: DateTime.now(),
+      );
+
+      final docRef = await _qrCodesCollection.add(qrCode.toFirestore());
+      return docRef.id;
+    } catch (e) {
+      throw Exception('Failed to generate QR code: $e');
+    }
+  }
+
+  // Get active QR code for a class on specific date
+  Future<ClassQRCodeModel?> getActiveQRCodeForClass(
+    String classId,
+    DateTime date,
+  ) async {
+    try {
+      final startOfDay = DateTime(date.year, date.month, date.day);
+      final endOfDay = startOfDay.add(const Duration(days: 1));
+
+      final snapshot = await _qrCodesCollection
+          .where('classId', isEqualTo: classId)
+          .where('classDate',
+              isGreaterThanOrEqualTo: Timestamp.fromDate(startOfDay))
+          .where('classDate', isLessThan: Timestamp.fromDate(endOfDay))
+          .where('isActive', isEqualTo: true)
+          .limit(1)
+          .get();
+
+      if (snapshot.docs.isEmpty) return null;
+
+      return ClassQRCodeModel.fromFirestore(snapshot.docs.first);
+    } catch (e) {
+      throw Exception('Failed to get active QR code: $e');
+    }
+  }
+
+  // Validate QR code
+  Future<Map<String, dynamic>> validateQRCode(String qrCodeData) async {
+    try {
+      final snapshot = await _qrCodesCollection
+          .where('qrCodeData', isEqualTo: qrCodeData)
+          .limit(1)
+          .get();
+
+      if (snapshot.docs.isEmpty) {
+        return {
+          'valid': false,
+          'message': 'QR Code tidak valid',
+        };
+      }
+
+      final qrCode = ClassQRCodeModel.fromFirestore(snapshot.docs.first);
+
+      if (!qrCode.isActive) {
+        return {
+          'valid': false,
+          'message': 'QR Code sudah tidak aktif',
+        };
+      }
+
+      if (!qrCode.isValid) {
+        if (qrCode.isExpired) {
+          return {
+            'valid': false,
+            'message': 'QR Code sudah kadaluarsa',
+          };
+        } else {
+          return {
+            'valid': false,
+            'message': 'QR Code belum berlaku',
+          };
+        }
+      }
+
+      return {
+        'valid': true,
+        'classId': qrCode.classId,
+        'className': qrCode.className,
+        'classDate': qrCode.classDate,
+        'qrCodeId': qrCode.id,
+      };
+    } catch (e) {
+      throw Exception('Failed to validate QR code: $e');
+    }
+  }
+
+  // Deactivate QR code
+  Future<void> deactivateQRCode(String qrCodeId) async {
+    try {
+      await _qrCodesCollection.doc(qrCodeId).update({'isActive': false});
+    } catch (e) {
+      throw Exception('Failed to deactivate QR code: $e');
+    }
+  }
+
+  // Get all QR codes for a class
+  Stream<List<ClassQRCodeModel>> getQRCodesForClass(String classId) {
+    return _qrCodesCollection
+        .where('classId', isEqualTo: classId)
+        .orderBy('classDate', descending: true)
+        .snapshots()
+        .map((snapshot) => snapshot.docs
+            .map((doc) => ClassQRCodeModel.fromFirestore(doc))
+            .toList());
+  }
+
+  // Auto-generate QR codes for recurring schedule
+  Future<void> autoGenerateQRCodesForSchedule(
+    RecurringScheduleModel schedule,
+    DateTime startDate,
+    DateTime endDate,
+  ) async {
+    try {
+      final settings = await getQRSettings();
+      if (!settings.autoGenerate) return;
+
+      // Generate QR codes for each class session in the date range
+      DateTime currentDate = startDate;
+      while (currentDate.isBefore(endDate) ||
+          currentDate.isAtSameMomentAs(endDate)) {
+        // Check if this day matches the schedule
+        if (_isDayMatch(currentDate, schedule.dayOfWeek)) {
+          // Check if QR code already exists for this date
+          final existing = await getActiveQRCodeForClass(
+            schedule.classId,
+            currentDate,
+          );
+
+          if (existing == null) {
+            // Create class session times for this date
+            final startTime = DateTime(
+              currentDate.year,
+              currentDate.month,
+              currentDate.day,
+              schedule.startTime.hour,
+              schedule.startTime.minute,
+            );
+
+            final endTime = DateTime(
+              currentDate.year,
+              currentDate.month,
+              currentDate.day,
+              schedule.endTime.hour,
+              schedule.endTime.minute,
+            );
+
+            // Generate QR code
+            await generateQRCodeForClass(
+              classId: schedule.classId,
+              className: schedule.className,
+              classDate: currentDate,
+              startTime: startTime,
+              endTime: endTime,
+            );
+          }
+        }
+
+        currentDate = currentDate.add(const Duration(days: 1));
+      }
+    } catch (e) {
+      throw Exception('Failed to auto-generate QR codes: $e');
+    }
+  }
+
+  // Helper to check if date matches day of week
+  bool _isDayMatch(DateTime date, String dayOfWeek) {
+    final dayNames = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday'
+    ];
+    return dayNames[date.weekday - 1] == dayOfWeek;
+  }
+
+  // Clean up expired QR codes (can be run periodically)
+  Future<void> cleanupExpiredQRCodes() async {
+    try {
+      final now = DateTime.now();
+      final snapshot = await _qrCodesCollection
+          .where('qrValidUntil', isLessThan: Timestamp.fromDate(now))
+          .where('isActive', isEqualTo: true)
+          .get();
+
+      for (var doc in snapshot.docs) {
+        await doc.reference.update({'isActive': false});
+      }
+    } catch (e) {
+      throw Exception('Failed to cleanup expired QR codes: $e');
+    }
+  }
+}
