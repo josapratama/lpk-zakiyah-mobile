@@ -65,22 +65,4 @@ firebase.json
 firestore.rules
 firestore.indexes.json
 
-# Temporary documentation files
-*_SUMMARY.md
-*_GUIDE.md
-*_SETUP.md
-CHECKLIST.md
-CLEANUP_*.md
-COMPLETE_*.md
-COMPLETION_*.md
-DASHBOARD_*.md
-FINAL_*.md
-FIX_*.md
-PHASE_*.md
-QUICK_*.md
-ROLE_*.md
-SYSTEM_*.md
-TESTING_*.md
-TROUBLESHOOTING.md
-IMPLEMENTATION_*.md
-COMMIT_GUIDE.md
+docs/
