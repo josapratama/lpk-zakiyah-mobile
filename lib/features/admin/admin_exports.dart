@@ -25,3 +25,6 @@ export 'screens/news_management/create_news_page.dart';
 
 // Reports
 export 'screens/reports/attendance_report_page.dart';
+
+// QR Management
+export 'screens/qr_management/qr_settings_page.dart';

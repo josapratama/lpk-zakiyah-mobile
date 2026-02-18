@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import '../../../../core/services/qr/class_qr_service.dart';
 import '../../../../core/services/services_exports.dart';
-import '../../../../core/models/class_qr_code_model.dart';
 
 class QRSettingsPage extends StatefulWidget {
   const QRSettingsPage({super.key});

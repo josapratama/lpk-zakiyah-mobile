@@ -23,3 +23,6 @@ export 'content/content_exports.dart';
 
 // Facility Services
 export 'facility/room_service.dart';
+
+// QR Services
+export 'qr/class_qr_service.dart';

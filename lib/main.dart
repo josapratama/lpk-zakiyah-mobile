@@ -95,6 +95,7 @@ class MyApp extends StatelessWidget {
         '/admin/rooms': (context) => const RoomManagementPage(),
         '/admin/recurring-schedules': (context) =>
             const RecurringScheduleManagementPage(),
+        '/admin/qr-settings': (context) => const QRSettingsPage(),
         '/user/materials': (context) => const UserMaterialsPage(),
         '/user/schedules': (context) => const UserSchedulesPage(),
         // Public attendance form (accessible without login)
