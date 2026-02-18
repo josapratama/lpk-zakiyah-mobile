@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../core/services/auth_service.dart';
+import '../../../../core/services/services_exports.dart';
 
 class StudentHeader extends StatelessWidget {
   final DateTime selectedDate;

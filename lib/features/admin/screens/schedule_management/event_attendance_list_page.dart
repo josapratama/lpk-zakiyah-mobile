@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../core/models/schedule_model.dart';
-import '../../../core/models/event_attendance_model.dart';
-import '../../../core/services/event_attendance_service.dart';
+import '../../../../core/models/schedule_model.dart';
+import '../../../../core/models/event_attendance_model.dart';
+import '../../../../core/services/services_exports.dart';
 
 class EventAttendanceListPage extends StatefulWidget {
   final ScheduleModel schedule;

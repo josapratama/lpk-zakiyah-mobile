@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../core/models/schedule_model.dart';
-import '../../../core/services/schedule_service.dart';
-import '../../../core/services/event_attendance_service.dart';
+import '../../../core/services/services_exports.dart';
 
 class PublicEventAttendanceFormPage extends StatefulWidget {
   final String scheduleId;

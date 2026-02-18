@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 // Core
-import '../../../core/services/user_service.dart';
-import '../../../core/services/auth_service.dart';
+import '../../../core/services/services_exports.dart';
 
 class AdminSettingsPage extends StatefulWidget {
   const AdminSettingsPage({super.key});

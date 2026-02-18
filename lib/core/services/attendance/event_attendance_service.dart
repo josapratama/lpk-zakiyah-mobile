@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../models/event_attendance_model.dart';
-import '../models/schedule_model.dart';
+import '../../models/event_attendance_model.dart';
+import '../../models/schedule_model.dart';
 
 /// Service for managing event attendance (public/guest attendees)
 class EventAttendanceService {

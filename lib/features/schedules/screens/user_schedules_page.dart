@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/intl.dart';
-import '../../../core/services/schedule_service.dart';
+import '../../../core/services/services_exports.dart';
 import '../../../core/models/schedule_model.dart';
 import 'schedule_detail_page.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../utils/create_admin.dart';
-import '../../../core/services/auth_service.dart';
+import '../../../../core/services/services_exports.dart';
 
 /// Halaman untuk setup admin pertama
 /// PENTING: Hapus route ke halaman ini setelah admin dibuat!

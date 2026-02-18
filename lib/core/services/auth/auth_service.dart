@@ -3,7 +3,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'firebase_service.dart';
 import 'auth_state_service.dart';
-import '../models/user_model.dart';
+import '../../models/user_model.dart';
 
 /// Service untuk mengelola Authentication
 class AuthService {

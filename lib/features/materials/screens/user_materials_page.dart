@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../core/services/material_service.dart';
+import '../../../core/services/services_exports.dart';
 import '../../../core/models/material_model.dart';
 import 'material_detail_page.dart';
 

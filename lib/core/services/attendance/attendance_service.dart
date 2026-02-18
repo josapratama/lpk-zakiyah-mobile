@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../models/attendance_model.dart';
+import '../../models/attendance_model.dart';
 
 class AttendanceService {
   final CollectionReference _attendanceCollection =

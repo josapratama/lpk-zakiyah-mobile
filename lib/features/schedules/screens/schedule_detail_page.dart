@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../../core/services/schedule_service.dart';
+import '../../../core/services/services_exports.dart';
 import '../../../core/models/schedule_model.dart';
 
 class ScheduleDetailPage extends StatefulWidget {

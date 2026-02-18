@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../core/services/recurring_schedule_service.dart';
-import '../../../core/services/class_service.dart';
-import '../../../core/services/room_service.dart';
-import '../../../core/models/recurring_schedule_model.dart';
-import '../../../core/models/class_model.dart';
-import '../../../core/models/room_model.dart';
+import '../../../../core/services/services_exports.dart';
+import '../../../../core/models/recurring_schedule_model.dart';
+import '../../../../core/models/class_model.dart';
+import '../../../../core/models/room_model.dart';
 
 class CreateRecurringSchedulePage extends StatefulWidget {
   final RecurringScheduleModel? schedule;

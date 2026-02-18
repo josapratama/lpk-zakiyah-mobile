@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../core/services/attendance_service.dart';
-import '../../../core/models/attendance_model.dart';
+import '../../../../core/services/services_exports.dart';
+import '../../../../core/models/attendance_model.dart';
 
 class AttendanceReportPage extends StatefulWidget {
   const AttendanceReportPage({super.key});

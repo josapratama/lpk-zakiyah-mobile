@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../core/services/news_service.dart';
-import '../../../core/services/auth_service.dart';
+import '../../../core/services/services_exports.dart';
 import '../../../core/models/news_model.dart';
 import '../../../core/providers/language_provider.dart';
 import 'package:intl/intl.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../../core/services/user_management_service.dart';
-import '../../../core/models/user_model.dart';
+import '../../../../core/services/services_exports.dart';
+import '../../../../core/models/user_model.dart';
 
 class UserManagementPage extends StatefulWidget {
   const UserManagementPage({super.key});

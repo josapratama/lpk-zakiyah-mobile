@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/services/user_management_service.dart';
-import '../../../../core/services/attendance_service.dart';
-import '../../../../core/services/schedule_service.dart';
-import '../../../../core/services/auth_service.dart';
+import '../../../../core/services/services_exports.dart';
 import '../../widgets/admin/admin_app_bar.dart';
 import '../../widgets/admin/admin_welcome_section.dart';
 import '../../widgets/admin/admin_statistics_grid.dart';

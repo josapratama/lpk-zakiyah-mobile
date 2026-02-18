@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../../../core/services/auth_service.dart';
+import '../../../../core/services/services_exports.dart';
 
 class InstructorDrawer extends StatelessWidget {
   final AuthService authService;

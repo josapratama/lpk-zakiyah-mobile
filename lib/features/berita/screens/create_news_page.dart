@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
-import '../../../core/services/news_service.dart';
-import '../../../core/services/auth_service.dart';
-import '../../../core/services/storage_service.dart';
+import '../../../core/services/services_exports.dart';
 import '../../../core/providers/language_provider.dart';
 
 class CreateNewsPage extends StatefulWidget {

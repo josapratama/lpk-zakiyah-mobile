@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/services/auth_service.dart';
-import '../../../../core/services/class_service.dart';
-import '../../../../core/services/attendance_service.dart';
+import '../../../../core/services/services_exports.dart';
 import '../../widgets/instructor/instructor_app_bar.dart';
 import '../../widgets/instructor/instructor_welcome_section.dart';
 import '../../widgets/instructor/instructor_statistics_grid.dart';

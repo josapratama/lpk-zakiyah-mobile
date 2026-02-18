@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/services/auth_service.dart';
+import '../../../../core/services/services_exports.dart';
 import '../../../../core/providers/language_provider.dart';
 import '../../../profile/screens/akun_page.dart';
 import '../../../profile/screens/kelola_akun_page.dart';

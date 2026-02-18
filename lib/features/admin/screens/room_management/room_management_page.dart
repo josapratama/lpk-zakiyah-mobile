@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../core/services/room_service.dart';
-import '../../../core/models/room_model.dart';
+import '../../../../core/services/services_exports.dart';
+import '../../../../core/models/room_model.dart';
 import 'create_room_page.dart';
 
 class RoomManagementPage extends StatefulWidget {

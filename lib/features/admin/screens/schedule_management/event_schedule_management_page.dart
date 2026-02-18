@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/intl.dart';
-import '../../../core/services/schedule_service.dart';
-import '../../../core/services/user_service.dart';
-import '../../../core/services/event_attendance_service.dart';
-import '../../../core/models/schedule_model.dart';
-import '../../../core/models/user_model.dart';
+import '../../../../core/services/services_exports.dart';
+import '../../../../core/models/schedule_model.dart';
+import '../../../../core/models/user_model.dart';
 import 'event_qr_attendance_page.dart';
 import 'event_attendance_list_page.dart';
 
