@@ -1,37 +1,21 @@
-// ignore_for_file: unused_import
-
 import 'package:flutter/material.dart';
-import '../../../core/utils/app_localization.dart';
-import '../../dashboard/screens/dashboard_page.dart';
-import 'notification_provider_page.dart';
-import 'privacy_security_page.dart';
+import 'package:provider/provider.dart';
+import '../../../core/providers/language_provider.dart';
+import 'language_selector_page.dart';
 
-class SettingPage extends StatefulWidget {
-  @override
-  _SettingPageState createState() => _SettingPageState();
-}
-
-class _SettingPageState extends State<SettingPage> {
-  String _selectedLanguageCode = AppLocalization
-      .supportedLocales.first.languageCode; // Default language code
-  List<Locale> _supportedLocales = AppLocalization.supportedLocales;
+class SettingPage extends StatelessWidget {
+  const SettingPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final langProvider = Provider.of<LanguageProvider>(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalization.of(context)!
-            .translate('settings')), // Gunakan terjemahan
+        title: Text(langProvider.t('settings')),
         backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        foregroundColor: Colors.white,
         elevation: 0,
-        actions: [
-          IconButton(
-            icon: Icon(Icons.help_outline_sharp, color: Colors.white70),
-            onPressed: () {
-              print("Help Tapped");
-            },
-          ),
-        ],
       ),
       backgroundColor: const Color.fromARGB(255, 245, 245, 245),
       body: ListView(
@@ -40,8 +24,7 @@ class _SettingPageState extends State<SettingPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              AppLocalization.of(context)!
-                  .translate('general'), // Gunakan terjemahan
+              langProvider.t('general'),
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -49,8 +32,8 @@ class _SettingPageState extends State<SettingPage> {
               ),
             ),
           ),
-          _buildModernLanguageSetting(context),
-          Divider(
+          _buildLanguageSetting(context, langProvider),
+          const Divider(
             color: Colors.black,
             thickness: 1,
             indent: 20,
@@ -59,8 +42,7 @@ class _SettingPageState extends State<SettingPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             child: Text(
-              AppLocalization.of(context)!
-                  .translate('help'), // Gunakan terjemahan
+              langProvider.t('help'),
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -68,162 +50,96 @@ class _SettingPageState extends State<SettingPage> {
               ),
             ),
           ),
-          _buildModernSettingOption(
+          _buildSettingOption(
             icon: Icons.question_answer_outlined,
-            label: AppLocalization.of(context)!
-                .translate('app_questions'), // Gunakan terjemahan
+            label: langProvider.t('app_questions'),
             onTap: () {
-              // Navigasi atau logika untuk halaman pertanyaan
-              print('Pertanyaan Seputar Aplikasi Tapped');
+              // Navigate to FAQ page
             },
           ),
-          // Tambahkan opsi setting lainnya di sini jika ada
         ],
       ),
     );
   }
 
-  Widget _buildModernLanguageSetting(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.language, color: Colors.indigo),
-              SizedBox(width: 12),
-              Text(
-                AppLocalization.of(context)!
-                    .translate('language'), // Gunakan terjemahan
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey[800],
-                  fontWeight: FontWeight.w500,
+  Widget _buildLanguageSetting(
+      BuildContext context, LanguageProvider langProvider) {
+    final languageDisplay = langProvider.locale.languageCode == 'id'
+        ? 'Bahasa Indonesia'
+        : 'English';
+
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const LanguageSelectorPage(),
+          ),
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.language, color: Colors.indigo),
+                const SizedBox(width: 12),
+                Text(
+                  langProvider.t('language'),
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.grey[800],
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          DropdownButton<String>(
-            value: _selectedLanguageCode,
-            icon: Icon(Icons.arrow_drop_down, color: Colors.grey[600]),
-            iconSize: 28,
-            elevation: 4,
-            style: TextStyle(color: Colors.grey[800], fontSize: 16),
-            underline: Container(
-              height: 0,
+              ],
             ),
-            onChanged: (String? newLanguageCode) {
-              if (newLanguageCode != null) {
-                setState(() {
-                  _selectedLanguageCode = newLanguageCode;
-                  // Set locale aplikasi
-                  Locale newLocale = Locale(newLanguageCode);
-                  MyApp.setLocale(context, newLocale);
-                });
-                print('Bahasa diubah menjadi: $newLanguageCode');
-              }
-            },
-            items: _supportedLocales
-                .map<DropdownMenuItem<String>>((Locale locale) {
-              return DropdownMenuItem<String>(
-                value: locale.languageCode,
-                child: Text(AppLocalization.getDisplayLanguage(
-                    locale.languageCode)), // Tampilkan nama bahasa
-              );
-            }).toList(),
-          ),
-        ],
+            Row(
+              children: [
+                Text(
+                  languageDisplay,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey[600],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Icon(Icons.arrow_forward_ios,
+                    size: 16, color: Colors.grey[600]),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildModernSettingOption({
+  Widget _buildSettingOption({
     required IconData icon,
     required String label,
-    required Function() onTap,
+    required VoidCallback onTap,
   }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      child: Row(
-        children: [
-          Icon(icon, color: Colors.indigo),
-          SizedBox(width: 12),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[800],
-              fontWeight: FontWeight.w500,
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        child: Row(
+          children: [
+            Icon(icon, color: Colors.indigo),
+            const SizedBox(width: 12),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.grey[800],
+                fontWeight: FontWeight.w500,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
-}
-
-// Tambahkan ini di file main.dart (myapp.dart atau file utama aplikasi Anda)
-
-class MyApp extends StatefulWidget {
-  const MyApp({Key? key}) : super(key: key);
-
-  static void setLocale(BuildContext context, Locale newLocale) {
-    _MyAppState? state = context.findAncestorStateOfType<_MyAppState>();
-    state?.setLocale(newLocale);
-  }
-
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  Locale? _locale;
-
-  void setLocale(Locale locale) {
-    setState(() {
-      _locale = locale;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'LKP Zakiyah',
-      theme: ThemeData.light(),
-      darkTheme: ThemeData.dark(),
-      themeMode: ThemeMode.light,
-      locale: _locale,
-      supportedLocales: AppLocalization.supportedLocales,
-      localizationsDelegates: [
-        AppLocalization.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      localeResolutionCallback: (locale, supportedLocales) {
-        for (var supportedLocale in supportedLocales) {
-          if (supportedLocale.languageCode == locale?.languageCode) {
-            return supportedLocale;
-          }
-        }
-        return supportedLocales
-            .first; // Default ke bahasa pertama yang didukung
-      },
-      home: DashboardPage(), // Ganti dengan halaman dashboard Anda
-      debugShowCheckedModeBanner: false,
-    );
-  }
-}
-
-class GlobalCupertinoLocalizations {
-  static var delegate;
-}
-
-class GlobalWidgetsLocalizations {
-  static var delegate;
-}
-
-class GlobalMaterialLocalizations {
-  static var delegate;
 }
