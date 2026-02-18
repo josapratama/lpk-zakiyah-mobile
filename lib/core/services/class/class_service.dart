@@ -152,7 +152,7 @@ class ClassService {
   }
 
   /// Get class enrollments (students in a class)
-  Future<List<Map<String, dynamic>>> getClassEnrollments(String classId) async {
+  Future<List<String>> getClassEnrollments(String classId) async {
     try {
       final classDoc =
           await _firestore.collection(_collection).doc(classId).get();
@@ -160,9 +160,26 @@ class ClassService {
 
       final enrolledStudents =
           classDoc.data()?['enrolledStudents'] as List<dynamic>? ?? [];
-      return enrolledStudents.map((e) => e as Map<String, dynamic>).toList();
+      return enrolledStudents.map((e) => e.toString()).toList();
     } catch (e) {
       throw Exception('Failed to get class enrollments: $e');
+    }
+  }
+
+  /// Get classes where student is enrolled
+  Future<List<ClassModel>> getStudentClasses(String studentId) async {
+    try {
+      final snapshot = await _firestore
+          .collection(_collection)
+          .where('enrolledStudents', arrayContains: studentId)
+          .where('status', isEqualTo: 'active')
+          .get();
+
+      return snapshot.docs
+          .map((doc) => ClassModel.fromJson(doc.data(), doc.id))
+          .toList();
+    } catch (e) {
+      throw Exception('Failed to get student classes: $e');
     }
   }
 }
