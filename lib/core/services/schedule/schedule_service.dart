@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../models/schedule_model.dart';
+import '../../models/schedule_model.dart';
 
 /// Service untuk mengelola Class Schedules
 class ScheduleService {

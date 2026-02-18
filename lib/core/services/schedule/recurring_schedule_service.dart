@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../models/recurring_schedule_model.dart';
+import '../../models/recurring_schedule_model.dart';
 
 class RecurringScheduleService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;

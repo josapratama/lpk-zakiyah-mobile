@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../models/class_chat_model.dart';
+import '../../models/class_chat_model.dart';
 
 class ClassChatService {
   final CollectionReference _chatCollection =
