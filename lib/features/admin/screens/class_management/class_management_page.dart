@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../core/services/class_service.dart';
-import '../../../core/models/class_model.dart';
+import '../../../../core/services/services_exports.dart';
+import '../../../../core/models/class_model.dart';
 import 'create_class_page.dart';
 import 'class_detail_page.dart';
 

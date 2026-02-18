@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../core/models/class_model.dart';
-import '../../../core/models/class_enrollment_model.dart';
-import '../../../core/models/curriculum_model.dart';
-import '../../../core/services/class_enrollment_service.dart';
-import '../../../core/services/curriculum_service.dart';
+import '../../../../core/models/class_model.dart';
+import '../../../../core/models/class_enrollment_model.dart';
+import '../../../../core/models/curriculum_model.dart';
+import '../../../../core/services/services_exports.dart';
 import 'add_student_to_class_page.dart';
-import 'create_curriculum_page.dart';
+import '../curriculum/create_curriculum_page.dart';
 import 'class_chat_page.dart';
 
 class ClassDetailPage extends StatefulWidget {

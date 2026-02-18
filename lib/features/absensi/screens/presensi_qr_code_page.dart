@@ -3,8 +3,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 // Core
-import '../../../core/services/attendance_service.dart';
-import '../../../core/services/auth_service.dart';
+import '../../../core/services/services_exports.dart';
 import '../../../core/models/attendance_model.dart';
 
 class PresensiQRCodePage extends StatefulWidget {

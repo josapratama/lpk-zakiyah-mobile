@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../core/models/curriculum_model.dart';
-import '../../../core/models/material_model.dart';
-import '../../../core/models/user_model.dart';
-import '../../../core/services/curriculum_service.dart';
-import '../../../core/services/material_service.dart';
-import '../../../core/services/user_service.dart';
+import '../../../../core/models/curriculum_model.dart';
+import '../../../../core/models/material_model.dart';
+import '../../../../core/models/user_model.dart';
+import '../../../../core/services/services_exports.dart';
 
 class CreateCurriculumPage extends StatefulWidget {
   final String classId;

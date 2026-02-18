@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../core/models/news_model.dart';
-import '../../../core/services/news_service.dart';
+import '../../../../core/models/news_model.dart';
+import '../../../../core/services/services_exports.dart';
 import 'create_news_page.dart';
 
 class NewsManagementPage extends StatefulWidget {

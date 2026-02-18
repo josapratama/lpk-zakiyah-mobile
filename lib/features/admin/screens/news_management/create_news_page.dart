@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../core/models/news_model.dart';
-import '../../../core/services/news_service.dart';
-import '../../../core/services/auth_service.dart';
+import '../../../../core/models/news_model.dart';
+import '../../../../core/services/services_exports.dart';
 
 class CreateNewsPage extends StatefulWidget {
   final NewsModel? news; // For editing

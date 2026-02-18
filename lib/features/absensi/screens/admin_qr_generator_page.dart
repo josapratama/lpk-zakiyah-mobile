@@ -3,8 +3,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 // Core
-import '../../../core/services/attendance_service.dart';
-import '../../../core/services/auth_service.dart';
+import '../../../core/services/services_exports.dart';
 import '../../../core/models/attendance_model.dart';
 
 class AdminQRGeneratorPage extends StatefulWidget {

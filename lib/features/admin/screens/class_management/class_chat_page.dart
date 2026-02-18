@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../../../core/models/class_model.dart';
-import '../../../core/models/class_chat_model.dart';
-import '../../../core/services/class_chat_service.dart';
-import '../../../core/services/auth_service.dart';
+import '../../../../core/models/class_model.dart';
+import '../../../../core/models/class_chat_model.dart';
+import '../../../../core/services/services_exports.dart';
 
 class ClassChatPage extends StatefulWidget {
   final ClassModel classItem;

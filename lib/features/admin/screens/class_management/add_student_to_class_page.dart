@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../core/models/class_model.dart';
-import '../../../core/models/user_model.dart';
-import '../../../core/services/user_service.dart';
-import '../../../core/services/class_enrollment_service.dart';
+import '../../../../core/models/class_model.dart';
+import '../../../../core/models/user_model.dart';
+import '../../../../core/services/services_exports.dart';
 
 class AddStudentToClassPage extends StatefulWidget {
   final ClassModel classItem;

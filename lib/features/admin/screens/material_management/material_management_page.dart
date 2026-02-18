@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../../core/services/material_service.dart';
-import '../../../core/models/material_model.dart';
+import '../../../../core/services/services_exports.dart';
+import '../../../../core/models/material_model.dart';
 
 class MaterialManagementPage extends StatefulWidget {
   const MaterialManagementPage({super.key});
