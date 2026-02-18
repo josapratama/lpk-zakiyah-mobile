@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/services/services_exports.dart';
-import '../widgets/login_header.dart';
-import '../widgets/login_form.dart';
-import '../widgets/login_buttons.dart';
+import '../widgets/login/login_widgets_exports.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});

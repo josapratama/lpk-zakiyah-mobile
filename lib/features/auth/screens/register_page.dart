@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/providers/language_provider.dart';
-import '../widgets/register_header.dart';
-import '../widgets/register_form_fields.dart';
-import '../widgets/user_type_selector.dart';
-import '../widgets/register_button.dart';
+import '../widgets/register/register_widgets_exports.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
