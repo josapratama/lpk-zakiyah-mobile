@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:iconsax/iconsax.dart';
 
 // Core
@@ -10,20 +9,21 @@ import '../../../core/providers/language_provider.dart';
 import '../../settings/screens/setting_page.dart';
 import '../../settings/screens/language_selector_page.dart';
 import '../../auth/screens/login_page.dart';
-import 'manage_account_page.dart';
+import 'edit_profile_page.dart';
+import 'change_password_page.dart';
 import '../../academic/screens/check_grades_page.dart';
 import '../../academic/screens/schedule_page.dart';
 import '../../academic/screens/learning_progress_page.dart';
-// import '../../absensi/screens/absensi_karyawan_page.dart'; // REMOVED: Old absensi folder
+import 'package:provider/provider.dart';
 
-class AkunPage extends StatefulWidget {
-  const AkunPage.AccountPage({super.key});
+class AccountPage extends StatefulWidget {
+  const AccountPage({super.key});
 
   @override
-  State<AkunPage> createState() => _AkunPageState();
+  State<AccountPage> createState() => _AccountPageState();
 }
 
-class _AkunPageState extends State<AkunPage> {
+class _AccountPageState extends State<AccountPage> {
   final AuthService _authService = AuthService();
 
   @override
@@ -155,6 +155,65 @@ class _AkunPageState extends State<AkunPage> {
 
                 const SizedBox(height: 20),
 
+                // Account Management Section
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.05),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        lang.t('manage_account'),
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      _buildMenuItem(
+                        icon: Iconsax.edit,
+                        title: 'Edit Profil',
+                        subtitle: 'Ubah nama, telepon, alamat',
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const EditProfilePage(),
+                            ),
+                          );
+                        },
+                      ),
+                      const Divider(height: 1),
+                      _buildMenuItem(
+                        icon: Iconsax.lock,
+                        title: 'Ganti Password',
+                        subtitle: 'Ubah kata sandi akun',
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const ChangePasswordPage(),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
                 // Quick Actions
                 Container(
                   margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -173,9 +232,9 @@ class _AkunPageState extends State<AkunPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Aksi Cepat',
-                        style: TextStyle(
+                      Text(
+                        lang.t('settings'),
+                        style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
@@ -184,18 +243,6 @@ class _AkunPageState extends State<AkunPage> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          _buildQuickAction(
-                            icon: Iconsax.edit,
-                            label: 'Edit Profil',
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => ManageAccountPage(),
-                                ),
-                              );
-                            },
-                          ),
                           _buildQuickAction(
                             icon: Iconsax.language_square,
                             label: lang.t('language'),
@@ -267,8 +314,7 @@ class _AkunPageState extends State<AkunPage> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  const CekNilaiPage.CheckGradesPage(),
+                              builder: (context) => const CheckGradesPage(),
                             ),
                           );
                         },
@@ -479,7 +525,7 @@ class _AkunPageState extends State<AkunPage> {
             Text(lang.t('logout')),
           ],
         ),
-        content: const Text('Apakah Anda yakin ingin keluar?'),
+        content: Text(lang.t('logout_confirm')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -520,8 +566,9 @@ class _AkunPageState extends State<AkunPage> {
       }
     } catch (e) {
       if (mounted) {
+        final lang = Provider.of<LanguageProvider>(context, listen: false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal logout: $e')),
+          SnackBar(content: Text('${lang.t('failed_to_logout')}: $e')),
         );
       }
     }
