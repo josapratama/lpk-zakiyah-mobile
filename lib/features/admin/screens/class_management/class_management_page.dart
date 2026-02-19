@@ -20,7 +20,7 @@ class _ClassManagementPageState extends State<ClassManagementPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Class Management'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
@@ -31,7 +31,7 @@ class _ClassManagementPageState extends State<ClassManagementPage> {
         },
         icon: const Icon(Icons.add),
         label: const Text('Add Class'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       ),
       body: StreamBuilder<List<ClassModel>>(
         stream: _classService.getAllClasses(),

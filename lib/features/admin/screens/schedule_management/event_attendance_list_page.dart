@@ -23,7 +23,7 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Event Attendances'),
-        backgroundColor: Colors.purple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
         actions: [
           IconButton(
             icon: const Icon(Icons.download),
@@ -37,7 +37,7 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
           // Event Info
           Container(
             padding: const EdgeInsets.all(16),
-            color: Colors.purple[50],
+            color: Colors.green[50],
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -126,7 +126,8 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Row(
                         children: [
-                          Icon(Icons.people, color: Colors.purple[700]),
+                          const Icon(Icons.people,
+                              color: Color.fromARGB(255, 130, 160, 130)),
                           const SizedBox(width: 8),
                           Text(
                             '${attendances.length} Peserta Hadir',
@@ -164,7 +165,7 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
       margin: const EdgeInsets.only(bottom: 12),
       child: ExpansionTile(
         leading: CircleAvatar(
-          backgroundColor: Colors.purple,
+          backgroundColor: const Color.fromARGB(255, 130, 160, 130),
           child: Text(
             attendance.fullName[0].toUpperCase(),
             style: const TextStyle(color: Colors.white),

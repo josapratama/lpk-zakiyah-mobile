@@ -35,7 +35,7 @@ class _EventQRAttendancePageState extends State<EventQRAttendancePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('QR Code Attendance'),
-        backgroundColor: Colors.purple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -327,7 +327,7 @@ class _EventQRAttendancePageState extends State<EventQRAttendancePage> {
             width: 24,
             height: 24,
             decoration: BoxDecoration(
-              color: Colors.purple,
+              color: const Color.fromARGB(255, 130, 160, 130),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(

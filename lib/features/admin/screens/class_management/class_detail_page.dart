@@ -44,7 +44,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.classItem.name),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
         bottom: TabBar(
           controller: _tabController,
           tabs: const [
@@ -73,7 +73,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
                   ),
                 );
               },
-              backgroundColor: Colors.deepPurple,
+              backgroundColor: const Color.fromARGB(255, 130, 160, 130),
               child: const Icon(Icons.add),
             )
           : null,
@@ -154,7 +154,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: Colors.deepPurple),
+          Icon(icon, size: 20, color: const Color.fromARGB(255, 130, 160, 130)),
           const SizedBox(width: 12),
           Text(
             '$label: ',
@@ -200,7 +200,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
                 icon: const Icon(Icons.person_add),
                 label: const Text('Add Student'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.deepPurple,
+                  backgroundColor: const Color.fromARGB(255, 130, 160, 130),
                 ),
               ),
             ],
@@ -233,7 +233,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
                     margin: const EdgeInsets.only(bottom: 12),
                     child: ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: Colors.deepPurple,
+                        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
                         child: Text(
                           enrollment.studentName.substring(0, 1).toUpperCase(),
                           style: const TextStyle(color: Colors.white),
@@ -282,7 +282,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
               margin: const EdgeInsets.only(bottom: 12),
               child: ListTile(
                 leading: CircleAvatar(
-                  backgroundColor: Colors.deepPurple,
+                  backgroundColor: const Color.fromARGB(255, 130, 160, 130),
                   child: Text(
                     curriculum.order.toString(),
                     style: const TextStyle(color: Colors.white),

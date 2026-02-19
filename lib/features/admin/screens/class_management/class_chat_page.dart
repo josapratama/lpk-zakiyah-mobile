@@ -40,7 +40,7 @@ class _ClassChatPageState extends State<ClassChatPage> {
             ),
           ],
         ),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       ),
       body: Column(
         children: [
@@ -122,7 +122,7 @@ class _ClassChatPageState extends State<ClassChatPage> {
                 ),
                 const SizedBox(width: 8),
                 CircleAvatar(
-                  backgroundColor: Colors.deepPurple,
+                  backgroundColor: const Color.fromARGB(255, 130, 160, 130),
                   child: IconButton(
                     icon: const Icon(Icons.send, color: Colors.white),
                     onPressed: _sendMessage,
@@ -146,7 +146,7 @@ class _ClassChatPageState extends State<ClassChatPage> {
           maxWidth: MediaQuery.of(context).size.width * 0.7,
         ),
         decoration: BoxDecoration(
-          color: isMe ? Colors.deepPurple : Colors.grey[200],
+          color: isMe ? const Color.fromARGB(255, 130, 160, 130) : Colors.grey[200],
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
@@ -157,7 +157,7 @@ class _ClassChatPageState extends State<ClassChatPage> {
                 message.senderName,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: isMe ? Colors.white70 : Colors.deepPurple,
+                  color: isMe ? Colors.white70 : const Color.fromARGB(255, 130, 160, 130),
                   fontSize: 12,
                 ),
               ),

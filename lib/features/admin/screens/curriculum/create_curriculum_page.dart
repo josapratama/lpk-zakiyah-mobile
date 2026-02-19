@@ -85,7 +85,7 @@ class _CreateCurriculumPageState extends State<CreateCurriculumPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Add Curriculum'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       ),
       body: _isLoadingData
           ? const Center(child: CircularProgressIndicator())
@@ -265,7 +265,7 @@ class _CreateCurriculumPageState extends State<CreateCurriculumPage> {
                             }
                           });
                         },
-                        selectedColor: Colors.deepPurple,
+                        selectedColor: const Color.fromARGB(255, 130, 160, 130),
                         labelStyle: TextStyle(
                           color: isSelected ? Colors.white : Colors.black,
                         ),
@@ -292,7 +292,7 @@ class _CreateCurriculumPageState extends State<CreateCurriculumPage> {
                           ? null
                           : _submit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.deepPurple,
+                        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
                       ),
                       child: _isLoading
                           ? const CircularProgressIndicator(color: Colors.white)

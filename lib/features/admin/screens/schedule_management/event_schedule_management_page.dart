@@ -36,11 +36,11 @@ class _EventScheduleManagementPageState
     return Scaffold(
       appBar: AppBar(
         title: const Text('One-Time Events'),
-        backgroundColor: Colors.purple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showAddScheduleDialog(),
-        backgroundColor: Colors.purple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
         icon: const Icon(Icons.add),
         label: const Text('Add Event'),
       ),
@@ -80,7 +80,7 @@ class _EventScheduleManagementPageState
                           onSelected: (selected) {
                             setState(() => _selectedFilter = filter);
                           },
-                          selectedColor: Colors.purple,
+                          selectedColor: const Color.fromARGB(255, 130, 160, 130),
                           labelStyle: TextStyle(
                             color: _selectedFilter == filter
                                 ? Colors.white
@@ -278,7 +278,7 @@ class _EventScheduleManagementPageState
                   icon: const Icon(Icons.qr_code, size: 18),
                   label: const Text('QR Code'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.purple,
+                    backgroundColor: const Color.fromARGB(255, 130, 160, 130),
                   ),
                 ),
                 OutlinedButton.icon(

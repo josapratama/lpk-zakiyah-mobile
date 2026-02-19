@@ -34,7 +34,7 @@ class _UserManagementPageState extends State<UserManagementPage>
     return Scaffold(
       appBar: AppBar(
         title: const Text('User Management'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
         bottom: TabBar(
           controller: _tabController,
           tabs: const [
@@ -343,7 +343,7 @@ class _UserManagementPageState extends State<UserManagementPage>
         onSelected: (selected) {
           setState(() => _filterStatus = value);
         },
-        selectedColor: Colors.deepPurple,
+        selectedColor: const Color.fromARGB(255, 130, 160, 130),
         labelStyle: TextStyle(
           color: isSelected ? Colors.white : Colors.black87,
         ),
@@ -401,7 +401,7 @@ class _UserManagementPageState extends State<UserManagementPage>
       case 'suspended':
         return Colors.grey;
       case 'admin':
-        return Colors.purple;
+        return const Color.fromARGB(255, 130, 160, 130);
       case 'user':
         return Colors.blue;
       default:

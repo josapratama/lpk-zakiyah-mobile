@@ -19,7 +19,7 @@ class _AttendanceReportPageState extends State<AttendanceReportPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Attendance Reports'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       ),
       body: Column(
         children: [

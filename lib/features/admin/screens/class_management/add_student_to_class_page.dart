@@ -77,7 +77,7 @@ class _AddStudentToClassPageState extends State<AddStudentToClassPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Add Student'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       ),
       body: Column(
         children: [
@@ -140,7 +140,7 @@ class _AddStudentToClassPageState extends State<AddStudentToClassPage> {
                             margin: const EdgeInsets.only(bottom: 12),
                             child: ListTile(
                               leading: CircleAvatar(
-                                backgroundColor: Colors.deepPurple,
+                                backgroundColor: const Color.fromARGB(255, 130, 160, 130),
                                 child: Text(
                                   user.displayName
                                       .substring(0, 1)
