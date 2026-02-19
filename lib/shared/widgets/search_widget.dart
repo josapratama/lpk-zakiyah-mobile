@@ -7,7 +7,8 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   final TextEditingController _searchController = TextEditingController();
-  final FocusNode _focusNode = FocusNode(); // Fokus untuk menangani kolom pencarian
+  final FocusNode _focusNode =
+      FocusNode(); // Fokus untuk menangani kolom pencarian
   List<String> _allItems = [
     'Absensi Siswa',
     'Absensi Karyawan',
@@ -60,12 +61,13 @@ class _SearchPageState extends State<SearchPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white, // Background halaman putih
       appBar: AppBar(
-        title: Text('Pencarian'),
+        title: const Text('Pencarian'),
         backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        foregroundColor: Colors.white,
         elevation: 0,
       ),
+      backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -78,7 +80,8 @@ class _SearchPageState extends State<SearchPage> {
               decoration: InputDecoration(
                 labelText: 'Cari sesuatu...',
                 hintText: 'Masukkan kata kunci...',
-                prefixIcon: Icon(Icons.search, color: const Color.fromARGB(255, 86, 88, 92)),
+                prefixIcon: Icon(Icons.search,
+                    color: const Color.fromARGB(255, 86, 88, 92)),
                 suffixIcon: _searchController.text.isEmpty
                     ? null
                     : IconButton(
@@ -90,15 +93,17 @@ class _SearchPageState extends State<SearchPage> {
                           });
                         },
                       ),
-                filled: true,               // Enable fill color
-                fillColor: Colors.white,    // Background putih
+                filled: true, // Enable fill color
+                fillColor: Colors.white, // Background putih
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: const Color.fromARGB(255, 86, 88, 92), width: 1),
+                  borderSide: BorderSide(
+                      color: const Color.fromARGB(255, 86, 88, 92), width: 1),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: const Color.fromARGB(255, 86, 88, 92), width: 2),
+                  borderSide: BorderSide(
+                      color: const Color.fromARGB(255, 86, 88, 92), width: 2),
                 ),
               ),
               onChanged: _search,
@@ -122,14 +127,17 @@ class _SearchPageState extends State<SearchPage> {
                               _searchResults[index],
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
-                            leading: Icon(Icons.search, color: const Color.fromARGB(255, 86, 88, 92)),
+                            leading: Icon(Icons.search,
+                                color: const Color.fromARGB(255, 86, 88, 92)),
                             trailing: IconButton(
                               icon: Icon(Icons.delete, color: Colors.grey),
                               onPressed: () => _deleteItem(index),
                             ),
                             onTap: () {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text('Anda memilih ${_searchResults[index]}')),
+                                SnackBar(
+                                    content: Text(
+                                        'Anda memilih ${_searchResults[index]}')),
                               );
                             },
                           ),
