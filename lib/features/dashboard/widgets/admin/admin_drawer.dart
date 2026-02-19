@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
+import '../../../../core/providers/language_provider.dart';
 
 class AdminDrawer extends StatelessWidget {
   final AuthService authService;
@@ -12,30 +14,23 @@ class AdminDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LanguageProvider>(context);
+
     return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          _buildDrawerHeader(),
+          _buildDrawerHeader(lang),
           _buildDrawerItem(
             context,
             icon: Icons.dashboard,
-            title: 'Dashboard',
+            title: lang.t('dashboard'),
             onTap: () => Navigator.pop(context),
           ),
           _buildDrawerItem(
             context,
-            icon: Icons.people,
-            title: 'User Management',
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.pushNamed(context, '/admin/users');
-            },
-          ),
-          _buildDrawerItem(
-            context,
             icon: Icons.class_,
-            title: 'Class Management',
+            title: lang.t('class_management'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/admin/classes');
@@ -44,7 +39,7 @@ class AdminDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.meeting_room,
-            title: 'Room Management',
+            title: lang.t('room_management'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/admin/rooms');
@@ -53,7 +48,7 @@ class AdminDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.repeat,
-            title: 'Recurring Schedules',
+            title: lang.t('recurring_schedules'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/admin/recurring-schedules');
@@ -62,7 +57,7 @@ class AdminDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.book,
-            title: 'Material Management',
+            title: lang.t('material_management'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/admin/materials');
@@ -71,7 +66,7 @@ class AdminDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.calendar_month,
-            title: 'One-Time Events',
+            title: lang.t('one_time_events'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/admin/schedules');
@@ -80,7 +75,7 @@ class AdminDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.newspaper,
-            title: 'News Management',
+            title: lang.t('news_management'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/admin/news');
@@ -88,45 +83,68 @@ class AdminDrawer extends StatelessWidget {
           ),
           _buildDrawerItem(
             context,
-            icon: Icons.fact_check,
-            title: 'Attendance Reports',
+            icon: Icons.qr_code_2,
+            title: 'QR Code Settings',
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, '/admin/attendance');
-            },
-          ),
-          _buildDrawerItem(
-            context,
-            icon: Icons.qr_code,
-            title: 'QR Code Generator',
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.pushNamed(context, '/admin-qr-generator');
+              Navigator.pushNamed(context, '/admin/qr-settings');
             },
           ),
           const Divider(),
           _buildDrawerItem(
             context,
-            icon: Icons.settings,
-            title: 'Settings',
+            icon: Icons.language,
+            title: lang.t('language'),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, '/admin-settings');
+              _showLanguageDialog(context, lang);
+            },
+          ),
+          _buildDrawerItem(
+            context,
+            icon: Icons.settings,
+            title: lang.t('settings'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, '/settings');
             },
           ),
           _buildDrawerItem(
             context,
             icon: Icons.logout,
-            title: 'Logout',
+            title: lang.t('logout'),
             color: Colors.red,
             onTap: () async {
-              await authService.signOut();
-              if (context.mounted) {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/login',
-                  (route) => false,
-                );
+              final confirmed = await showDialog<bool>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: Text(lang.t('logout')),
+                  content: Text(lang.t('logout_confirm')),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context, false),
+                      child: Text(lang.t('cancel')),
+                    ),
+                    ElevatedButton(
+                      onPressed: () => Navigator.pop(context, true),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                      ),
+                      child: Text(lang.t('logout')),
+                    ),
+                  ],
+                ),
+              );
+
+              if (confirmed == true) {
+                await authService.signOut();
+                if (context.mounted) {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    '/login',
+                    (route) => false,
+                  );
+                }
               }
             },
           ),
@@ -135,11 +153,14 @@ class AdminDrawer extends StatelessWidget {
     );
   }
 
-  Widget _buildDrawerHeader() {
+  Widget _buildDrawerHeader(LanguageProvider lang) {
     return DrawerHeader(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [Colors.deepPurple, Colors.purpleAccent],
+          colors: [
+            Color.fromARGB(255, 130, 160, 130),
+            Color(0xFF4CAF50),
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -152,11 +173,11 @@ class AdminDrawer extends StatelessWidget {
             radius: 30,
             backgroundColor: Colors.white,
             child: Icon(Icons.admin_panel_settings,
-                size: 35, color: Colors.deepPurple),
+                size: 35, color: Color.fromARGB(255, 130, 160, 130)),
           ),
           const SizedBox(height: 10),
           Text(
-            FirebaseAuth.instance.currentUser?.displayName ?? 'Admin',
+            FirebaseAuth.instance.currentUser?.displayName ?? lang.t('admin'),
             style: const TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -189,6 +210,99 @@ class AdminDrawer extends StatelessWidget {
         style: TextStyle(color: color),
       ),
       onTap: onTap,
+    );
+  }
+
+  void _showLanguageDialog(BuildContext context, LanguageProvider lang) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(lang.t('select_language')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildLanguageTile(
+              context,
+              lang,
+              '🇮🇩',
+              'Bahasa Indonesia',
+              'id',
+            ),
+            _buildLanguageTile(
+              context,
+              lang,
+              '🇬🇧',
+              'English',
+              'en',
+            ),
+            _buildLanguageTile(
+              context,
+              lang,
+              '🇨🇳',
+              '中文',
+              'zh',
+            ),
+            _buildLanguageTile(
+              context,
+              lang,
+              '🇰🇷',
+              '한국어',
+              'ko',
+            ),
+            _buildLanguageTile(
+              context,
+              lang,
+              '🇯🇵',
+              '日本語',
+              'ja',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLanguageTile(
+    BuildContext context,
+    LanguageProvider lang,
+    String flag,
+    String name,
+    String code,
+  ) {
+    final isSelected = lang.locale.languageCode == code;
+
+    return ListTile(
+      leading: Text(flag, style: const TextStyle(fontSize: 24)),
+      title: Text(name),
+      trailing: isSelected
+          ? const Icon(Icons.check_circle,
+              color: Color.fromARGB(255, 130, 160, 130))
+          : null,
+      selected: isSelected,
+      selectedTileColor:
+          const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
+      onTap: () async {
+        // Map language codes to country codes
+        final countryCode = {
+              'id': 'ID',
+              'en': 'US',
+              'zh': 'CN',
+              'ko': 'KR',
+              'ja': 'JP',
+            }[code] ??
+            'US';
+
+        await lang.changeLanguage(code, countryCode);
+        if (context.mounted) {
+          Navigator.pop(context);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(lang.t('language_changed')),
+              backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+            ),
+          );
+        }
+      },
     );
   }
 }

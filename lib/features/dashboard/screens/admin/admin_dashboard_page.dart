@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
+import '../../../../core/providers/language_provider.dart';
 import '../../widgets/admin/admin_app_bar.dart';
 import '../../widgets/admin/admin_welcome_section.dart';
 import '../../widgets/admin/admin_statistics_grid.dart';
@@ -32,17 +34,11 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
 
   Future<void> _loadStatistics() async {
     try {
-      // Load user statistics
       final userStats = await _userManagementService.getUserStatistics();
-
-      // Load today's attendance (get first value from stream)
       final attendanceList =
           await _attendanceService.getTodayAttendance().first;
-
-      // Load schedule statistics
       final scheduleStats = await _scheduleService.getScheduleStatistics();
 
-      // Count active schedules (upcoming + scheduled)
       final upcomingCount = scheduleStats['upcoming'] ?? 0;
       final scheduledCount = scheduleStats['scheduled'] ?? 0;
       final activeSchedules = upcomingCount + scheduledCount;
@@ -56,8 +52,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     } catch (e) {
       setState(() => _isLoading = false);
       if (mounted) {
+        final lang = Provider.of<LanguageProvider>(context, listen: false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat statistik: $e')),
+          SnackBar(content: Text('${lang.t('failed_to_load_stats')}: $e')),
         );
       }
     }
@@ -70,6 +67,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LanguageProvider>(context);
+
     return Scaffold(
       backgroundColor: Colors.grey[100],
       appBar: AdminAppBar(
@@ -87,22 +86,17 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Welcome Section
                     const AdminWelcomeSection(),
                     const SizedBox(height: 24),
-
-                    // Statistics Cards
                     AdminStatisticsGrid(
                       userStats: _userStats,
                       todayAttendance: _todayAttendance,
                       activeSchedules: _activeSchedules,
                     ),
                     const SizedBox(height: 24),
-
-                    // Quick Actions
-                    const Text(
-                      'Quick Actions',
-                      style: TextStyle(
+                    Text(
+                      lang.t('quick_actions'),
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),

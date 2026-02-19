@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/providers/language_provider.dart';
 
 class AdminWelcomeSection extends StatelessWidget {
   const AdminWelcomeSection({super.key});
@@ -7,12 +9,16 @@ class AdminWelcomeSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
+    final lang = Provider.of<LanguageProvider>(context);
 
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Colors.deepPurple, Colors.purpleAccent],
+          colors: [
+            Color.fromARGB(255, 130, 160, 130),
+            Color(0xFF4CAF50),
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -28,7 +34,7 @@ class AdminWelcomeSection extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Colors.deepPurple,
+                color: Color.fromARGB(255, 130, 160, 130),
               ),
             ),
           ),
@@ -37,15 +43,15 @@ class AdminWelcomeSection extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Welcome back,',
-                  style: TextStyle(
+                Text(
+                  lang.t('welcome_back'),
+                  style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 14,
                   ),
                 ),
                 Text(
-                  user?.displayName ?? 'Admin',
+                  user?.displayName ?? lang.t('admin'),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,

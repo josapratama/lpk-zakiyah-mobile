@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/providers/language_provider.dart';
 
 class AdminStatisticsGrid extends StatelessWidget {
   final Map<String, int> userStats;
@@ -14,6 +16,8 @@ class AdminStatisticsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LanguageProvider>(context);
+
     return GridView.count(
       crossAxisCount: 2,
       shrinkWrap: true,
@@ -23,29 +27,29 @@ class AdminStatisticsGrid extends StatelessWidget {
       childAspectRatio: 1.7,
       children: [
         _StatCard(
-          title: 'Total Users',
+          title: lang.t('total_users'),
           value: '${userStats['total'] ?? 0}',
           icon: Icons.people,
           color: Colors.blue,
         ),
         _StatCard(
-          title: 'Pending Approvals',
+          title: lang.t('pending_approvals'),
           value: '${userStats['pending'] ?? 0}',
           icon: Icons.pending_actions,
           color: Colors.orange,
           badge: userStats['pending'] ?? 0,
         ),
         _StatCard(
-          title: 'Today\'s Attendance',
+          title: lang.t('today_attendance'),
           value: '$todayAttendance',
           icon: Icons.check_circle,
           color: Colors.green,
         ),
         _StatCard(
-          title: 'Active Schedules',
+          title: lang.t('active_schedules'),
           value: '$activeSchedules',
           icon: Icons.calendar_today,
-          color: Colors.purple,
+          color: const Color.fromARGB(255, 130, 160, 130),
         ),
       ],
     );
@@ -76,7 +80,7 @@ class _StatCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 4,
             offset: const Offset(0, 2),
@@ -93,7 +97,7 @@ class _StatCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(icon, color: color, size: 18),

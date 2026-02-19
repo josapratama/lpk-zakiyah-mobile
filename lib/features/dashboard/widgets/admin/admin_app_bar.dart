@@ -17,8 +17,15 @@ class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: const Text('Admin Dashboard'),
-      backgroundColor: Colors.deepPurple,
+      title: const Text(
+        'Admin Dashboard',
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
+      ),
+      backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+      foregroundColor: Colors.white,
       elevation: 0,
       actions: [
         IconButton(
