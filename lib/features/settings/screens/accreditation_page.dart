@@ -1,192 +1,354 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
-class AkreditasiPage extends StatefulWidget {
-  const AkreditasiPage.AccreditationPage({Key? key}) : super(key: key);
-
-  @override
-  _AkreditasiPageState createState() => _AkreditasiPageState();
-}
-
-class _AkreditasiPageState extends State<AkreditasiPage> {
-  final TextEditingController _searchController = TextEditingController();
-  String _searchQuery = '';
-  bool _isLoading = false;
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
+class AccreditationPage extends StatelessWidget {
+  const AccreditationPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Akreditasi'),
         backgroundColor: const Color.fromARGB(255, 130, 160, 130),
-        actions: [
-          IconButton(
-            icon: const Icon(Iconsax.search_normal, size: 28),
-            onPressed: () async {
-              final result = await showSearch<String?>(
-                context: context,
-                delegate: CustomSearchDelegate(),
-              );
-              if (result != null && result.isNotEmpty) {
-                setState(() {
-                  _searchQuery = result;
-                });
-              }
-            },
-          ),
-        ],
+        foregroundColor: Colors.white,
+        elevation: 0,
       ),
-      body: Stack(
-        children: [
-          Column(
-            children: [
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                child: TextField(
-                  controller: _searchController,
-                  onChanged: (value) => setState(() => _searchQuery = value),
-                  decoration: InputDecoration(
-                    labelText: 'Search...',
-                    prefixIcon: const Icon(Iconsax.search_normal, size: 20),
-                    filled: true,
-                    fillColor: Colors.white,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    suffixIcon: _searchQuery.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Iconsax.close_circle, size: 20),
-                            onPressed: () {
-                              _searchController.clear();
-                              setState(() => _searchQuery = '');
-                            },
-                          )
-                        : null,
+      backgroundColor: Colors.grey[100],
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // Header Card
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color.fromARGB(255, 130, 160, 130),
+                    Color.fromARGB(255, 100, 140, 100),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.1),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
                   ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.1),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Iconsax.medal_star,
+                      size: 48,
+                      color: Color.fromARGB(255, 130, 160, 130),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'LPK Zakiyah',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Lembaga Pelatihan Kerja Terakreditasi',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.white70,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+
+            // Accreditation Info
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Informasi Akreditasi',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  _buildInfoRow(
+                    icon: Iconsax.building,
+                    label: 'Nama Lembaga',
+                    value: 'LPK Zakiyah Muara Enim',
+                  ),
+                  const Divider(height: 24),
+                  _buildInfoRow(
+                    icon: Iconsax.location,
+                    label: 'Lokasi',
+                    value: 'Muara Enim, Sumatera Selatan',
+                  ),
+                  const Divider(height: 24),
+                  _buildInfoRow(
+                    icon: Iconsax.medal,
+                    label: 'Status Akreditasi',
+                    value: 'Terakreditasi',
+                    valueColor: Colors.green,
+                  ),
+                  const Divider(height: 24),
+                  _buildInfoRow(
+                    icon: Iconsax.document_text,
+                    label: 'Nomor SK',
+                    value: 'SK/XXX/XXXX/2024',
+                  ),
+                  const Divider(height: 24),
+                  _buildInfoRow(
+                    icon: Iconsax.calendar,
+                    label: 'Berlaku Hingga',
+                    value: '31 Desember 2027',
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Programs Card
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Program Pelatihan',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _buildProgramItem('Teknologi Informasi'),
+                  _buildProgramItem('Bahasa Asing'),
+                  _buildProgramItem('Keterampilan Kerja'),
+                  _buildProgramItem('Pengembangan Diri'),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Contact Card
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Kontak',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _buildContactItem(
+                    icon: Iconsax.call,
+                    text: '+62 XXX XXXX XXXX',
+                  ),
+                  const SizedBox(height: 12),
+                  _buildContactItem(
+                    icon: Iconsax.sms,
+                    text: 'info@lpkzakiyah.ac.id',
+                  ),
+                  const SizedBox(height: 12),
+                  _buildContactItem(
+                    icon: Iconsax.global,
+                    text: 'www.lpkzakiyah.ac.id',
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 32),
+
+            // Footer
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                'Sumber Data: LPK Zakiyah Muara Enim',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontStyle: FontStyle.italic,
+                  color: Colors.grey[600],
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+
+            const SizedBox(height: 32),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInfoRow({
+    required IconData icon,
+    required String label,
+    required String value,
+    Color? valueColor,
+  }) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color:
+                const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(
+            icon,
+            size: 20,
+            color: const Color.fromARGB(255, 130, 160, 130),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: Colors.grey[600],
                 ),
               ),
-              if (_isLoading)
-                const Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: CircularProgressIndicator(),
-                ),
-              Expanded(
-                child: Center(
-                  child: Text(
-                    _searchQuery.isEmpty
-                        ? 'Masukkan kata kunci untuk pencarian'
-                        : 'Hasil pencarian: $_searchQuery',
-                    style: theme.textTheme.titleMedium,
-                  ),
+              const SizedBox(height: 4),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: valueColor ?? Colors.black87,
                 ),
               ),
             ],
           ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                'Sumber Data: Lkp Zakiyah Muara Enim',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  fontStyle: FontStyle.italic,
-                  color: Colors.grey,
-                ),
-              ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildProgramItem(String program) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: const Color.fromARGB(255, 130, 160, 130)
+                  .withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: const Icon(
+              Iconsax.tick_circle,
+              size: 16,
+              color: Color.fromARGB(255, 130, 160, 130),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            program,
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],
       ),
     );
   }
-}
 
-class CustomSearchDelegate extends SearchDelegate<String> {
-  final List<String> data = [
-    'SMK 1 Prabumulih',
-    'SMK 2 Prabumulih',
-    'SMK 2 Muara Enim',
-    'SMK 1 Muara Enim'
-  ];
-
-  @override
-  List<Widget> buildActions(BuildContext context) => [
-        IconButton(
-          icon: const Icon(Iconsax.close_circle, size: 20),
-          onPressed: () {
-            if (query.isEmpty) {
-              close(context, '');
-            } else {
-              query = '';
-              showSuggestions(context);
-            }
-          },
+  Widget _buildContactItem({
+    required IconData icon,
+    required String text,
+  }) {
+    return Row(
+      children: [
+        Icon(
+          icon,
+          size: 20,
+          color: const Color.fromARGB(255, 130, 160, 130),
         ),
-      ];
-
-  @override
-  Widget buildLeading(BuildContext context) => IconButton(
-        icon: const Icon(Iconsax.arrow_left_2, size: 28),
-        onPressed: () => close(context, ''),
-      );
-
-  @override
-  Widget buildResults(BuildContext context) {
-    final results = data
-        .where((item) => item.toLowerCase().contains(query.toLowerCase()))
-        .toList();
-
-    if (results.isEmpty) {
-      return Center(
-        child: Text(
-          'Tidak ada hasil ditemukan',
-          style: Theme.of(context).textTheme.titleMedium,
+        const SizedBox(width: 12),
+        Text(
+          text,
+          style: const TextStyle(
+            fontSize: 14,
+            color: Colors.black87,
+          ),
         ),
-      );
-    }
-
-    return ListView.builder(
-      itemCount: results.length,
-      itemBuilder: (context, index) {
-        final result = results[index];
-        return ListTile(
-          leading: const Icon(Iconsax.tick_circle, size: 28),
-          title: Text(result),
-          onTap: () => close(context, result),
-        );
-      },
-    );
-  }
-
-  @override
-  Widget buildSuggestions(BuildContext context) {
-    final suggestions = query.isEmpty
-        ? data
-        : data
-            .where((item) => item.toLowerCase().contains(query.toLowerCase()))
-            .toList();
-
-    return ListView.builder(
-      itemCount: suggestions.length,
-      itemBuilder: (context, index) {
-        final suggestion = suggestions[index];
-        return ListTile(
-          leading: const Icon(Iconsax.clock, size: 20),
-          title: Text(suggestion),
-          onTap: () {
-            query = suggestion;
-            showResults(context);
-          },
-        );
-      },
+      ],
     );
   }
 }

@@ -17,6 +17,9 @@ class LanguageSelectorPage extends StatelessWidget {
         'flag': '🇮🇩'
       },
       {'code': 'en', 'country': 'US', 'name': 'English', 'flag': '🇺🇸'},
+      {'code': 'zh', 'country': 'CN', 'name': '中文 (Chinese)', 'flag': '🇨🇳'},
+      {'code': 'ko', 'country': 'KR', 'name': '한국어 (Korean)', 'flag': '🇰🇷'},
+      {'code': 'ja', 'country': 'JP', 'name': '日本語 (Japanese)', 'flag': '🇯🇵'},
     ];
 
     return Scaffold(

@@ -1,117 +1,322 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:iconsax/iconsax.dart';
 import '../../../core/providers/language_provider.dart';
+import '../../../core/services/user/user_settings_service.dart';
+import '../../../core/models/user_settings_model.dart';
+import '../../../core/services/services_exports.dart';
 import 'language_selector_page.dart';
+import 'faq_page.dart';
 
-class SettingPage extends StatelessWidget {
+class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
+
+  @override
+  State<SettingPage> createState() => _SettingPageState();
+}
+
+class _SettingPageState extends State<SettingPage> {
+  final UserSettingsService _settingsService = UserSettingsService();
+  final AuthService _authService = AuthService();
+  UserSettingsModel? _settings;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSettings();
+  }
+
+  Future<void> _loadSettings() async {
+    final userId = _authService.currentUser?.uid;
+    if (userId == null) return;
+
+    final settings = await _settingsService.getUserSettings(userId);
+    if (mounted) {
+      setState(() {
+        _settings = settings;
+        _isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _updateNotificationSetting(String key, bool value) async {
+    final userId = _authService.currentUser?.uid;
+    if (userId == null || _settings == null) return;
+
+    final updatedNotifications = _settings!.notifications.copyWith(
+      chatEnabled: key == 'chat' ? value : null,
+      newsEnabled: key == 'news' ? value : null,
+      scheduleEnabled: key == 'schedule' ? value : null,
+      attendanceEnabled: key == 'attendance' ? value : null,
+      generalEnabled: key == 'general' ? value : null,
+    );
+
+    await _settingsService.updateNotificationSettings(
+        userId, updatedNotifications);
+
+    // Reload settings
+    await _loadSettings();
+  }
+
+  Future<void> _updatePrivacySetting(String key, bool value) async {
+    final userId = _authService.currentUser?.uid;
+    if (userId == null || _settings == null) return;
+
+    final updatedPrivacy = _settings!.privacy.copyWith(
+      chatEnabled: key == 'chat' ? value : null,
+    );
+
+    await _settingsService.updatePrivacySettings(userId, updatedPrivacy);
+
+    // Reload settings
+    await _loadSettings();
+  }
 
   @override
   Widget build(BuildContext context) {
     final langProvider = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: Text(langProvider.t('settings')),
         backgroundColor: const Color.fromARGB(255, 130, 160, 130),
         foregroundColor: Colors.white,
         elevation: 0,
       ),
-      backgroundColor: const Color.fromARGB(255, 245, 245, 245),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 20),
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              langProvider.t('general'),
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.grey[700],
+      body: _isLoading
+          ? const Center(
+              child: CircularProgressIndicator(
+                color: Color.fromARGB(255, 130, 160, 130),
               ),
+            )
+          : ListView(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              children: [
+                // General Settings
+                _buildSectionHeader(langProvider.t('general')),
+                _buildLanguageSetting(context, langProvider),
+                const SizedBox(height: 20),
+
+                // Notification Settings
+                _buildSectionHeader(langProvider.t('notifications_settings')),
+                _buildNotificationTile(
+                  icon: Iconsax.message,
+                  title: langProvider.t('chat_notifications'),
+                  subtitle: langProvider.t('chat_notification_desc'),
+                  value: _settings?.notifications.chatEnabled ?? true,
+                  onChanged: (value) =>
+                      _updateNotificationSetting('chat', value),
+                ),
+                _buildNotificationTile(
+                  icon: Iconsax.document_text,
+                  title: langProvider.t('news_notifications'),
+                  subtitle: langProvider.t('news_notification_desc'),
+                  value: _settings?.notifications.newsEnabled ?? true,
+                  onChanged: (value) =>
+                      _updateNotificationSetting('news', value),
+                ),
+                _buildNotificationTile(
+                  icon: Iconsax.calendar,
+                  title: langProvider.t('schedule_notifications'),
+                  subtitle: langProvider.t('schedule_notification_desc'),
+                  value: _settings?.notifications.scheduleEnabled ?? true,
+                  onChanged: (value) =>
+                      _updateNotificationSetting('schedule', value),
+                ),
+                _buildNotificationTile(
+                  icon: Iconsax.clipboard_tick,
+                  title: langProvider.t('attendance_notifications'),
+                  subtitle: langProvider.t('attendance_notification_desc'),
+                  value: _settings?.notifications.attendanceEnabled ?? true,
+                  onChanged: (value) =>
+                      _updateNotificationSetting('attendance', value),
+                ),
+                _buildNotificationTile(
+                  icon: Iconsax.notification,
+                  title: langProvider.t('general_notifications'),
+                  subtitle: langProvider.t('general_notification_desc'),
+                  value: _settings?.notifications.generalEnabled ?? true,
+                  onChanged: (value) =>
+                      _updateNotificationSetting('general', value),
+                ),
+                const SizedBox(height: 20),
+
+                // Privacy Settings
+                _buildSectionHeader(langProvider.t('privacy_settings')),
+                _buildNotificationTile(
+                  icon: Iconsax.message_text,
+                  title: langProvider.t('enable_chat'),
+                  subtitle: langProvider.t('enable_chat_desc'),
+                  value: _settings?.privacy.chatEnabled ?? true,
+                  onChanged: (value) => _updatePrivacySetting('chat', value),
+                ),
+                const SizedBox(height: 20),
+
+                // Help Section
+                _buildSectionHeader(langProvider.t('help')),
+                _buildSettingOption(
+                  icon: Icons.question_answer_outlined,
+                  label: langProvider.t('app_questions'),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const FAQPage(),
+                      ),
+                    );
+                  },
+                ),
+              ],
             ),
-          ),
-          _buildLanguageSetting(context, langProvider),
-          const Divider(
-            color: Colors.black,
-            thickness: 1,
-            indent: 20,
-            endIndent: 20,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-            child: Text(
-              langProvider.t('help'),
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.grey[700],
-              ),
-            ),
-          ),
-          _buildSettingOption(
-            icon: Icons.question_answer_outlined,
-            label: langProvider.t('app_questions'),
-            onTap: () {
-              // Navigate to FAQ page
-            },
-          ),
-        ],
+    );
+  }
+
+  Widget _buildSectionHeader(String title) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: Colors.grey[700],
+        ),
       ),
     );
   }
 
   Widget _buildLanguageSetting(
       BuildContext context, LanguageProvider langProvider) {
-    final languageDisplay = langProvider.locale.languageCode == 'id'
-        ? 'Bahasa Indonesia'
-        : 'English';
+    String languageDisplay;
+    switch (langProvider.locale.languageCode) {
+      case 'id':
+        languageDisplay = 'Bahasa Indonesia';
+        break;
+      case 'en':
+        languageDisplay = 'English';
+        break;
+      case 'zh':
+        languageDisplay = '中文 (Chinese)';
+        break;
+      case 'ko':
+        languageDisplay = '한국어 (Korean)';
+        break;
+      case 'ja':
+        languageDisplay = '日本語 (Japanese)';
+        break;
+      default:
+        languageDisplay = 'Bahasa Indonesia';
+    }
 
-    return InkWell(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const LanguageSelectorPage(),
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
           ),
-        );
-      },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.language, color: Colors.indigo),
-                const SizedBox(width: 12),
-                Text(
-                  langProvider.t('language'),
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey[800],
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
+        ],
+      ),
+      child: ListTile(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const LanguageSelectorPage(),
             ),
-            Row(
-              children: [
-                Text(
-                  languageDisplay,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey[600],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Icon(Icons.arrow_forward_ios,
-                    size: 16, color: Colors.grey[600]),
-              ],
-            ),
-          ],
+          );
+        },
+        leading: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color:
+                const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: const Icon(
+            Icons.language,
+            color: Color.fromARGB(255, 130, 160, 130),
+          ),
         ),
+        title: Text(
+          langProvider.t('language'),
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        subtitle: Text(
+          languageDisplay,
+          style: TextStyle(
+            fontSize: 14,
+            color: Colors.grey[600],
+          ),
+        ),
+        trailing: const Icon(
+          Icons.arrow_forward_ios,
+          size: 16,
+          color: Colors.grey,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNotificationTile({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: SwitchListTile(
+        secondary: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color:
+                const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(
+            icon,
+            color: const Color.fromARGB(255, 130, 160, 130),
+          ),
+        ),
+        title: Text(
+          title,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        subtitle: Text(
+          subtitle,
+          style: TextStyle(
+            fontSize: 13,
+            color: Colors.grey[600],
+          ),
+        ),
+        value: value,
+        onChanged: onChanged,
+        activeColor: const Color.fromARGB(255, 130, 160, 130),
       ),
     );
   }
@@ -121,23 +326,44 @@ class SettingPage extends StatelessWidget {
     required String label,
     required VoidCallback onTap,
   }) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        child: Row(
-          children: [
-            Icon(icon, color: Colors.indigo),
-            const SizedBox(width: 12),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey[800],
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: ListTile(
+        onTap: onTap,
+        leading: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color:
+                const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(
+            icon,
+            color: const Color.fromARGB(255, 130, 160, 130),
+          ),
+        ),
+        title: Text(
+          label,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        trailing: const Icon(
+          Icons.arrow_forward_ios,
+          size: 16,
+          color: Colors.grey,
         ),
       ),
     );
