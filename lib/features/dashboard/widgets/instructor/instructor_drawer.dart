@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
+import '../../../../core/providers/language_provider.dart';
 
 class InstructorDrawer extends StatelessWidget {
   final AuthService authService;
@@ -12,21 +14,23 @@ class InstructorDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LanguageProvider>(context);
+
     return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          _buildDrawerHeader(),
+          _buildDrawerHeader(lang),
           _buildDrawerItem(
             context,
             icon: Icons.dashboard,
-            title: 'Dashboard',
+            title: lang.t('dashboard'),
             onTap: () => Navigator.pop(context),
           ),
           _buildDrawerItem(
             context,
             icon: Icons.class_,
-            title: 'My Classes',
+            title: lang.t('my_classes'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/instructor/classes');
@@ -35,7 +39,7 @@ class InstructorDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.people,
-            title: 'My Students',
+            title: lang.t('my_students'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/instructor/students');
@@ -44,7 +48,7 @@ class InstructorDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.calendar_month,
-            title: 'My Schedule',
+            title: lang.t('my_schedule'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/instructor/schedule');
@@ -53,7 +57,7 @@ class InstructorDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.fact_check,
-            title: 'Attendance',
+            title: lang.t('attendance'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/instructor/attendance');
@@ -62,7 +66,7 @@ class InstructorDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.book,
-            title: 'Materials',
+            title: lang.t('materials'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/instructor/materials');
@@ -71,7 +75,7 @@ class InstructorDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.message,
-            title: 'Messages',
+            title: lang.t('chat'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/instructor/messages');
@@ -81,7 +85,7 @@ class InstructorDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.person,
-            title: 'Profile',
+            title: lang.t('profile'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/profile');
@@ -90,7 +94,7 @@ class InstructorDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.settings,
-            title: 'Settings',
+            title: lang.t('settings'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/settings');
@@ -99,7 +103,7 @@ class InstructorDrawer extends StatelessWidget {
           _buildDrawerItem(
             context,
             icon: Icons.logout,
-            title: 'Logout',
+            title: lang.t('logout'),
             color: Colors.red,
             onTap: () async {
               await authService.signOut();
@@ -117,7 +121,7 @@ class InstructorDrawer extends StatelessWidget {
     );
   }
 
-  Widget _buildDrawerHeader() {
+  Widget _buildDrawerHeader(LanguageProvider lang) {
     return DrawerHeader(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -144,7 +148,8 @@ class InstructorDrawer extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            FirebaseAuth.instance.currentUser?.displayName ?? 'Instructor',
+            FirebaseAuth.instance.currentUser?.displayName ??
+                lang.t('instructor_panel'),
             style: const TextStyle(
               color: Colors.white,
               fontSize: 18,

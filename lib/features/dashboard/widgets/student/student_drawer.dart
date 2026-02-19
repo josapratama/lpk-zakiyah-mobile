@@ -3,15 +3,8 @@ import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/providers/language_provider.dart';
-import '../../../profile/screens/account_page.dart';
-// import '../../../news/screens/news_feed_page.dart'; // TODO: Create news pages
-import '../../../academic/screens/schedule_page.dart';
-import '../../../academic/screens/check_grades_page.dart';
-import '../../../academic/screens/academic_data_page.dart';
 import '../../../settings/screens/user_guide_page.dart';
 import '../../../settings/screens/about_app_page.dart';
-import '../../../settings/screens/accreditation_page.dart';
-import '../../../settings/screens/setting_page.dart';
 
 class StudentDrawer extends StatelessWidget {
   final AuthService authService;
@@ -101,104 +94,33 @@ class StudentDrawer extends StatelessWidget {
                 children: [
                   _DrawerItem(
                     icon: Iconsax.home,
-                    title: 'Beranda',
+                    title: lang.t('home'),
                     onTap: () => Navigator.pop(context),
                   ),
                   _DrawerItem(
                     icon: Iconsax.user,
-                    title: 'Profil Saya',
+                    title: lang.t('my_profile'),
                     onTap: () {
                       Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const AkunPage.AccountPage()),
-                      );
-                    },
-                  ),
-                  const Divider(height: 1, thickness: 1),
-                  _DrawerItem(
-                    icon: Iconsax.document,
-                    title: 'Berita',
-                    onTap: () {
-                      Navigator.pop(context);
-                      // TODO: Navigate to news feed page
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                            content: Text('Fitur dalam pengembangan')),
-                      );
-                    },
-                  ),
-                  const Divider(height: 1, thickness: 1),
-                  _DrawerItem(
-                    icon: Iconsax.calendar,
-                    title: 'Jadwal',
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => SchedulePage()),
-                      );
-                    },
-                  ),
-                  _DrawerItem(
-                    icon: Iconsax.scan_barcode,
-                    title: 'Scan QR Presensi',
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.pushNamed(context, '/user/qr-scanner');
-                    },
-                  ),
-                  _DrawerItem(
-                    icon: Iconsax.note_text,
-                    title: 'Ajukan Izin/Sakit',
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.pushNamed(context, '/user/absence-request');
-                    },
-                  ),
-                  _DrawerItem(
-                    icon: Iconsax.task_square,
-                    title: 'Cek Nilai',
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) =>
-                                const CekNilaiPage.CheckGradesPage()),
-                      );
-                    },
-                  ),
-                  _DrawerItem(
-                    icon: Iconsax.book,
-                    title: 'Data Akademik',
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) =>
-                                const DataAkademikPage.AcademicDataPage()),
-                      );
+                      Navigator.pushNamed(context, '/profile');
                     },
                   ),
                   const Divider(height: 1, thickness: 1),
                   _DrawerItem(
                     icon: Iconsax.book_1,
-                    title: 'Panduan Pengguna',
+                    title: lang.t('user_guide'),
                     onTap: () {
                       Navigator.pop(context);
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => UserGuidePage()),
+                            builder: (context) => const UserGuidePage()),
                       );
                     },
                   ),
                   _DrawerItem(
                     icon: Iconsax.info_circle,
-                    title: 'Tentang Aplikasi',
+                    title: lang.t('about_app'),
                     onTap: () {
                       Navigator.pop(context);
                       Navigator.push(
@@ -209,15 +131,10 @@ class StudentDrawer extends StatelessWidget {
                   ),
                   _DrawerItem(
                     icon: Iconsax.medal_star,
-                    title: 'Akreditasi',
+                    title: lang.t('accreditation'),
                     onTap: () {
                       Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) =>
-                                const AkreditasiPage.AccreditationPage()),
-                      );
+                      Navigator.pushNamed(context, '/accreditation');
                     },
                   ),
                   const Divider(height: 1, thickness: 1),
@@ -226,11 +143,7 @@ class StudentDrawer extends StatelessWidget {
                     title: lang.t('settings'),
                     onTap: () {
                       Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const SettingPage()),
-                      );
+                      Navigator.pushNamed(context, '/settings');
                     },
                   ),
                 ],

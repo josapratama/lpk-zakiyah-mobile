@@ -6,7 +6,7 @@ import '../../../../core/providers/language_provider.dart';
 import '../../../auth/screens/login_page.dart';
 import '../../widgets/student/student_app_bar.dart';
 import '../../widgets/student/student_header.dart';
-import '../../widgets/student/student_attendance_reminder.dart';
+import '../../widgets/student/student_class_schedule_info.dart';
 import '../../widgets/student/student_statistics_grid.dart';
 import '../../widgets/student/student_quick_actions.dart';
 import '../../widgets/student/student_news_carousel.dart';
@@ -21,28 +21,11 @@ class StudentDashboardPage extends StatefulWidget {
 
 class _StudentDashboardPageState extends State<StudentDashboardPage> {
   final AuthService _authService = AuthService();
-  final AttendanceService _attendanceService = AttendanceService();
   DateTime _selectedDate = DateTime.now();
-  bool _hasCheckedInToday = false;
-  bool _isLoadingAttendance = true;
 
   @override
   void initState() {
     super.initState();
-    _checkAttendanceStatus();
-  }
-
-  Future<void> _checkAttendanceStatus() async {
-    final user = _authService.currentUser;
-    if (user != null) {
-      final hasCheckedIn = await _attendanceService.hasCheckedInToday(user.uid);
-      setState(() {
-        _hasCheckedInToday = hasCheckedIn;
-        _isLoadingAttendance = false;
-      });
-    } else {
-      setState(() => _isLoadingAttendance = false);
-    }
   }
 
   void _logout() async {
@@ -58,8 +41,9 @@ class _StudentDashboardPageState extends State<StudentDashboardPage> {
       }
     } catch (e) {
       if (mounted) {
+        final lang = Provider.of<LanguageProvider>(context, listen: false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal logout: $e')),
+          SnackBar(content: Text('${lang.t('failed_to_logout')}: $e')),
         );
       }
     }
@@ -96,7 +80,7 @@ class _StudentDashboardPageState extends State<StudentDashboardPage> {
             Text(lang.t('logout')),
           ],
         ),
-        content: const Text('Apakah Anda yakin ingin keluar?'),
+        content: Text(lang.t('logout_confirm')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -143,11 +127,8 @@ class _StudentDashboardPageState extends State<StudentDashboardPage> {
               authService: _authService,
             ),
 
-            // Attendance Reminder Card
-            StudentAttendanceReminder(
-              hasCheckedInToday: _hasCheckedInToday,
-              isLoading: _isLoadingAttendance,
-            ),
+            // Class Schedule Info with Countdown
+            const StudentClassScheduleInfo(),
 
             // Statistics Cards
             const StudentStatisticsGrid(),

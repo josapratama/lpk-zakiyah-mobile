@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/providers/language_provider.dart';
 
 class StudentStatisticsGrid extends StatelessWidget {
   const StudentStatisticsGrid({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LanguageProvider>(context);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Statistik Anda',
-            style: TextStyle(
+          Text(
+            lang.t('your_statistics'),
+            style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
@@ -24,7 +28,7 @@ class StudentStatisticsGrid extends StatelessWidget {
               Expanded(
                 child: _StatCard(
                   icon: Iconsax.clipboard_tick,
-                  title: 'Absensi',
+                  title: lang.t('attendance'),
                   value: '95%',
                   color: Colors.green,
                 ),
@@ -33,7 +37,7 @@ class StudentStatisticsGrid extends StatelessWidget {
               Expanded(
                 child: _StatCard(
                   icon: Iconsax.medal_star,
-                  title: 'Nilai Rata-rata',
+                  title: lang.t('average_grade'),
                   value: '85',
                   color: Colors.blue,
                 ),
@@ -46,7 +50,7 @@ class StudentStatisticsGrid extends StatelessWidget {
               Expanded(
                 child: _StatCard(
                   icon: Iconsax.task_square,
-                  title: 'Tugas Selesai',
+                  title: lang.t('completed_assignments'),
                   value: '12/15',
                   color: Colors.purple,
                 ),
@@ -55,7 +59,7 @@ class StudentStatisticsGrid extends StatelessWidget {
               Expanded(
                 child: _StatCard(
                   icon: Iconsax.chart,
-                  title: 'Progress',
+                  title: lang.t('progress'),
                   value: '80%',
                   color: Colors.orange,
                 ),
@@ -115,6 +119,8 @@ class _StatCard extends StatelessWidget {
               color: Colors.grey[600],
               fontSize: 12,
             ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 4),
           Text(

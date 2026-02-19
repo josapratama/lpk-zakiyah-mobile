@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
+import '../../../../core/providers/language_provider.dart';
 import '../../widgets/instructor/instructor_app_bar.dart';
 import '../../widgets/instructor/instructor_welcome_section.dart';
 import '../../widgets/instructor/instructor_statistics_grid.dart';
@@ -17,7 +19,6 @@ class InstructorDashboardPage extends StatefulWidget {
 class _InstructorDashboardPageState extends State<InstructorDashboardPage> {
   final _authService = AuthService();
   final _classService = ClassService();
-  final _attendanceService = AttendanceService();
 
   int _myClasses = 0;
   int _activeStudents = 0;
@@ -35,10 +36,8 @@ class _InstructorDashboardPageState extends State<InstructorDashboardPage> {
       final user = _authService.currentUser;
       if (user == null) return;
 
-      // Load instructor's classes
       final classes = await _classService.getInstructorClasses(user.uid);
 
-      // Count active students across all classes
       int totalStudents = 0;
       for (var classItem in classes) {
         final enrollments =
@@ -46,8 +45,7 @@ class _InstructorDashboardPageState extends State<InstructorDashboardPage> {
         totalStudents += enrollments.length;
       }
 
-      // Load today's schedules (simplified - you may need to adjust)
-      final todaySchedules = classes.length; // Placeholder
+      final todaySchedules = classes.length;
 
       setState(() {
         _myClasses = classes.length;
@@ -58,8 +56,9 @@ class _InstructorDashboardPageState extends State<InstructorDashboardPage> {
     } catch (e) {
       setState(() => _isLoading = false);
       if (mounted) {
+        final lang = Provider.of<LanguageProvider>(context, listen: false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat statistik: $e')),
+          SnackBar(content: Text('${lang.t('failed_to_load_stats')}: $e')),
         );
       }
     }
@@ -72,6 +71,8 @@ class _InstructorDashboardPageState extends State<InstructorDashboardPage> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LanguageProvider>(context);
+
     return Scaffold(
       backgroundColor: Colors.grey[100],
       appBar: InstructorAppBar(
@@ -89,22 +90,17 @@ class _InstructorDashboardPageState extends State<InstructorDashboardPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Welcome Section
                     const InstructorWelcomeSection(),
                     const SizedBox(height: 24),
-
-                    // Statistics Cards
                     InstructorStatisticsGrid(
                       myClasses: _myClasses,
                       activeStudents: _activeStudents,
                       todaySchedules: _todaySchedules,
                     ),
                     const SizedBox(height: 24),
-
-                    // Quick Actions
-                    const Text(
-                      'Quick Actions',
-                      style: TextStyle(
+                    Text(
+                      lang.t('quick_actions'),
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
