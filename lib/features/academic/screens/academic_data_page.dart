@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
-class DataAkademikPage extends StatelessWidget {
-  const DataAkademikPage.AcademicDataPage({Key? key}) : super(key: key);
+class AcademicDataPage extends StatelessWidget {
+  const AcademicDataPage({super.key});
 
   @override
   Widget build(BuildContext context) {

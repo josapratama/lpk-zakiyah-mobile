@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class CekNilaiPage extends StatefulWidget {
-  const CekNilaiPage.CheckGradesPage({Key? key}) : super(key: key);
+class CheckGradesPage extends StatefulWidget {
+  const CheckGradesPage({super.key});
 
   @override
-  _CekNilaiPageState createState() => _CekNilaiPageState();
+  State<CheckGradesPage> createState() => _CheckGradesPageState();
 }
 
-class _CekNilaiPageState extends State<CekNilaiPage> {
+class _CheckGradesPageState extends State<CheckGradesPage> {
   String selectedYear = '2025';
 
   @override
