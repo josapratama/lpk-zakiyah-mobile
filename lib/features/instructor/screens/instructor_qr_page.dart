@@ -3,7 +3,6 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import '../../../core/services/services_exports.dart';
-import '../../../core/services/qr/class_qr_service.dart';
 import '../../../core/models/class_qr_code_model.dart';
 
 class InstructorQRPage extends StatefulWidget {
@@ -47,6 +46,15 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
           'class': classItem,
           'qrCode': qrCode,
         });
+
+        // Debug: Print QR code status
+        debugPrint(
+            'Class: ${classItem.name}, QR Code: ${qrCode != null ? "Found" : "Not Found"}');
+        if (qrCode != null) {
+          debugPrint(
+              'QR Valid: ${qrCode.isValid}, Expired: ${qrCode.isExpired}');
+          debugPrint('QR Date: ${qrCode.classDate}');
+        }
       }
 
       setState(() {
@@ -165,7 +173,7 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
-            value: _selectedClassId,
+            initialValue: _selectedClassId,
             decoration: InputDecoration(
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -397,12 +405,94 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
           ),
           const SizedBox(height: 8),
           Text(
-            'QR code untuk kelas ini belum dibuat.\nHubungi admin untuk informasi lebih lanjut.',
+            'QR code untuk kelas ini belum dibuat untuk hari ini.',
             style: TextStyle(
               fontSize: 14,
               color: Colors.grey[600],
             ),
             textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.orange[50],
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: Colors.orange[200]!),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.info_outline,
+                        size: 20, color: Colors.orange[700]),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Kemungkinan Penyebab:',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.orange[900],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '• Belum ada recurring schedule untuk hari ini\n'
+                  '• QR code belum di-generate oleh admin\n'
+                  '• Auto-generate QR belum diaktifkan\n'
+                  '• Tanggal di luar periode valid schedule',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.orange[900],
+                    height: 1.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          ElevatedButton.icon(
+            onPressed: () {
+              // Refresh data
+              _loadInstructorClasses();
+            },
+            icon: const Icon(Icons.refresh),
+            label: const Text('Refresh'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 24,
+                vertical: 12,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text('Hubungi Admin'),
+                  content: const Text(
+                    'Jika QR code tidak muncul:\n\n'
+                    '1. Pastikan ada recurring schedule untuk kelas ini\n'
+                    '2. Minta admin untuk generate QR code\n'
+                    '3. Admin bisa generate di: Admin → QR Code Settings → Generate QR untuk Semua Jadwal',
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('OK'),
+                    ),
+                  ],
+                ),
+              );
+            },
+            child: const Text('Bantuan'),
           ),
         ],
       ),

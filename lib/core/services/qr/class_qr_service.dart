@@ -280,14 +280,24 @@ class ClassQRService {
   Future<void> cleanupExpiredQRCodes() async {
     try {
       final now = DateTime.now();
-      final snapshot = await _qrCodesCollection
-          .where('qrValidUntil', isLessThan: Timestamp.fromDate(now))
-          .where('isActive', isEqualTo: true)
-          .get();
 
+      // Get all active QR codes (avoid composite index requirement)
+      final snapshot =
+          await _qrCodesCollection.where('isActive', isEqualTo: true).get();
+
+      // Filter expired QR codes in client side
+      int deactivatedCount = 0;
       for (var doc in snapshot.docs) {
-        await doc.reference.update({'isActive': false});
+        final qrCode = ClassQRCodeModel.fromFirestore(doc);
+
+        // Check if expired
+        if (qrCode.qrValidUntil.isBefore(now)) {
+          await doc.reference.update({'isActive': false});
+          deactivatedCount++;
+        }
       }
+
+      print('Cleanup completed: $deactivatedCount QR codes deactivated');
     } catch (e) {
       throw Exception('Failed to cleanup expired QR codes: $e');
     }

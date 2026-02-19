@@ -88,6 +88,18 @@ class RecurringScheduleService {
     }
   }
 
+  /// Get schedule by ID
+  Future<RecurringScheduleModel?> getScheduleById(String scheduleId) async {
+    try {
+      final doc =
+          await _firestore.collection(_collection).doc(scheduleId).get();
+      if (!doc.exists) return null;
+      return RecurringScheduleModel.fromJson(doc.data()!, doc.id);
+    } catch (e) {
+      throw Exception('Failed to get schedule: $e');
+    }
+  }
+
   /// Get all recurring schedules
   Stream<List<RecurringScheduleModel>> getAllRecurringSchedules() {
     return _firestore

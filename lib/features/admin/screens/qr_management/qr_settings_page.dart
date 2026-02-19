@@ -103,7 +103,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
             color: Colors.white,
           ),
         ),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
       ),
@@ -161,12 +161,12 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                           Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: Colors.deepPurple.withValues(alpha: 0.1),
+                              color: const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Icon(
                               Iconsax.autobrightness,
-                              color: Colors.deepPurple,
+                              color: const Color.fromARGB(255, 130, 160, 130),
                             ),
                           ),
                           const SizedBox(width: 16),
@@ -197,7 +197,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                             onChanged: (value) {
                               setState(() => _autoGenerate = value);
                             },
-                            activeColor: Colors.deepPurple,
+                            activeColor: const Color.fromARGB(255, 130, 160, 130),
                           ),
                         ],
                       ),
@@ -378,23 +378,23 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Colors.purple[50],
+                        color: Colors.green[50],
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.purple[100]!),
+                        border: Border.all(color: Colors.green[100]!),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
                             children: [
-                              Icon(Iconsax.lamp_on, color: Colors.purple[700]),
+                              Icon(Iconsax.lamp_on, color: Colors.green[700]),
                               const SizedBox(width: 12),
                               Text(
                                 'Contoh',
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.purple[900],
+                                  color: Colors.green[900],
                                 ),
                               ),
                             ],
@@ -407,7 +407,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                             '• QR code berlaku: 07:30 - 10:00',
                             style: TextStyle(
                               fontSize: 13,
-                              color: Colors.purple[900],
+                              color: Colors.green[900],
                               height: 1.5,
                             ),
                           ),
@@ -423,7 +423,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                       child: ElevatedButton(
                         onPressed: _isSaving ? null : _saveSettings,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.deepPurple,
+                          backgroundColor: const Color.fromARGB(255, 130, 160, 130),
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),

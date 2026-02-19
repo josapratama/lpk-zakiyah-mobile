@@ -21,6 +21,7 @@ class _CreateRecurringSchedulePageState
   final _scheduleService = RecurringScheduleService();
   final _classService = ClassService();
   final _roomService = RoomService();
+  final _qrService = ClassQRService();
 
   String? _selectedClassId;
   String? _selectedClassName;
@@ -359,7 +360,7 @@ class _CreateRecurringSchedulePageState
 
       if (widget.schedule == null) {
         // Create new schedule
-        await _scheduleService.createRecurringSchedule(
+        final scheduleId = await _scheduleService.createRecurringSchedule(
           classId: _selectedClassId!,
           className: _selectedClassName!,
           instructorId: _selectedInstructorId!,
@@ -372,6 +373,17 @@ class _CreateRecurringSchedulePageState
           validFrom: _validFrom,
           validUntil: _validUntil,
         );
+
+        // Auto-generate QR codes for the next 2 weeks
+        try {
+          final schedule = await _scheduleService.getScheduleById(scheduleId);
+          if (schedule != null) {
+            await _qrService.generateQRCodesForNextWeeks(schedule, 2);
+          }
+        } catch (e) {
+          // Log error but don't fail the schedule creation
+          debugPrint('Failed to generate QR codes: $e');
+        }
       } else {
         // Update existing schedule
         await _scheduleService.updateRecurringSchedule(
@@ -388,6 +400,17 @@ class _CreateRecurringSchedulePageState
           validFrom: _validFrom,
           validUntil: _validUntil,
         );
+
+        // Regenerate QR codes for updated schedule
+        try {
+          final schedule =
+              await _scheduleService.getScheduleById(widget.schedule!.id);
+          if (schedule != null) {
+            await _qrService.generateQRCodesForNextWeeks(schedule, 2);
+          }
+        } catch (e) {
+          debugPrint('Failed to regenerate QR codes: $e');
+        }
       }
 
       if (mounted) {
