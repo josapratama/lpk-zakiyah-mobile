@@ -6,16 +6,16 @@ Platform modern untuk kemudahan administrasi LPK Zakiyah dengan Firebase Backend
 
 Aplikasi mobile untuk manajemen administrasi Lembaga Pelatihan Kerja (LPK) Zakiyah yang mencakup:
 
-- 🔐 **Role-Based Access Control** - Admin dan User dengan approval system
-- ✅ **Sistem Absensi** - QR Code dengan Firebase real-time
-- 📚 **Manajemen Materi** - Admin kelola, User akses materi pembelajaran
-- 📅 **Manajemen Jadwal** - Penjadwalan kelas dan kegiatan
-- 💬 **Chat Bot** - Konsultasi dengan instruktur
+- 🔐 **Role-Based Access Control** - Admin, Instructor, dan User dengan approval system
+- ✅ **Sistem Absensi** - QR Code auto-generate dengan Firebase real-time
+- 📚 **Manajemen Materi** - Admin kelola, User & Instructor akses materi pembelajaran dengan PDF upload
+- 📅 **Manajemen Jadwal** - Recurring schedules dengan auto QR generation
+- 💬 **Chat Bot** - Konsultasi dengan AI menggunakan OpenAI API
 - 👤 **User Management** - Admin approve/reject/suspend users
-- 🌐 **Multi-language** - Support Bahasa Indonesia dan English
+- 🌐 **Multi-language** - Support 5 bahasa (Indonesia, English, Chinese, Korean, Japanese)
 - 🔐 **Firebase Auth** - Email/Password & Google Sign-In
 - 🗄️ **Cloud Firestore** - Real-time database
-- 📦 **Firebase Storage** - Upload foto profil dan materi
+- 📦 **Firebase Storage** - Upload foto profil dan materi PDF
 
 ## 🏗️ Arsitektur
 
@@ -222,8 +222,9 @@ Start in production mode → Location: asia-southeast2 (Jakarta)
 
 **User Roles:**
 
-- **Admin**: Full access, manage users, materials, schedules
-- **User**: Limited access, view materials, schedules, attendance
+- **Admin**: Full access, manage users, materials, schedules, QR codes, reports
+- **Instructor**: Can view materials, manage class QR codes, view attendance
+- **User**: Limited access, view materials, schedules, attendance, scan QR
 
 **User Status:**
 
@@ -240,35 +241,52 @@ Start in production mode → Location: asia-southeast2 (Jakarta)
 
 ### 👑 Admin Features
 
-- **User Management**: Approve/reject/suspend users
-- **Material Management**: Create, edit, delete materials
-- **Schedule Management**: Create, edit, delete schedules
-- **QR Code Generator**: Generate QR for attendance
-- **Attendance Reports**: View all attendance records
-- **Dashboard**: Statistics and quick actions
+- **User Management**: Approve/reject/suspend users, manage roles
+- **Material Management**: Create, edit, delete materials with PDF upload
+- **Class Management**: Create, edit, delete classes with instructor assignment
+- **Room Management**: Manage classroom/training rooms
+- **Schedule Management**: Create recurring schedules with auto QR generation
+- **QR Settings**: Configure auto-generate settings, cleanup expired QR codes
+- **Attendance Reports**: View all attendance records with filters
+- **Dashboard**: Statistics, quick actions, and system overview
 
 ### 👤 User Features
 
-- **Dashboard**: View materials, schedules, attendance
-- **Materials**: View and download materials
-- **Schedules**: View class schedules
-- **Attendance**: Scan QR code for check-in
-- **Profile**: Edit profile and settings
-- **Chat Bot**: Consult with instructors
+- **Dashboard**: View materials, schedules, attendance, news carousel
+- **Materials**: View and download PDF materials
+- **Schedules**: View class schedules with calendar view
+- **Attendance**: Scan QR code for check-in with validation
+- **Profile**: Edit profile, change password (1x/month), upload photo, edit username (2x lifetime)
+- **Chat Bot**: AI-powered consultation using OpenAI
+- **Settings**: Multi-language support, FAQ, accreditation info
+
+### 👨‍🏫 Instructor Features
+
+- **Dashboard**: View assigned classes and materials
+- **Materials**: Access all learning materials
+- **QR Codes**: View and manage class QR codes for attendance
+- **Attendance**: View student attendance records
+- **Absence Approval**: Approve/reject student absence requests
 
 ### ✅ Attendance System
 
-- QR Code based check-in
-- Time validation (valid from/until)
-- Duplicate prevention (1x per day)
-- Status: Hadir/Terlambat
-- Real-time updates
+- QR Code based check-in with auto-generation
+- Time validation (valid from/until based on schedule)
+- Duplicate prevention (1x per session)
+- Status: Hadir/Terlambat/Izin
+- Real-time updates with Firestore
+- Absence request system with instructor approval
+- Auto cleanup expired QR codes
 
 ### 🌐 Multi-Language Support
 
-- Bahasa Indonesia (default)
-- English
-- Switch language in settings
+- 🇮🇩 Bahasa Indonesia (default)
+- 🇬🇧 English
+- 🇨🇳 Chinese (Simplified)
+- 🇰🇷 Korean
+- 🇯🇵 Japanese
+- Switch language in settings with flag icons
+- Persistent language preference using SharedPreferences
 
 ## 📦 Dependencies
 
@@ -284,9 +302,13 @@ Start in production mode → Location: asia-southeast2 (Jakarta)
 - `provider: ^6.1.2` - State management
 - `google_sign_in: ^6.3.0` - Google authentication
 - `mobile_scanner: ^5.2.3` - QR code scanning
+- `qr_flutter: ^4.1.0` - QR code generation
 - `image_picker: ^0.8.5+3` - Image picking
+- `file_picker: ^8.1.4` - PDF file picking
 - `shared_preferences: ^2.3.4` - Local storage
 - `intl: ^0.18.1` - Internationalization
+- `http: ^1.2.2` - HTTP requests for OpenAI API
+- `carousel_slider: ^5.0.0` - News carousel
 
 ## 🛠️ Development
 
@@ -354,17 +376,39 @@ await userService.rejectUser(userId, adminId, reason);
 await userService.suspendUser(userId, adminId, reason);
 ```
 
-## 📱 Build APK
+## 📱 Build Commands
+
+### Android APK
 
 ```bash
 # Debug APK
 flutter build apk --debug
 
-# Release APK
+# Release APK (recommended)
 flutter build apk --release
 
 # Split APK by ABI (smaller size)
 flutter build apk --split-per-abi
+```
+
+### Web Build
+
+```bash
+# Release build for web (with icon fix)
+flutter build web --release --no-tree-shake-icons
+
+# Deploy to Firebase Hosting
+firebase deploy --only hosting
+```
+
+### iOS Build
+
+```bash
+# Build iOS app
+flutter build ios --release
+
+# Build IPA for distribution
+flutter build ipa
 ```
 
 ## 🆘 Troubleshooting
@@ -379,6 +423,7 @@ flutter build apk --split-per-abi
 
 - Pastikan Firestore Rules sudah di-setup dengan benar
 - Cek user sudah login dan punya role yang sesuai
+- Deploy rules: `firebase deploy --only firestore:rules`
 
 ### Admin masuk ke Pending Approval
 
@@ -391,6 +436,30 @@ flutter build apk --split-per-abi
 - Pastikan `google-services.json` ada di `android/app/`
 - Pastikan `Firebase.initializeApp()` ada di `main.dart`
 
+### QR Code tidak muncul untuk Instructor
+
+- Pastikan recurring schedule sudah dibuat oleh admin
+- Pastikan auto-generate QR enabled di QR Settings
+- Cek QR Debug page untuk troubleshooting
+- Pastikan waktu kelas sudah dimulai (dalam rentang validFrom - validUntil)
+
+### Composite Index Error
+
+- Klik link di error message untuk create index otomatis
+- Atau deploy manual: `firebase deploy --only firestore:indexes`
+- Tunggu 5-10 menit untuk index selesai dibuat
+
+### LocaleDataException Error
+
+- Pastikan `initializeDateFormatting('id_ID')` dipanggil di `main.dart`
+- Import: `import 'package:intl/date_symbol_data_local.dart';`
+
+### Chat Bot tidak berfungsi
+
+- Pastikan `.env` file ada dengan `OPENAI_API_KEY`
+- Copy dari `.env.example` dan isi API key
+- Restart aplikasi setelah menambahkan `.env`
+
 ## 🔒 Security Notes
 
 **File yang TIDAK boleh di-commit:**
@@ -398,6 +467,11 @@ flutter build apk --split-per-abi
 - `android/app/google-services.json` ❌
 - `ios/Runner/GoogleService-Info.plist` ❌
 - `lib/firebase_options.dart` ❌
+- `.env` (contains OpenAI API key) ❌
+- `firestore.rules` (use firestore.rules.example) ❌
+- `firestore.indexes.json` (use example) ❌
+- `.firebaserc` (use .firebaserc.example) ❌
+- `docs/` folder (development documentation) ❌
 
 File-file ini sudah ditambahkan ke `.gitignore`.
 
@@ -406,7 +480,16 @@ File-file ini sudah ditambahkan ke `.gitignore`.
 1. Setup Firebase project sendiri
 2. Download `google-services.json` dari Firebase Console
 3. Letakkan di `android/app/google-services.json`
-4. Jangan commit file tersebut!
+4. Copy `.env.example` ke `.env` dan isi API keys
+5. Copy `.firebaserc.example` ke `.firebaserc` dan isi project ID
+6. Jangan commit file-file sensitive tersebut!
+
+**Firebase Security:**
+
+- Firestore Rules sudah dikonfigurasi dengan role-based access
+- Storage Rules membatasi upload hanya untuk authenticated users
+- API Keys di `.env` tidak boleh di-commit ke repository
+- Gunakan Firebase App Check untuk production (recommended)
 
 ## 📄 License
 
@@ -416,8 +499,52 @@ This project is private and proprietary to LPK Zakiyah.
 
 Development Team LPK Zakiyah
 
+## 🎨 UI/UX Design
+
+- Consistent green theme: `Color(0xFF4CAF50)` or `Color.fromARGB(255, 130, 160, 130)`
+- White backgrounds for all pages
+- Green AppBar with white text
+- Material Design 3 components
+- Responsive layouts for different screen sizes
+- Smooth animations and transitions
+
+## 📝 Conventional Commits
+
+Project menggunakan conventional commits format:
+
+```
+<type>(<scope>): <subject>
+
+<body>
+
+<footer>
+```
+
+**Types:**
+
+- `feat`: New feature
+- `fix`: Bug fix
+- `docs`: Documentation changes
+- `style`: Code style changes (formatting, etc)
+- `refactor`: Code refactoring
+- `perf`: Performance improvements
+- `test`: Adding tests
+- `chore`: Build process or auxiliary tool changes
+
+**Example:**
+
+```
+feat(auth): add Google Sign-In support
+
+- Implement Google authentication
+- Add SHA-1 fingerprint configuration
+- Update Firebase rules for Google auth
+
+Closes #123
+```
+
 ---
 
-**Last Updated**: 2026-02-18
+**Last Updated**: 2026-02-19
 **Version**: 1.0.0
 **Flutter Version**: 3.5.1+

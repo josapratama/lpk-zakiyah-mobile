@@ -101,8 +101,14 @@ service cloud.firestore {
       // All approved users can read
       allow read: if isApprovedUser();
       
-      // Only admins can create, update (including pin/unpin), and delete
-      allow create, update, delete: if isAdmin();
+      // Approved users can update likes and commentCount fields only
+      // Admins can do anything
+      allow update: if (isApprovedUser() && 
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'commentCount']))
+                       || isAdmin();
+      
+      // Only admins can create and delete
+      allow create, delete: if isAdmin();
     }
     
     // ========== Comments Collection (for news) ==========
@@ -257,6 +263,19 @@ service cloud.firestore {
       
       // Users can delete their own notifications
       allow delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+    
+    // ========== User Settings Collection ==========
+    
+    match /user_settings/{userId} {
+      // Users can read their own settings
+      allow read: if isOwner(userId);
+      
+      // Users can create/update their own settings
+      allow create, update: if isOwner(userId);
+      
+      // Only user can delete their own settings
+      allow delete: if isOwner(userId);
     }
   }
 }
