@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'firebase_options.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 // Core
 import 'core/routes/app_routes.dart';
@@ -44,11 +46,12 @@ import 'features/schedules/screens/user_schedules_page.dart';
 
 // Features - Profile
 import 'features/profile/screens/account_page.dart';
+import 'features/profile/screens/edit_profile_page.dart';
+import 'features/profile/screens/change_password_page.dart';
 
 // Features - Settings
 import 'features/settings/screens/setting_page.dart';
-import 'features/settings/screens/admin_settings_page.dart'
-    hide AdminUserManagementPage;
+import 'features/settings/screens/accreditation_page.dart';
 
 // Features - Chat
 import 'features/chat/screens/chat_bot_page.dart';
@@ -60,16 +63,18 @@ void main() async {
   // Ensure Flutter is initialized
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Firebase
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  // Initialize date formatting for Indonesian locale
+  await initializeDateFormatting('id_ID', null);
 
+  // Initialize Firebase
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await dotenv.load(fileName: ".env");
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(
-            create: (_) => LanguageProvider()..loadSavedLanguage()),
+          create: (_) => LanguageProvider()..loadSavedLanguage(),
+        ),
       ],
       child: const MyApp(),
     ),
@@ -103,7 +108,9 @@ class MyApp extends StatelessWidget {
                       Text(
                         'Invalid Event Link',
                         style: TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.bold),
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       SizedBox(height: 8),
                       Text('Event ID tidak ditemukan dalam URL'),
@@ -138,9 +145,7 @@ class MyApp extends StatelessWidget {
           }
 
           // Default: show auth checker
-          return MaterialPageRoute(
-            builder: (context) => const AuthChecker(),
-          );
+          return MaterialPageRoute(builder: (context) => const AuthChecker());
         }
 
         return null;
@@ -180,13 +185,13 @@ class MyApp extends StatelessWidget {
         '/admin/qr-settings': (context) => const QRSettingsPage(),
         '/user/materials': (context) => const UserMaterialsPage(),
         '/user/schedules': (context) => const UserSchedulesPage(),
-        AppRoutes.dashboard: (context) => const MainWrapper(),
-        // AppRoutes.absensiKaryawan: (context) => AbsensiKaryawanPage(), // REMOVED: Old absensi
-        AppRoutes.akun: (context) => AkunPage.AccountPage(),
-        AppRoutes.setting: (context) => const SettingPage(),
-        AppRoutes.chatBot: (context) => ChatBotPage(),
-        '/admin-settings': (context) => const AdminSettingsPage(),
-        // '/admin-qr-generator': (context) => const AdminQRGeneratorPage(), // REMOVED: Old absensi
+        '/profile': (context) => const AccountPage(),
+        '/settings': (context) => const SettingPage(),
+        '/accreditation': (context) => const AccreditationPage(),
+        '/chat-bot': (context) => const ChatBotPage(),
+        // Profile & Settings Routes
+        '/profile/edit': (context) => const EditProfilePage(),
+        '/profile/change-password': (context) => const ChangePasswordPage(),
       },
     );
   }
@@ -294,14 +299,9 @@ class _AuthCheckerState extends State<AuthChecker> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              'assets/r.png',
-              height: 120,
-            ),
+            Image.asset('assets/r.png', height: 120),
             const SizedBox(height: 30),
-            const CircularProgressIndicator(
-              color: Colors.white,
-            ),
+            const CircularProgressIndicator(color: Colors.white),
             const SizedBox(height: 20),
             const Text(
               'LPK Zakiyah',

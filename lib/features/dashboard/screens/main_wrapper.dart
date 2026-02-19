@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:provider/provider.dart';
+import '../../../core/providers/language_provider.dart';
 import 'student/student_dashboard_page.dart';
 import '../../../shared/widgets/search_widget.dart';
 import '../../chat/screens/messenger_page.dart';
@@ -18,10 +20,10 @@ class _MainWrapperState extends State<MainWrapper> {
   late PageController _pageController;
 
   final List<Widget> _pages = [
-    StudentDashboardPage(),
+    const StudentDashboardPage(),
     SearchPage(),
     MessengerPage(),
-    AkunPage.AccountPage(),
+    const AccountPage(),
   ];
 
   @override
@@ -49,6 +51,8 @@ class _MainWrapperState extends State<MainWrapper> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LanguageProvider>(context);
+
     return Scaffold(
       body: PageView(
         controller: _pageController,
@@ -67,22 +71,22 @@ class _MainWrapperState extends State<MainWrapper> {
         items: [
           SalomonBottomBarItem(
             icon: const Icon(Iconsax.home, size: 20),
-            title: const Text("Beranda"),
+            title: Text(lang.t('home')),
             selectedColor: const Color.fromARGB(255, 130, 160, 130),
           ),
           SalomonBottomBarItem(
             icon: const Icon(Iconsax.search_normal, size: 20),
-            title: const Text("Cari"),
+            title: Text(lang.t('search')),
             selectedColor: const Color.fromARGB(255, 130, 160, 130),
           ),
           SalomonBottomBarItem(
             icon: const Icon(Iconsax.message, size: 20),
-            title: const Text("Chat"),
+            title: Text(lang.t('chat')),
             selectedColor: const Color.fromARGB(255, 130, 160, 130),
           ),
           SalomonBottomBarItem(
             icon: const Icon(Iconsax.user, size: 20),
-            title: const Text("Akun"),
+            title: Text(lang.t('account')),
             selectedColor: const Color.fromARGB(255, 130, 160, 130),
           ),
         ],
