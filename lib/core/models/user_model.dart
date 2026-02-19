@@ -4,6 +4,8 @@ class UserModel {
   final String id;
   final String email;
   final String displayName;
+  final String? username; // Username unik
+  final int usernameChangeCount; // Jumlah perubahan username (max 2)
   final String role; // 'admin' | 'user' | 'instructor'
   final String status; // 'pending' | 'approved' | 'rejected' | 'suspended'
   final String userType; // 'siswa' | 'karyawan' | 'admin'
@@ -15,6 +17,7 @@ class UserModel {
   final DateTime? approvedAt;
   final String? rejectionReason;
   final String? suspensionReason;
+  final DateTime? lastPasswordChange; // Tanggal terakhir ganti password
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -22,6 +25,8 @@ class UserModel {
     required this.id,
     required this.email,
     required this.displayName,
+    this.username,
+    this.usernameChangeCount = 0,
     required this.role,
     required this.status,
     required this.userType,
@@ -33,6 +38,7 @@ class UserModel {
     this.approvedAt,
     this.rejectionReason,
     this.suspensionReason,
+    this.lastPasswordChange,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -46,6 +52,20 @@ class UserModel {
   bool get isInstructor => role == 'instructor';
   bool get isUser => role == 'user';
   bool get canLogin => isApproved && !isSuspended;
+  bool get canChangeUsername => usernameChangeCount < 2;
+  bool get canChangePassword {
+    if (lastPasswordChange == null) return true;
+    final daysSinceLastChange =
+        DateTime.now().difference(lastPasswordChange!).inDays;
+    return daysSinceLastChange >= 30; // 1 bulan = 30 hari
+  }
+
+  int get daysUntilPasswordChange {
+    if (lastPasswordChange == null) return 0;
+    final daysSinceLastChange =
+        DateTime.now().difference(lastPasswordChange!).inDays;
+    return 30 - daysSinceLastChange;
+  }
 
   // JSON serialization
   factory UserModel.fromJson(Map<String, dynamic> json, String id) {
@@ -53,6 +73,8 @@ class UserModel {
       id: id,
       email: json['email'] ?? '',
       displayName: json['displayName'] ?? '',
+      username: json['username'],
+      usernameChangeCount: json['usernameChangeCount'] ?? 0,
       role: json['role'] ?? 'user',
       status: json['status'] ?? 'pending',
       userType: json['userType'] ?? 'siswa',
@@ -68,6 +90,9 @@ class UserModel {
           : null,
       rejectionReason: json['rejectionReason'],
       suspensionReason: json['suspensionReason'],
+      lastPasswordChange: json['lastPasswordChange'] != null
+          ? (json['lastPasswordChange'] as Timestamp).toDate()
+          : null,
       createdAt: json['createdAt'] != null
           ? (json['createdAt'] as Timestamp).toDate()
           : DateTime.now(),
@@ -81,6 +106,8 @@ class UserModel {
     return {
       'email': email,
       'displayName': displayName,
+      'username': username,
+      'usernameChangeCount': usernameChangeCount,
       'role': role,
       'status': status,
       'userType': userType,
@@ -94,6 +121,9 @@ class UserModel {
       'approvedAt': approvedAt != null ? Timestamp.fromDate(approvedAt!) : null,
       'rejectionReason': rejectionReason,
       'suspensionReason': suspensionReason,
+      'lastPasswordChange': lastPasswordChange != null
+          ? Timestamp.fromDate(lastPasswordChange!)
+          : null,
       'createdAt': Timestamp.fromDate(createdAt),
       'updatedAt': Timestamp.fromDate(updatedAt),
     };
@@ -104,6 +134,8 @@ class UserModel {
     String? id,
     String? email,
     String? displayName,
+    String? username,
+    int? usernameChangeCount,
     String? role,
     String? status,
     String? userType,
@@ -115,6 +147,7 @@ class UserModel {
     DateTime? approvedAt,
     String? rejectionReason,
     String? suspensionReason,
+    DateTime? lastPasswordChange,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -122,6 +155,8 @@ class UserModel {
       id: id ?? this.id,
       email: email ?? this.email,
       displayName: displayName ?? this.displayName,
+      username: username ?? this.username,
+      usernameChangeCount: usernameChangeCount ?? this.usernameChangeCount,
       role: role ?? this.role,
       status: status ?? this.status,
       userType: userType ?? this.userType,
@@ -133,6 +168,7 @@ class UserModel {
       approvedAt: approvedAt ?? this.approvedAt,
       rejectionReason: rejectionReason ?? this.rejectionReason,
       suspensionReason: suspensionReason ?? this.suspensionReason,
+      lastPasswordChange: lastPasswordChange ?? this.lastPasswordChange,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

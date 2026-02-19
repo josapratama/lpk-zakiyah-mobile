@@ -99,4 +99,112 @@ class UserService {
             })
         .toList());
   }
+
+  // Get user by ID
+  Future<UserModel?> getUserById(String userId) async {
+    try {
+      final doc = await _usersCollection.doc(userId).get();
+      if (!doc.exists) return null;
+
+      return UserModel.fromJson(
+        doc.data() as Map<String, dynamic>,
+        doc.id,
+      );
+    } catch (e) {
+      throw Exception('Failed to get user: $e');
+    }
+  }
+
+  // Update user profile
+  Future<void> updateUserProfile(
+    String userId, {
+    String? displayName,
+    String? phoneNumber,
+    String? address,
+    String? photoURL,
+  }) async {
+    try {
+      final Map<String, dynamic> updates = {
+        'updatedAt': FieldValue.serverTimestamp(),
+      };
+
+      if (displayName != null) updates['displayName'] = displayName;
+      if (phoneNumber != null) updates['phoneNumber'] = phoneNumber;
+      if (address != null) updates['address'] = address;
+      if (photoURL != null) updates['photoURL'] = photoURL;
+
+      await _usersCollection.doc(userId).update(updates);
+    } catch (e) {
+      throw Exception('Failed to update user profile: $e');
+    }
+  }
+
+  // Check if username is available
+  Future<bool> isUsernameAvailable(String username) async {
+    try {
+      final snapshot = await _usersCollection
+          .where('username', isEqualTo: username.toLowerCase())
+          .limit(1)
+          .get();
+      return snapshot.docs.isEmpty;
+    } catch (e) {
+      throw Exception('Failed to check username: $e');
+    }
+  }
+
+  // Update username (max 2 times)
+  Future<void> updateUsername(String userId, String newUsername) async {
+    try {
+      // Check if username is available
+      final isAvailable = await isUsernameAvailable(newUsername);
+      if (!isAvailable) {
+        throw Exception('Username sudah digunakan');
+      }
+
+      // Get current user data
+      final userData = await getUserById(userId);
+      if (userData == null) {
+        throw Exception('User tidak ditemukan');
+      }
+
+      // Check if user can change username
+      if (!userData.canChangeUsername) {
+        throw Exception(
+            'Anda sudah mencapai batas maksimal perubahan username (2x)');
+      }
+
+      // Update username and increment counter
+      await _usersCollection.doc(userId).update({
+        'username': newUsername.toLowerCase(),
+        'usernameChangeCount': FieldValue.increment(1),
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    } catch (e) {
+      throw Exception('Failed to update username: $e');
+    }
+  }
+
+  // Update last password change date
+  Future<void> updateLastPasswordChange(String userId) async {
+    try {
+      await _usersCollection.doc(userId).update({
+        'lastPasswordChange': FieldValue.serverTimestamp(),
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    } catch (e) {
+      throw Exception('Failed to update password change date: $e');
+    }
+  }
+
+  // Upload profile photo
+  Future<String> uploadProfilePhoto(String userId, String imagePath) async {
+    try {
+      // This is a placeholder - you'll need to implement Firebase Storage upload
+      // For now, we'll just return the local path
+      // In production, upload to Firebase Storage and return the download URL
+      return imagePath;
+    } catch (e) {
+      throw Exception('Failed to upload photo: $e');
+    }
+  }
 }
