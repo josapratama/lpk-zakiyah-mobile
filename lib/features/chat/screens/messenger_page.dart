@@ -28,17 +28,20 @@ class _MessengerPageState extends State<MessengerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text('Chat'),
+        title: const Text('Chat'),
         backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        foregroundColor: Colors.white,
+        elevation: 0,
         actions: [
           IconButton(
-            icon: Icon(Iconsax.search_normal, size: 20),
+            icon: const Icon(Iconsax.search_normal, size: 20),
             onPressed: _onSearchPressed,
             tooltip: 'Cari',
           ),
           IconButton(
-            icon: Icon(Iconsax.message_question, size: 20),
+            icon: const Icon(Iconsax.message_question, size: 20),
             onPressed: _openChatBot,
             tooltip: 'ChatBot AI',
           ),
