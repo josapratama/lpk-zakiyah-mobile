@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/class_model.dart';
 import '../../../../core/models/room_model.dart';
@@ -23,8 +22,6 @@ class _CreateClassPageState extends State<CreateClassPage> {
   late TextEditingController _descriptionController;
   late TextEditingController _capacityController;
 
-  DateTime _startDate = DateTime.now();
-  DateTime _endDate = DateTime.now().add(const Duration(days: 90));
   String? _selectedRoomId;
   String? _selectedRoomName;
   bool _isLoading = false;
@@ -39,8 +36,6 @@ class _CreateClassPageState extends State<CreateClassPage> {
         text: widget.classItem?.capacity.toString() ?? '30');
 
     if (widget.classItem != null) {
-      _startDate = widget.classItem!.startDate;
-      _endDate = widget.classItem!.endDate;
       _selectedRoomId = widget.classItem!.roomId;
       _selectedRoomName = widget.classItem!.roomName;
     }
@@ -61,7 +56,7 @@ class _CreateClassPageState extends State<CreateClassPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(isEdit ? 'Edit Class' : 'Create Class'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       ),
       body: Form(
         key: _formKey,
@@ -181,54 +176,6 @@ class _CreateClassPageState extends State<CreateClassPage> {
                 );
               },
             ),
-            const SizedBox(height: 16),
-
-            // Start Date
-            ListTile(
-              title: const Text('Start Date'),
-              subtitle: Text(DateFormat('dd MMMM yyyy').format(_startDate)),
-              leading: const Icon(Icons.calendar_today),
-              trailing: const Icon(Icons.edit),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-                side: BorderSide(color: Colors.grey[300]!),
-              ),
-              onTap: () async {
-                final date = await showDatePicker(
-                  context: context,
-                  initialDate: _startDate,
-                  firstDate: DateTime.now(),
-                  lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
-                );
-                if (date != null) {
-                  setState(() => _startDate = date);
-                }
-              },
-            ),
-            const SizedBox(height: 16),
-
-            // End Date
-            ListTile(
-              title: const Text('End Date'),
-              subtitle: Text(DateFormat('dd MMMM yyyy').format(_endDate)),
-              leading: const Icon(Icons.event),
-              trailing: const Icon(Icons.edit),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-                side: BorderSide(color: Colors.grey[300]!),
-              ),
-              onTap: () async {
-                final date = await showDatePicker(
-                  context: context,
-                  initialDate: _endDate,
-                  firstDate: _startDate,
-                  lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
-                );
-                if (date != null) {
-                  setState(() => _endDate = date);
-                }
-              },
-            ),
             const SizedBox(height: 24),
 
             // Submit Button
@@ -237,7 +184,7 @@ class _CreateClassPageState extends State<CreateClassPage> {
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _submit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.deepPurple,
+                  backgroundColor: const Color.fromARGB(255, 130, 160, 130),
                 ),
                 child: _isLoading
                     ? const CircularProgressIndicator(color: Colors.white)
@@ -259,6 +206,11 @@ class _CreateClassPageState extends State<CreateClassPage> {
       final user = _authService.currentUser;
       if (user == null) throw Exception('Not logged in');
 
+      // Use default dates (current date to 1 year from now)
+      // Actual dates are managed in recurring schedules
+      final defaultStartDate = DateTime.now();
+      final defaultEndDate = DateTime.now().add(const Duration(days: 365));
+
       if (widget.classItem == null) {
         // Create new class
         await _classService.createClass(
@@ -271,8 +223,8 @@ class _CreateClassPageState extends State<CreateClassPage> {
           roomName:
               _selectedRoomName!, // Safe because validator ensures it's not null
           capacity: int.parse(_capacityController.text),
-          startDate: _startDate,
-          endDate: _endDate,
+          startDate: defaultStartDate,
+          endDate: defaultEndDate,
         );
       } else {
         // Update existing class
@@ -287,8 +239,8 @@ class _CreateClassPageState extends State<CreateClassPage> {
           roomName:
               _selectedRoomName!, // Safe because validator ensures it's not null
           capacity: int.parse(_capacityController.text),
-          startDate: _startDate,
-          endDate: _endDate,
+          startDate: widget.classItem!.startDate,
+          endDate: widget.classItem!.endDate,
         );
       }
 

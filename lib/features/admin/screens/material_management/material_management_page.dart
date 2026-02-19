@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+import 'dart:io';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/material_model.dart';
 
@@ -30,11 +33,11 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Material Management'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showAddMaterialDialog(),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
         icon: const Icon(Icons.add),
         label: const Text('Add Material'),
       ),
@@ -74,7 +77,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                           onSelected: (selected) {
                             setState(() => _selectedCategory = category);
                           },
-                          selectedColor: Colors.deepPurple,
+                          selectedColor: const Color.fromARGB(255, 130, 160, 130),
                           labelStyle: TextStyle(
                             color: _selectedCategory == category
                                 ? Colors.white
@@ -165,8 +168,8 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color:
-                        _getFileTypeColor(material.fileType).withOpacity(0.1),
+                    color: _getFileTypeColor(material.fileType)
+                        .withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(
@@ -265,8 +268,8 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: isPublished
-            ? Colors.green.withOpacity(0.2)
-            : Colors.grey.withOpacity(0.2),
+            ? Colors.green.withValues(alpha: 0.2)
+            : Colors.grey.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
@@ -331,11 +334,14 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
     final titleController = TextEditingController();
     final descController = TextEditingController();
     String selectedCategory = 'Programming';
-    String selectedFileType = 'pdf';
     bool publishImmediately = false;
+    File? selectedFile;
+    String? fileName;
+    bool isUploading = false;
 
     final confirmed = await showDialog<bool>(
       context: context,
+      barrierDismissible: false,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
           title: const Text('Add Material'),
@@ -346,7 +352,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                 TextField(
                   controller: titleController,
                   decoration: const InputDecoration(
-                    labelText: 'Title',
+                    labelText: 'Title *',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -354,14 +360,14 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                 TextField(
                   controller: descController,
                   decoration: const InputDecoration(
-                    labelText: 'Description',
+                    labelText: 'Description *',
                     border: OutlineInputBorder(),
                   ),
                   maxLines: 3,
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
-                  value: selectedCategory,
+                  initialValue: selectedCategory,
                   decoration: const InputDecoration(
                     labelText: 'Category',
                     border: OutlineInputBorder(),
@@ -375,21 +381,105 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                   },
                 ),
                 const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  value: selectedFileType,
-                  decoration: const InputDecoration(
-                    labelText: 'File Type',
-                    border: OutlineInputBorder(),
+                // File Upload Section
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.grey),
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                  items: const [
-                    DropdownMenuItem(value: 'pdf', child: Text('PDF')),
-                    DropdownMenuItem(value: 'video', child: Text('Video')),
-                    DropdownMenuItem(
-                        value: 'document', child: Text('Document')),
-                  ],
-                  onChanged: (value) {
-                    setState(() => selectedFileType = value!);
-                  },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(Icons.picture_as_pdf, color: Colors.red),
+                          const SizedBox(width: 8),
+                          const Text(
+                            'PDF/Ebook File *',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      if (fileName != null)
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Colors.green.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.check_circle,
+                                  color: Colors.green, size: 20),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  fileName!,
+                                  style: const TextStyle(fontSize: 12),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.close, size: 18),
+                                onPressed: () {
+                                  setState(() {
+                                    selectedFile = null;
+                                    fileName = null;
+                                  });
+                                },
+                              ),
+                            ],
+                          ),
+                        )
+                      else
+                        ElevatedButton.icon(
+                          onPressed: isUploading
+                              ? null
+                              : () async {
+                                  final result =
+                                      await FilePicker.platform.pickFiles(
+                                    type: FileType.custom,
+                                    allowedExtensions: ['pdf'],
+                                  );
+
+                                  if (result != null) {
+                                    final file =
+                                        File(result.files.single.path!);
+                                    final fileSize = await file.length();
+
+                                    // Check file size (max 50MB)
+                                    if (fileSize > 50 * 1024 * 1024) {
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          const SnackBar(
+                                            content: Text(
+                                                'File too large. Max 50MB'),
+                                            backgroundColor: Colors.red,
+                                          ),
+                                        );
+                                      }
+                                      return;
+                                    }
+
+                                    setState(() {
+                                      selectedFile = file;
+                                      fileName = result.files.single.name;
+                                    });
+                                  }
+                                },
+                          icon: const Icon(Icons.upload_file),
+                          label: const Text('Choose PDF File'),
+                        ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Required: PDF only, max 50MB',
+                        style: TextStyle(fontSize: 11, color: Colors.grey),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 12),
                 CheckboxListTile(
@@ -399,21 +489,98 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                     setState(() => publishImmediately = value!);
                   },
                 ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Note: File upload will be added in next update',
-                  style: TextStyle(fontSize: 12, color: Colors.orange),
-                ),
+                if (isUploading)
+                  const Padding(
+                    padding: EdgeInsets.all(8.0),
+                    child: Column(
+                      children: [
+                        CircularProgressIndicator(),
+                        SizedBox(height: 8),
+                        Text('Uploading file...'),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context, false),
+              onPressed:
+                  isUploading ? null : () => Navigator.pop(context, false),
               child: const Text('Cancel'),
             ),
             ElevatedButton(
-              onPressed: () => Navigator.pop(context, true),
+              onPressed: isUploading
+                  ? null
+                  : () async {
+                      // Validation
+                      if (titleController.text.trim().isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Please enter title')),
+                        );
+                        return;
+                      }
+                      if (descController.text.trim().isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                              content: Text('Please enter description')),
+                        );
+                        return;
+                      }
+                      if (selectedFile == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Please select a PDF file'),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                        return;
+                      }
+
+                      setState(() => isUploading = true);
+
+                      try {
+                        final currentUser = FirebaseAuth.instance.currentUser;
+                        if (currentUser == null) return;
+
+                        // Upload file to Firebase Storage
+                        final storageRef = FirebaseStorage.instance
+                            .ref()
+                            .child('materials')
+                            .child(
+                                '${DateTime.now().millisecondsSinceEpoch}_$fileName');
+
+                        final uploadTask = storageRef.putFile(selectedFile!);
+                        final snapshot = await uploadTask;
+                        final downloadUrl = await snapshot.ref.getDownloadURL();
+
+                        // Create material with file URL
+                        await _materialService.createMaterial(
+                          title: titleController.text.trim(),
+                          description: descController.text.trim(),
+                          category: selectedCategory,
+                          fileUrl: downloadUrl,
+                          fileType: 'pdf',
+                          createdBy: currentUser.uid,
+                          createdByName: currentUser.displayName ?? 'Admin',
+                          isPublished: publishImmediately,
+                        );
+
+                        if (context.mounted) {
+                          Navigator.pop(context, true);
+                        }
+                      } catch (e) {
+                        setState(() => isUploading = false);
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Error uploading: $e'),
+                              backgroundColor: Colors.red,
+                            ),
+                          );
+                        }
+                      }
+                    },
               child: const Text('Create'),
             ),
           ],
@@ -421,34 +588,10 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
       ),
     );
 
-    if (confirmed == true) {
-      try {
-        final currentUser = FirebaseAuth.instance.currentUser;
-        if (currentUser == null) return;
-
-        await _materialService.createMaterial(
-          title: titleController.text,
-          description: descController.text,
-          category: selectedCategory,
-          fileUrl: 'https://example.com/placeholder.pdf', // Placeholder
-          fileType: selectedFileType,
-          createdBy: currentUser.uid,
-          createdByName: currentUser.displayName ?? 'Admin',
-          isPublished: publishImmediately,
-        );
-
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Material created successfully')),
-          );
-        }
-      } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
-          );
-        }
-      }
+    if (confirmed == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Material created successfully')),
+      );
     }
   }
 
@@ -484,7 +627,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
-                  value: selectedCategory,
+                  initialValue: selectedCategory,
                   decoration: const InputDecoration(
                     labelText: 'Category',
                     border: OutlineInputBorder(),
