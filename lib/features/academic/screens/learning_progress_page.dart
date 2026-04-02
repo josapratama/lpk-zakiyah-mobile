@@ -1,178 +1,123 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
+import '../models/progress_model.dart';
+import '../widgets/progress_hero_card.dart';
+import '../widgets/progress_tab_bar.dart';
+import '../widgets/progress_overview_tab.dart';
+import '../widgets/progress_subjects_tab.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
-class LearningProgressPage extends StatelessWidget {
+class LearningProgressPage extends StatefulWidget {
+  const LearningProgressPage({super.key});
+
+  @override
+  State<LearningProgressPage> createState() => _LearningProgressPageState();
+}
+
+class _LearningProgressPageState extends State<LearningProgressPage>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _animController;
+  late Animation<double> _fadeAnim;
+  int _selectedTab = 0;
+
+  // Mock data - replace with real service calls
+  static const double _overallProgress = 0.72;
+  static const double _attendanceRate = 0.95;
+  static const double _assignmentRate = 0.80;
+  static const double _gradeAvg = 85.0;
+
+  final List<SubjectProgress> _subjects = [
+    SubjectProgress(
+        'Bahasa Jepang', 0.88, AppColors.primary, Iconsax.language_square),
+    SubjectProgress(
+        'Budaya Kerja', 0.75, AppColors.accentTeal, Iconsax.briefcase),
+    SubjectProgress(
+        'Keselamatan Kerja', 0.92, Colors.orange, Iconsax.shield_tick),
+    SubjectProgress('Komunikasi', 0.65, Colors.blue, Iconsax.message),
+    SubjectProgress('Teknik Dasar', 0.70, Colors.purple, Iconsax.cpu),
+    SubjectProgress('Etika Profesi', 0.83, Colors.red, Iconsax.star),
+  ];
+
+  final List<ActivityItem> _recentActivity = [
+    ActivityItem('Tugas Bahasa Jepang dikumpulkan', '2 jam lalu',
+        Iconsax.document_upload, AppColors.primary),
+    ActivityItem('Absensi hari ini tercatat', '5 jam lalu',
+        Iconsax.clipboard_tick, Colors.green),
+    ActivityItem('Nilai Budaya Kerja diperbarui', '1 hari lalu',
+        Iconsax.medal_star, Colors.orange),
+    ActivityItem(
+        'Materi baru tersedia', '2 hari lalu', Iconsax.book, Colors.blue),
+    ActivityItem('Kuis Keselamatan Kerja selesai', '3 hari lalu',
+        Iconsax.task_square, AppColors.accentTeal),
+  ];
+
+  final List<TargetItem> _monthlyTargets = [
+    TargetItem('Kehadiran 90%+', _attendanceRate, AppColors.primary),
+    TargetItem('Selesaikan 10 Tugas', 0.80, Colors.orange),
+    TargetItem('Nilai Rata-rata 80+', 0.85, Colors.blue),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _animController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    );
+    _fadeAnim = CurvedAnimation(parent: _animController, curve: Curves.easeOut);
+    _animController.forward();
+  }
+
+  @override
+  void dispose() {
+    _animController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
-        title: Text('Kemajuan Belajar'),
-        backgroundColor: Colors.white,
-        elevation: 1,
-        foregroundColor: Colors.black,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.blueGrey.shade50,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('MUJIB IKHSAN',
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  SizedBox(height: 4),
-                  RichText(
-                    text: TextSpan(
-                      style: TextStyle(color: Colors.black),
-                      children: [
-                        TextSpan(text: 'Sekarang kamu ada di '),
-                        TextSpan(
-                          text: 'semester 6',
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        TextSpan(
-                            text:
-                                '\nKamu bisa lihat progress perkuliahanmu di bawah ini.'),
-                      ],
-                    ),
-                  )
-                ],
-              ),
-            ),
-            SizedBox(height: 20),
-
-            // Indeks Prestasi
-            Text(
-              'Indeks Prestasi',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
-            Text(
-              'IP yang diperoleh di semester 5',
-              style: TextStyle(color: Colors.blue),
-            ),
-            SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _buildCard('IPS', '2.75', '- 0,35'),
-                _buildCard('IPK', '2.91', '- 0,04'),
-                _buildCard('IPK Lulus', '2.91', '- 0,04'),
-              ],
-            ),
-            SizedBox(height: 20),
-
-            // SKS
-            Text(
-              'SKS',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
-            Text('SKS-mu sampai semester lalu',
-                style: TextStyle(color: Colors.blue)),
-            SizedBox(height: 10),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey.shade300),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Total SKS telah ditempuh',
-                      style: TextStyle(fontWeight: FontWeight.bold)),
-                  SizedBox(height: 4),
-                  Text('SKS Lulus Minimal 0 SKS',
-                      style: TextStyle(color: Colors.blue, fontSize: 12)),
-                  SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('SKS Lulus'),
-                      Text('108'),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('SKS Tidak Lulus'),
-                      Text('0'),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 20),
-
-            // Perbandingan Nilai
-            Text(
-              'Perbandingan Nilai',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
-            Text('Nilai yang kamu peroleh sampai sekarang',
-                style: TextStyle(color: Colors.blue)),
-            SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _buildBar('A', 10),
-                _buildBar('B', 100),
-                _buildBar('C', 20),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCard(String title, String value, String diff) {
-    return Container(
-      width: 100,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Colors.grey.shade200),
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [BoxShadow(color: Colors.grey.shade100, blurRadius: 5)],
-      ),
-      child: Column(
-        children: [
-          Text(title,
-              style:
-                  TextStyle(fontWeight: FontWeight.bold, color: Colors.grey)),
-          SizedBox(height: 8),
-          Text(value,
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-          Text(diff, style: TextStyle(color: Colors.red)),
+        title: const Text('Progress Belajar',
+            style: TextStyle(fontWeight: AppTypography.bold)),
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        actions: [
+          IconButton(
+              icon: const Icon(Iconsax.share),
+              onPressed: () {},
+              tooltip: 'Bagikan'),
         ],
       ),
-    );
-  }
-
-  Widget _buildBar(String label, double height) {
-    return Column(
-      children: [
-        Container(
-          width: 30,
-          height: height,
-          decoration: BoxDecoration(
-            color: Colors.blue.shade100,
-            borderRadius: BorderRadius.circular(6),
+      body: FadeTransition(
+        opacity: _fadeAnim,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              ProgressHeroCard(
+                overallProgress: _overallProgress,
+                attendanceRate: _attendanceRate,
+                assignmentRate: _assignmentRate,
+                gradeAvg: _gradeAvg,
+              ),
+              ProgressTabBar(
+                selectedIndex: _selectedTab,
+                onTabChanged: (i) => setState(() => _selectedTab = i),
+                tabs: const ['Ringkasan', 'Per Mata Pelajaran'],
+              ),
+              _selectedTab == 0
+                  ? ProgressOverviewTab(
+                      recentActivity: _recentActivity,
+                      monthlyTargets: _monthlyTargets,
+                    )
+                  : ProgressSubjectsTab(subjects: _subjects),
+              SizedBox(height: AppSpacing.xxl),
+            ],
           ),
         ),
-        SizedBox(height: 8),
-        Text(label),
-      ],
+      ),
     );
   }
 }
