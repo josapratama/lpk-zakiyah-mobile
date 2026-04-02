@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/models/schedule_model.dart';
 import '../../../../core/models/event_attendance_model.dart';
 import '../../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class EventAttendanceListPage extends StatefulWidget {
   final ScheduleModel schedule;
@@ -23,7 +24,7 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Event Attendances'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         actions: [
           IconButton(
             icon: const Icon(Icons.download),
@@ -36,7 +37,7 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
         children: [
           // Event Info
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             color: Colors.green[50],
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,14 +45,14 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
                 Text(
                   widget.schedule.title,
                   style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.headlineSmall,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: AppSpacing.xs),
                 Text(
                   DateFormat('EEEE, dd MMMM yyyy').format(widget.schedule.date),
-                  style: TextStyle(color: Colors.grey[700]),
+                  style: TextStyle(color: AppColors.textPrimary),
                 ),
               ],
             ),
@@ -59,13 +60,13 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
 
           // Search
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: TextField(
               decoration: InputDecoration(
                 hintText: 'Search by name or email...',
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: AppSpacing.roundedMd,
                 ),
               ),
               onChanged: (value) {
@@ -105,14 +106,14 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.people_outline,
-                            size: 80, color: Colors.grey[400]),
-                        const SizedBox(height: 16),
+                            size: 80, color: AppColors.border),
+                        SizedBox(height: AppSpacing.lg),
                         Text(
                           _searchQuery.isEmpty
                               ? 'Belum ada peserta yang absen'
                               : 'Tidak ada hasil pencarian',
                           style:
-                              TextStyle(fontSize: 16, color: Colors.grey[600]),
+                              TextStyle(fontSize: AppTypography.titleLarge, color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -127,22 +128,22 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
                       child: Row(
                         children: [
                           const Icon(Icons.people,
-                              color: Color.fromARGB(255, 130, 160, 130)),
-                          const SizedBox(width: 8),
+                              color: AppColors.primary),
+                          SizedBox(width: AppSpacing.sm),
                           Text(
                             '${attendances.length} Peserta Hadir',
                             style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
+                              fontSize: AppTypography.titleLarge,
+                              fontWeight: AppTypography.bold,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: AppSpacing.sm),
                     Expanded(
                       child: ListView.builder(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(AppSpacing.lg),
                         itemCount: attendances.length,
                         itemBuilder: (context, index) {
                           final attendance = attendances[index];
@@ -165,15 +166,15 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
       margin: const EdgeInsets.only(bottom: 12),
       child: ExpansionTile(
         leading: CircleAvatar(
-          backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+          backgroundColor: AppColors.primary,
           child: Text(
             attendance.fullName[0].toUpperCase(),
-            style: const TextStyle(color: Colors.white),
+            style: const TextStyle(color: AppColors.cardBackground),
           ),
         ),
         title: Text(
           attendance.fullName,
-          style: const TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: AppTypography.bold),
         ),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -181,13 +182,13 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
             Text(attendance.email),
             Text(
               'Hadir: ${DateFormat('HH:mm, dd MMM').format(attendance.attendedAt)}',
-              style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+              style: TextStyle(fontSize: AppTypography.labelMedium, color: AppColors.textSecondary),
             ),
           ],
         ),
         children: [
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -206,7 +207,7 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
                 ),
                 if (attendance.notes != null && attendance.notes!.isNotEmpty)
                   _buildDetailRow('Catatan', attendance.notes!),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 Row(
                   children: [
                     Icon(
@@ -216,9 +217,9 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
                       color: attendance.certificateEligible
                           ? Colors.green
                           : Colors.red,
-                      size: 20,
+                      size: AppSpacing.iconSm,
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: AppSpacing.sm),
                     Text(
                       attendance.certificateEligible
                           ? 'Eligible for Certificate'
@@ -227,12 +228,12 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
                         color: attendance.certificateEligible
                             ? Colors.green
                             : Colors.red,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -265,7 +266,7 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
             child: Text(
               label,
               style: const TextStyle(
-                fontWeight: FontWeight.bold,
+                fontWeight: AppTypography.bold,
                 color: Colors.grey,
               ),
             ),
@@ -346,10 +347,10 @@ class _EventAttendanceListPageState extends State<EventAttendanceListPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Total: ${attendances.length} peserta'),
-                const SizedBox(height: 8),
+                SizedBox(height: AppSpacing.sm),
                 const Text(
                   'Data siap untuk pembuatan sertifikat.',
-                  style: TextStyle(fontSize: 12),
+                  style: TextStyle(fontSize: AppTypography.labelMedium),
                 ),
               ],
             ),

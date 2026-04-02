@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 // Core
@@ -15,6 +15,7 @@ import '../../academic/screens/check_grades_page.dart';
 import '../../academic/screens/schedule_page.dart';
 import '../../academic/screens/learning_progress_page.dart';
 import 'package:provider/provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class AccountPage extends StatefulWidget {
   const AccountPage({super.key});
@@ -32,7 +33,7 @@ class _AccountPageState extends State<AccountPage> {
     final user = _authService.currentUser;
 
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: AppColors.backgroundGrey,
       body: CustomScrollView(
         slivers: [
           // App Bar with Profile Header
@@ -40,7 +41,7 @@ class _AccountPageState extends State<AccountPage> {
             expandedHeight: 200,
             floating: false,
             pinned: true,
-            backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+            backgroundColor: AppColors.primary,
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
                 decoration: const BoxDecoration(
@@ -48,8 +49,8 @@ class _AccountPageState extends State<AccountPage> {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      Color.fromARGB(255, 130, 160, 130),
-                      Color.fromARGB(255, 100, 140, 100),
+                      AppColors.primary,
+                      AppColors.primaryDark,
                     ],
                   ),
                 ),
@@ -57,13 +58,13 @@ class _AccountPageState extends State<AccountPage> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const SizedBox(height: 20),
+                      SizedBox(height: AppSpacing.xl),
                       // Profile Avatar
                       Hero(
                         tag: 'profile_avatar',
                         child: CircleAvatar(
                           radius: 45,
-                          backgroundColor: Colors.white,
+                          backgroundColor: AppColors.background,
                           backgroundImage: user?.photoURL != null
                               ? NetworkImage(user!.photoURL!)
                               : null,
@@ -78,31 +79,31 @@ class _AccountPageState extends State<AccountPage> {
                                       'U',
                                   style: const TextStyle(
                                     fontSize: 36,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color.fromARGB(255, 130, 160, 130),
+                                    fontWeight: AppTypography.bold,
+                                    color: AppColors.primary,
                                   ),
                                 )
                               : null,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: AppSpacing.md),
                       // User Name
                       Text(
                         user?.displayName ?? user?.email ?? 'User',
                         style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
+                          color: AppColors.cardBackground,
+                          fontSize: AppTypography.headlineLarge,
+                          fontWeight: AppTypography.bold,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.xs),
                       // User Email
                       if (user?.email != null)
                         Text(
                           user!.email!,
                           style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 14,
+                            fontSize: AppTypography.titleSmall,
                           ),
                         ),
                     ],
@@ -116,7 +117,7 @@ class _AccountPageState extends State<AccountPage> {
           SliverToBoxAdapter(
             child: Column(
               children: [
-                const SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Statistics Cards
                 Padding(
@@ -131,7 +132,7 @@ class _AccountPageState extends State<AccountPage> {
                           color: Colors.blue,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: _buildStatCard(
                           icon: Iconsax.medal_star,
@@ -140,7 +141,7 @@ class _AccountPageState extends State<AccountPage> {
                           color: Colors.orange,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: _buildStatCard(
                           icon: Iconsax.task_square,
@@ -153,15 +154,15 @@ class _AccountPageState extends State<AccountPage> {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Account Management Section
                 Container(
                   margin: const EdgeInsets.symmetric(horizontal: 16),
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
+                    color: AppColors.cardBackground,
+                    borderRadius: AppSpacing.roundedLg,
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.05),
@@ -176,11 +177,11 @@ class _AccountPageState extends State<AccountPage> {
                       Text(
                         lang.t('manage_account'),
                         style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontSize: AppTypography.headlineSmall,
+                          fontWeight: AppTypography.bold,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: AppSpacing.lg),
                       _buildMenuItem(
                         icon: Iconsax.edit,
                         title: 'Edit Profil',
@@ -212,15 +213,15 @@ class _AccountPageState extends State<AccountPage> {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Quick Actions
                 Container(
                   margin: const EdgeInsets.symmetric(horizontal: 16),
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
+                    color: AppColors.cardBackground,
+                    borderRadius: AppSpacing.roundedLg,
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.05),
@@ -235,11 +236,11 @@ class _AccountPageState extends State<AccountPage> {
                       Text(
                         lang.t('settings'),
                         style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontSize: AppTypography.headlineSmall,
+                          fontWeight: AppTypography.bold,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: AppSpacing.lg),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
@@ -274,14 +275,14 @@ class _AccountPageState extends State<AccountPage> {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Menu List
                 Container(
                   margin: const EdgeInsets.symmetric(horizontal: 16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
+                    color: AppColors.cardBackground,
+                    borderRadius: AppSpacing.roundedLg,
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.05),
@@ -351,7 +352,7 @@ class _AccountPageState extends State<AccountPage> {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Logout Button
                 Container(
@@ -366,7 +367,7 @@ class _AccountPageState extends State<AccountPage> {
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AppSpacing.roundedMd,
                       ),
                     ),
                   ),
@@ -388,10 +389,10 @@ class _AccountPageState extends State<AccountPage> {
     required Color color,
   }) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -403,21 +404,21 @@ class _AccountPageState extends State<AccountPage> {
       child: Column(
         children: [
           Icon(icon, color: color, size: 28),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           Text(
             value,
             style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+              fontSize: AppTypography.headlineMedium,
+              fontWeight: AppTypography.bold,
               color: color,
             ),
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: AppSpacing.xs),
           Text(
             title,
             style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey[600],
+              fontSize: AppTypography.labelMedium,
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -432,30 +433,30 @@ class _AccountPageState extends State<AccountPage> {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: AppSpacing.roundedMd,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 130, 160, 130)
+                color: AppColors.primary
                     .withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
               child: Icon(
                 icon,
-                color: const Color.fromARGB(255, 130, 160, 130),
-                size: 24,
+                color: AppColors.primary,
+                size: AppSpacing.iconMd,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Text(
               label,
               style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
+                fontSize: AppTypography.labelMedium,
+                fontWeight: AppTypography.medium,
               ),
               textAlign: TextAlign.center,
             ),
@@ -478,27 +479,27 @@ class _AccountPageState extends State<AccountPage> {
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color:
-              const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(10),
+              AppColors.primary.withValues(alpha: 0.1),
+          borderRadius: AppSpacing.roundedSm,
         ),
         child: Icon(
           icon,
-          color: const Color.fromARGB(255, 130, 160, 130),
-          size: 24,
+          color: AppColors.primary,
+          size: AppSpacing.iconMd,
         ),
       ),
       title: Text(
         title,
         style: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 15,
+          fontWeight: AppTypography.semiBold,
+          fontSize: AppTypography.titleMedium,
         ),
       ),
       subtitle: Text(
         subtitle,
         style: TextStyle(
-          color: Colors.grey[600],
-          fontSize: 13,
+          color: AppColors.textSecondary,
+          fontSize: AppTypography.bodySmall,
         ),
       ),
       trailing: const Icon(
@@ -516,12 +517,12 @@ class _AccountPageState extends State<AccountPage> {
       context: context,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: AppSpacing.roundedLg,
         ),
         title: Row(
           children: [
             const Icon(Iconsax.logout, color: Colors.red),
-            const SizedBox(width: 12),
+            SizedBox(width: AppSpacing.md),
             Text(lang.t('logout')),
           ],
         ),
@@ -543,7 +544,7 @@ class _AccountPageState extends State<AccountPage> {
               backgroundColor: Colors.red,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: AppSpacing.roundedSm,
               ),
             ),
             child: Text(lang.t('logout')),

@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/room_model.dart';
 import 'create_room_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class RoomManagementPage extends StatefulWidget {
   const RoomManagementPage({super.key});
@@ -50,12 +51,12 @@ class _RoomManagementPageState extends State<RoomManagementPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.meeting_room, size: 64, color: Colors.grey),
-                  SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   Text(
                     'No rooms yet',
-                    style: TextStyle(fontSize: 18, color: Colors.grey),
+                    style: TextStyle(fontSize: AppTypography.headlineSmall, color: Colors.grey),
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Text(
                     'Tap + to create your first room',
                     style: TextStyle(color: Colors.grey),
@@ -66,7 +67,7 @@ class _RoomManagementPageState extends State<RoomManagementPage> {
           }
 
           return ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             itemCount: rooms.length,
             itemBuilder: (context, index) {
               final room = rooms[index];
@@ -75,27 +76,27 @@ class _RoomManagementPageState extends State<RoomManagementPage> {
                 child: ListTile(
                   leading: CircleAvatar(
                     backgroundColor: _getStatusColor(room.status),
-                    child: const Icon(Icons.meeting_room, color: Colors.white),
+                    child: const Icon(Icons.meeting_room, color: AppColors.cardBackground),
                   ),
                   title: Text(
                     room.name,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(fontWeight: AppTypography.bold),
                   ),
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.xs),
                       Row(
                         children: [
                           const Icon(Icons.location_on, size: 14),
-                          const SizedBox(width: 4),
+                          SizedBox(width: AppSpacing.xs),
                           Text(room.location),
                         ],
                       ),
                       Row(
                         children: [
                           const Icon(Icons.people, size: 14),
-                          const SizedBox(width: 4),
+                          SizedBox(width: AppSpacing.xs),
                           Text('Capacity: ${room.capacity}'),
                         ],
                       ),
@@ -103,11 +104,11 @@ class _RoomManagementPageState extends State<RoomManagementPage> {
                         Row(
                           children: [
                             const Icon(Icons.devices, size: 14),
-                            const SizedBox(width: 4),
+                            SizedBox(width: AppSpacing.xs),
                             Expanded(
                               child: Text(
                                 room.facilities!,
-                                style: const TextStyle(fontSize: 12),
+                                style: const TextStyle(fontSize: AppTypography.labelMedium),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -124,7 +125,7 @@ class _RoomManagementPageState extends State<RoomManagementPage> {
                         child: Row(
                           children: [
                             Icon(Icons.edit, size: 18),
-                            SizedBox(width: 8),
+                            SizedBox(width: AppSpacing.sm),
                             Text('Edit'),
                           ],
                         ),
@@ -134,7 +135,7 @@ class _RoomManagementPageState extends State<RoomManagementPage> {
                         child: Row(
                           children: [
                             Icon(Icons.toggle_on, size: 18),
-                            SizedBox(width: 8),
+                            SizedBox(width: AppSpacing.sm),
                             Text(room.isAvailable
                                 ? 'Set Unavailable'
                                 : 'Set Available'),
@@ -145,8 +146,8 @@ class _RoomManagementPageState extends State<RoomManagementPage> {
                         value: 'delete',
                         child: Row(
                           children: [
-                            Icon(Icons.delete, size: 18, color: Colors.red),
-                            SizedBox(width: 8),
+                            Icon(Icons.delete, size: AppSpacing.iconSm, color: Colors.red),
+                            SizedBox(width: AppSpacing.sm),
                             Text('Delete', style: TextStyle(color: Colors.red)),
                           ],
                         ),

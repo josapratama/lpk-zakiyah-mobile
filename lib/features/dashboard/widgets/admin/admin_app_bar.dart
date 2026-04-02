@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onRefresh;
@@ -20,11 +21,11 @@ class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: const Text(
         'Admin Dashboard',
         style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color: Colors.white,
+          fontWeight: AppTypography.bold,
+          color: AppColors.cardBackground,
         ),
       ),
-      backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+      backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
       elevation: 0,
       actions: [

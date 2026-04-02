@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
@@ -6,6 +6,7 @@ import '../../../../core/models/news_model.dart';
 import '../../../../core/providers/language_provider.dart';
 import '../../../news/screens/news_feed_page.dart';
 import '../../../news/screens/news_detail_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class StudentNewsCarousel extends StatefulWidget {
   const StudentNewsCarousel({super.key});
@@ -64,8 +65,8 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
               Text(
                 lang.t('news_latest'),
                 style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppTypography.headlineSmall,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
               TextButton(
@@ -81,13 +82,13 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           _cachedNews == null
               ? const SizedBox(
                   height: 200,
                   child: Center(
                     child: CircularProgressIndicator(
-                      color: Color.fromARGB(255, 130, 160, 130),
+                      color: AppColors.primary,
                     ),
                   ),
                 )
@@ -99,11 +100,11 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(Icons.article_outlined,
-                                size: 48, color: Colors.grey[400]),
-                            const SizedBox(height: 8),
+                                size: AppSpacing.iconXxl, color: AppColors.border),
+                            SizedBox(height: AppSpacing.sm),
                             Text(
                               lang.t('no_news'),
-                              style: TextStyle(color: Colors.grey[600]),
+                              style: TextStyle(color: AppColors.textSecondary),
                             ),
                           ],
                         ),
@@ -132,7 +133,7 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
                                   margin:
                                       const EdgeInsets.symmetric(horizontal: 5),
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
+                                    borderRadius: AppSpacing.roundedSm,
                                     boxShadow: [
                                       BoxShadow(
                                         color:
@@ -144,7 +145,7 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
                                     ],
                                   ),
                                   child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(10),
+                                    borderRadius: AppSpacing.roundedSm,
                                     child: Stack(
                                       fit: StackFit.expand,
                                       children: [
@@ -155,7 +156,7 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
                                                 errorBuilder: (context, error,
                                                     stackTrace) {
                                                   return Container(
-                                                    color: Colors.grey[300],
+                                                    color: AppColors.divider,
                                                     child: const Icon(
                                                       Icons.image_not_supported,
                                                       size: 64,
@@ -165,7 +166,7 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
                                                 },
                                               )
                                             : Container(
-                                                color: Colors.grey[300],
+                                                color: AppColors.divider,
                                                 child: const Icon(
                                                   Icons.article,
                                                   size: 64,
@@ -175,7 +176,7 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
                                         Align(
                                           alignment: Alignment.bottomLeft,
                                           child: Container(
-                                            padding: const EdgeInsets.all(8),
+                                            padding: const EdgeInsets.all(AppSpacing.sm),
                                             decoration: BoxDecoration(
                                               gradient: LinearGradient(
                                                 begin: Alignment.bottomCenter,
@@ -195,19 +196,19 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
                                                 Text(
                                                   news.title,
                                                   style: const TextStyle(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
+                                                    color: AppColors.cardBackground,
+                                                    fontWeight: AppTypography.bold,
                                                   ),
                                                   maxLines: 2,
                                                   overflow:
                                                       TextOverflow.ellipsis,
                                                 ),
-                                                const SizedBox(height: 4),
+                                                SizedBox(height: AppSpacing.xs),
                                                 Text(
                                                   news.authorName,
                                                   style: const TextStyle(
                                                     color: Colors.white70,
-                                                    fontSize: 12,
+                                                    fontSize: AppTypography.labelMedium,
                                                   ),
                                                 ),
                                               ],
@@ -227,22 +228,22 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
                                               decoration: BoxDecoration(
                                                 color: Colors.amber,
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
+                                                    AppSpacing.roundedMd,
                                               ),
                                               child: Row(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
                                                   const Icon(
                                                     Icons.push_pin,
-                                                    size: 14,
-                                                    color: Colors.white,
+                                                    size: AppSpacing.iconXs,
+                                                    color: AppColors.cardBackground,
                                                   ),
-                                                  const SizedBox(width: 4),
+                                                  SizedBox(width: AppSpacing.xs),
                                                   Text(
                                                     lang.t('pinned'),
                                                     style: const TextStyle(
-                                                      color: Colors.white,
-                                                      fontSize: 12,
+                                                      color: AppColors.cardBackground,
+                                                      fontSize: AppTypography.labelMedium,
                                                       fontWeight:
                                                           FontWeight.bold,
                                                     ),
@@ -267,7 +268,7 @@ class _StudentNewsCarouselState extends State<StudentNewsCarousel> {
                             effect: const WormEffect(
                               dotColor: Colors.grey,
                               activeDotColor:
-                                  Color.fromARGB(255, 130, 160, 130),
+                                  AppColors.primary,
                               dotHeight: 8.0,
                               dotWidth: 8.0,
                               spacing: 5.0,

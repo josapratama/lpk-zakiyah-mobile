@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/class_model.dart';
 import '../../../core/models/curriculum_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorMaterialsPage extends StatefulWidget {
   const InstructorMaterialsPage({super.key});
@@ -43,13 +44,13 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Materi Pembelajaran'),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         elevation: 0,
       ),
       body: _instructorClasses.isEmpty
           ? const Center(
               child: CircularProgressIndicator(
-                color: Color(0xFF4CAF50),
+                color: AppColors.primary,
               ),
             )
           : Column(
@@ -69,9 +70,9 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
 
   Widget _buildClassSelector() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: const Color(0xFF4CAF50),
+        color: AppColors.primary,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.1),
@@ -86,17 +87,17 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
           const Text(
             'Pilih Kelas',
             style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
+              color: AppColors.cardBackground,
+              fontSize: AppTypography.titleSmall,
+              fontWeight: AppTypography.medium,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(8),
+              color: AppColors.cardBackground,
+              borderRadius: AppSpacing.roundedSm,
             ),
             child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
@@ -129,7 +130,7 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(
             child: CircularProgressIndicator(
-              color: Color(0xFF4CAF50),
+              color: AppColors.primary,
             ),
           );
         }
@@ -150,14 +151,14 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
                 Icon(
                   Icons.book_outlined,
                   size: 64,
-                  color: Colors.grey[400],
+                  color: AppColors.border,
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: AppSpacing.lg),
                 Text(
                   'Belum ada materi',
                   style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey[600],
+                    fontSize: AppTypography.titleLarge,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -166,7 +167,7 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           itemCount: curriculums.length,
           itemBuilder: (context, index) {
             return _buildMaterialCard(curriculums[index], index + 1);
@@ -180,8 +181,8 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -193,31 +194,31 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: AppSpacing.roundedMd,
           onTap: () => _showMaterialDetail(curriculum),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Row(
               children: [
                 Container(
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF4CAF50).withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
+                    color: AppColors.primary.withValues(alpha: 0.1),
+                    borderRadius: AppSpacing.roundedSm,
                   ),
                   child: Center(
                     child: Text(
                       '$number',
                       style: const TextStyle(
-                        color: Color(0xFF4CAF50),
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                        fontSize: AppTypography.headlineSmall,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 16),
+                SizedBox(width: AppSpacing.lg),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,29 +226,29 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
                       Text(
                         curriculum.materialTitle,
                         style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                          fontSize: AppTypography.titleLarge,
+                          fontWeight: AppTypography.semiBold,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.xs),
                       Row(
                         children: [
                           Icon(
                             Icons.person_outline,
-                            size: 14,
-                            color: Colors.grey[600],
+                            size: AppSpacing.iconXs,
+                            color: AppColors.textSecondary,
                           ),
-                          const SizedBox(width: 4),
+                          SizedBox(width: AppSpacing.xs),
                           Text(
                             curriculum.instructorName,
                             style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey[600],
+                              fontSize: AppTypography.labelMedium,
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.xs),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
@@ -255,18 +256,18 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
                         ),
                         decoration: BoxDecoration(
                           color: curriculum.status == 'active'
-                              ? const Color(0xFF4CAF50).withValues(alpha: 0.1)
+                              ? AppColors.primary.withValues(alpha: 0.1)
                               : Colors.grey.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
                           curriculum.status == 'active' ? 'Aktif' : 'Selesai',
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: AppTypography.labelSmall,
                             color: curriculum.status == 'active'
-                                ? const Color(0xFF4CAF50)
-                                : Colors.grey[600],
-                            fontWeight: FontWeight.w500,
+                                ? AppColors.primary
+                                : AppColors.textSecondary,
+                            fontWeight: AppTypography.medium,
                           ),
                         ),
                       ),
@@ -275,7 +276,7 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
                 ),
                 Icon(
                   Icons.chevron_right,
-                  color: Colors.grey[400],
+                  color: AppColors.border,
                 ),
               ],
             ),
@@ -305,7 +306,7 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
       builder: (context) => Container(
         height: MediaQuery.of(context).size.height * 0.7,
         decoration: const BoxDecoration(
-          color: Colors.white,
+          color: AppColors.cardBackground,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
         child: Column(
@@ -315,52 +316,52 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey[300],
+                color: AppColors.divider,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(24),
+                padding: const EdgeInsets.all(AppSpacing.xxl),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       material.title,
                       style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
+                        fontSize: AppTypography.displaySmall,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
                     _buildInfoRow(
                         Icons.category, 'Kategori', material.category),
-                    const SizedBox(height: 8),
+                    SizedBox(height: AppSpacing.sm),
                     _buildInfoRow(Icons.insert_drive_file, 'Tipe File',
                         material.fileType.toUpperCase()),
-                    const SizedBox(height: 8),
+                    SizedBox(height: AppSpacing.sm),
                     _buildInfoRow(
                         Icons.person, 'Dibuat oleh', material.createdByName),
-                    const SizedBox(height: 8),
+                    SizedBox(height: AppSpacing.sm),
                     _buildInfoRow(
                         Icons.visibility, 'Dilihat', '${material.viewCount}x'),
-                    const SizedBox(height: 8),
+                    SizedBox(height: AppSpacing.sm),
                     _buildInfoRow(Icons.download, 'Diunduh',
                         '${material.downloadCount}x'),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppSpacing.xxl),
                     const Text(
                       'Deskripsi',
                       style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                        fontSize: AppTypography.titleLarge,
+                        fontWeight: AppTypography.semiBold,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: AppSpacing.sm),
                     Text(
                       material.description,
                       style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey[700],
+                        fontSize: AppTypography.titleSmall,
+                        color: AppColors.textPrimary,
                         height: 1.5,
                       ),
                     ),
@@ -377,20 +378,20 @@ class _InstructorMaterialsPageState extends State<InstructorMaterialsPage> {
   Widget _buildInfoRow(IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: Colors.grey[600]),
-        const SizedBox(width: 8),
+        Icon(icon, size: AppSpacing.iconSm, color: AppColors.textSecondary),
+        SizedBox(width: AppSpacing.sm),
         Text(
           '$label: ',
           style: TextStyle(
-            fontSize: 14,
-            color: Colors.grey[600],
+            fontSize: AppTypography.titleSmall,
+            color: AppColors.textSecondary,
           ),
         ),
         Text(
           value,
           style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
+            fontSize: AppTypography.titleSmall,
+            fontWeight: AppTypography.medium,
           ),
         ),
       ],

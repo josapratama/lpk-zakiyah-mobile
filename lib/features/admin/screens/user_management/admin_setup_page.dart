@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../../utils/create_admin.dart';
 import '../../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 /// Halaman untuk setup admin pertama
 /// PENTING: Hapus route ke halaman ini setelah admin dibuat!
@@ -113,10 +114,10 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
         title: const Text('Admin Setup'),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -126,17 +127,17 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
           children: [
             // Warning Card
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
                 color: Colors.orange[50],
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
                 border: Border.all(color: Colors.orange[300]!),
               ),
               child: Row(
                 children: [
                   Icon(Icons.warning_amber_rounded,
                       color: Colors.orange[700], size: 32),
-                  const SizedBox(width: 12),
+                  SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,16 +145,16 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                         Text(
                           'PENTING!',
                           style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                            fontSize: AppTypography.titleLarge,
+                            fontWeight: AppTypography.bold,
                             color: Colors.orange[900],
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: AppSpacing.xs),
                         Text(
                           'Halaman ini hanya untuk setup admin pertama. Hapus route ke halaman ini setelah selesai!',
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: AppTypography.bodySmall,
                             color: Colors.orange[800],
                           ),
                         ),
@@ -163,13 +164,13 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.xxl),
 
             // Option 1: Create New Admin
             Card(
               elevation: 2,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(20.0),
@@ -181,11 +182,11 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                       const Text(
                         'Opsi 1: Buat Admin Baru',
                         style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontSize: AppTypography.headlineSmall,
+                          fontWeight: AppTypography.bold,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: AppSpacing.lg),
 
                       // Email
                       TextFormField(
@@ -195,7 +196,7 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                           labelText: 'Email Admin',
                           prefixIcon: const Icon(Icons.email),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: AppSpacing.roundedSm,
                           ),
                         ),
                         validator: (value) {
@@ -208,7 +209,7 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                           return null;
                         },
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: AppSpacing.md),
 
                       // Password
                       TextFormField(
@@ -218,7 +219,7 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                           labelText: 'Password',
                           prefixIcon: const Icon(Icons.lock),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: AppSpacing.roundedSm,
                           ),
                         ),
                         validator: (value) {
@@ -231,7 +232,7 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                           return null;
                         },
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: AppSpacing.md),
 
                       // Name
                       TextFormField(
@@ -240,7 +241,7 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                           labelText: 'Nama Lengkap',
                           prefixIcon: const Icon(Icons.person),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: AppSpacing.roundedSm,
                           ),
                         ),
                         validator: (value) {
@@ -250,7 +251,7 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                           return null;
                         },
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: AppSpacing.md),
 
                       // Phone (optional)
                       TextFormField(
@@ -260,11 +261,11 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                           labelText: 'No. Telepon (opsional)',
                           prefixIcon: const Icon(Icons.phone),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: AppSpacing.roundedSm,
                           ),
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: AppSpacing.md),
 
                       // Address (optional)
                       TextFormField(
@@ -274,11 +275,11 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                           labelText: 'Alamat (opsional)',
                           prefixIcon: const Icon(Icons.location_on),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: AppSpacing.roundedSm,
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: AppSpacing.lg),
 
                       // Create Button
                       SizedBox(
@@ -287,9 +288,9 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _createAdmin,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF4CAF50),
+                            backgroundColor: AppColors.primary,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
+                              borderRadius: AppSpacing.roundedSm,
                             ),
                           ),
                           child: _isLoading
@@ -305,8 +306,8 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                               : const Text(
                                   'Buat Admin',
                                   style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
+                                    fontSize: AppTypography.titleLarge,
+                                    fontWeight: AppTypography.bold,
                                   ),
                                 ),
                         ),
@@ -316,13 +317,13 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                 ),
               ),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.xxl),
 
             // Option 2: Upgrade Current User
             Card(
               elevation: 2,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(20.0),
@@ -332,19 +333,19 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                     const Text(
                       'Opsi 2: Upgrade User yang Sedang Login',
                       style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                        fontSize: AppTypography.headlineSmall,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: AppSpacing.sm),
                     Text(
                       'Jadikan user yang sedang login sebagai admin',
                       style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey[600],
+                        fontSize: AppTypography.titleSmall,
+                        color: AppColors.textSecondary,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
                     Row(
                       children: [
                         Expanded(
@@ -357,14 +358,14 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        SizedBox(width: AppSpacing.md),
                         Expanded(
                           child: ElevatedButton.icon(
                             onPressed: _isLoading ? null : _upgradeCurrentUser,
                             icon: const Icon(Icons.admin_panel_settings),
                             label: const Text('Upgrade ke Admin'),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF4CAF50),
+                              backgroundColor: AppColors.primary,
                               padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
                           ),
@@ -378,12 +379,12 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
 
             // Message
             if (_message.isNotEmpty) ...[
-              const SizedBox(height: 24),
+              SizedBox(height: AppSpacing.xxl),
               Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 decoration: BoxDecoration(
                   color: _isSuccess ? Colors.green[50] : Colors.red[50],
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: AppSpacing.roundedMd,
                   border: Border.all(
                     color: _isSuccess ? Colors.green[300]! : Colors.red[300]!,
                   ),
@@ -394,7 +395,7 @@ class _AdminSetupPageState extends State<AdminSetupPage> {
                       _isSuccess ? Icons.check_circle : Icons.error,
                       color: _isSuccess ? Colors.green[700] : Colors.red[700],
                     ),
-                    const SizedBox(width: 12),
+                    SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Text(
                         _message,

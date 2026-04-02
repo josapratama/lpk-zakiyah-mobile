@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ForgotPasswordForm extends StatelessWidget {
   final TextEditingController emailController;
@@ -14,25 +15,25 @@ class ForgotPasswordForm extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.grey[50],
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.backgroundGrey,
+        borderRadius: AppSpacing.roundedLg,
         border: Border.all(color: Colors.grey[200]!),
       ),
       child: TextFormField(
         controller: emailController,
         keyboardType: TextInputType.emailAddress,
-        style: const TextStyle(fontSize: 15),
+        style: const TextStyle(fontSize: AppTypography.titleMedium),
         decoration: InputDecoration(
           labelText: 'Email',
           hintText: 'your@email.com',
           prefixIcon:
-              const Icon(Icons.email_outlined, color: Color(0xFF4CAF50)),
+              const Icon(Icons.email_outlined, color: AppColors.primary),
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 20,
             vertical: 16,
           ),
-          labelStyle: TextStyle(color: Colors.grey[600]),
+          labelStyle: TextStyle(color: AppColors.textSecondary),
         ),
         validator: (value) {
           if (value == null || value.isEmpty) {

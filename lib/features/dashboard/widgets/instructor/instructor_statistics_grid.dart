@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorStatisticsGrid extends StatelessWidget {
   final int myClasses;
@@ -69,8 +70,8 @@ class _StatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.grey.withOpacity(0.1),
@@ -88,7 +89,7 @@ class _StatCard extends StatelessWidget {
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
               color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: AppSpacing.roundedSm,
             ),
             child: Icon(icon, color: color, size: 18),
           ),
@@ -98,15 +99,15 @@ class _StatCard extends StatelessWidget {
               Text(
                 value,
                 style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppTypography.headlineMedium,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
               Text(
                 title,
                 style: TextStyle(
-                  fontSize: 10,
-                  color: Colors.grey[600],
+                  fontSize: AppTypography.caption,
+                  color: AppColors.textSecondary,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

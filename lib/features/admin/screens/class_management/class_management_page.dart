@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/class_model.dart';
 import 'create_class_page.dart';
 import 'class_detail_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ClassManagementPage extends StatefulWidget {
   const ClassManagementPage({super.key});
@@ -20,7 +21,7 @@ class _ClassManagementPageState extends State<ClassManagementPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Class Management'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
@@ -31,7 +32,7 @@ class _ClassManagementPageState extends State<ClassManagementPage> {
         },
         icon: const Icon(Icons.add),
         label: const Text('Add Class'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
       ),
       body: StreamBuilder<List<ClassModel>>(
         stream: _classService.getAllClasses(),
@@ -52,12 +53,12 @@ class _ClassManagementPageState extends State<ClassManagementPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.class_, size: 64, color: Colors.grey),
-                  SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   Text(
                     'No classes yet',
-                    style: TextStyle(fontSize: 18, color: Colors.grey),
+                    style: TextStyle(fontSize: AppTypography.headlineSmall, color: Colors.grey),
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Text(
                     'Tap + to create your first class',
                     style: TextStyle(color: Colors.grey),
@@ -68,7 +69,7 @@ class _ClassManagementPageState extends State<ClassManagementPage> {
           }
 
           return ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             itemCount: classes.length,
             itemBuilder: (context, index) {
               final classItem = classes[index];
@@ -87,52 +88,52 @@ class _ClassManagementPageState extends State<ClassManagementPage> {
                   child: ExpansionTile(
                     leading: CircleAvatar(
                       backgroundColor: _getStatusColor(classItem.status),
-                      child: const Icon(Icons.class_, color: Colors.white),
+                      child: const Icon(Icons.class_, color: AppColors.cardBackground),
                     ),
                     title: Text(
                       classItem.name,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: const TextStyle(fontWeight: AppTypography.bold),
                     ),
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const SizedBox(height: 4),
+                        SizedBox(height: AppSpacing.xs),
                         Text('Instructor: ${classItem.instructorName}'),
                         Text(
                           '${DateFormat('dd MMM yyyy').format(classItem.startDate)} - ${DateFormat('dd MMM yyyy').format(classItem.endDate)}',
-                          style: const TextStyle(fontSize: 12),
+                          style: const TextStyle(fontSize: AppTypography.labelMedium),
                         ),
                         Text(
                           'Students: ${classItem.enrolledCount}/${classItem.capacity}',
                           style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold),
+                              fontSize: AppTypography.labelMedium, fontWeight: AppTypography.bold),
                         ),
                       ],
                     ),
                     trailing: _buildStatusChip(classItem.status),
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(AppSpacing.lg),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               classItem.description,
-                              style: TextStyle(color: Colors.grey[700]),
+                              style: TextStyle(color: AppColors.textPrimary),
                             ),
-                            const SizedBox(height: 12),
+                            SizedBox(height: AppSpacing.md),
                             Row(
                               children: [
                                 const Icon(Icons.people, size: 16),
-                                const SizedBox(width: 4),
+                                SizedBox(width: AppSpacing.xs),
                                 Text('Capacity: ${classItem.capacity}'),
-                                const SizedBox(width: 16),
+                                SizedBox(width: AppSpacing.lg),
                                 const Icon(Icons.room, size: 16),
-                                const SizedBox(width: 4),
+                                SizedBox(width: AppSpacing.xs),
                                 Text('Room: ${classItem.roomName}'),
                               ],
                             ),
-                            const SizedBox(height: 12),
+                            SizedBox(height: AppSpacing.md),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
@@ -149,11 +150,11 @@ class _ClassManagementPageState extends State<ClassManagementPage> {
                                   icon: const Icon(Icons.edit, size: 18),
                                   label: const Text('Edit'),
                                 ),
-                                const SizedBox(width: 8),
+                                SizedBox(width: AppSpacing.sm),
                                 TextButton.icon(
                                   onPressed: () => _deleteClass(classItem),
                                   icon: const Icon(Icons.delete,
-                                      size: 18, color: Colors.red),
+                                      size: AppSpacing.iconSm, color: Colors.red),
                                   label: const Text('Delete',
                                       style: TextStyle(color: Colors.red)),
                                 ),
@@ -178,14 +179,14 @@ class _ClassManagementPageState extends State<ClassManagementPage> {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: _getStatusColor(status).withOpacity(0.2),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppSpacing.roundedMd,
       ),
       child: Text(
         status.toUpperCase(),
         style: TextStyle(
           color: _getStatusColor(status),
-          fontSize: 10,
-          fontWeight: FontWeight.bold,
+          fontSize: AppTypography.caption,
+          fontWeight: AppTypography.bold,
         ),
       ),
     );

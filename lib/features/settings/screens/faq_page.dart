@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../core/providers/language_provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class FAQPage extends StatefulWidget {
   const FAQPage({super.key});
@@ -87,7 +88,7 @@ class _FAQPageState extends State<FAQPage> {
       FAQItem(
         category: lang.t('faq_category_news'),
         icon: Iconsax.notification,
-        color: Colors.purple,
+        color: AppColors.accentTeal,
         questions: [
           FAQQuestion(
             question: lang.t('faq_q_notification_settings'),
@@ -177,18 +178,18 @@ class _FAQPageState extends State<FAQPage> {
     final filteredFAQs = _getFilteredFAQs(lang);
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(lang.t('faq_title')),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
       ),
       body: Column(
         children: [
           Container(
-            padding: const EdgeInsets.all(16),
-            color: const Color(0xFF4CAF50),
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            color: AppColors.primary,
             child: TextField(
               controller: _searchController,
               onChanged: (value) {
@@ -212,9 +213,9 @@ class _FAQPageState extends State<FAQPage> {
                       )
                     : null,
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: AppColors.background,
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: AppSpacing.roundedMd,
                   borderSide: BorderSide.none,
                 ),
               ),
@@ -227,18 +228,18 @@ class _FAQPageState extends State<FAQPage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Iconsax.search_normal,
-                            size: 64, color: Colors.grey[400]),
-                        const SizedBox(height: 16),
+                            size: 64, color: AppColors.border),
+                        SizedBox(height: AppSpacing.lg),
                         Text(
                           lang.t('no_results_found'),
                           style:
-                              TextStyle(fontSize: 16, color: Colors.grey[600]),
+                              TextStyle(fontSize: AppTypography.titleLarge, color: AppColors.textSecondary),
                         ),
                       ],
                     ),
                   )
                 : ListView.builder(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     itemCount: filteredFAQs.length,
                     itemBuilder: (context, categoryIndex) {
                       final category = filteredFAQs[categoryIndex];
@@ -250,21 +251,21 @@ class _FAQPageState extends State<FAQPage> {
                             child: Row(
                               children: [
                                 Container(
-                                  padding: const EdgeInsets.all(8),
+                                  padding: const EdgeInsets.all(AppSpacing.sm),
                                   decoration: BoxDecoration(
                                     color:
                                         category.color.withValues(alpha: 0.1),
-                                    borderRadius: BorderRadius.circular(8),
+                                    borderRadius: AppSpacing.roundedSm,
                                   ),
                                   child: Icon(category.icon,
                                       color: category.color, size: 20),
                                 ),
-                                const SizedBox(width: 12),
+                                SizedBox(width: AppSpacing.md),
                                 Text(
                                   category.category,
                                   style: const TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold),
+                                      fontSize: AppTypography.headlineSmall,
+                                      fontWeight: AppTypography.bold),
                                 ),
                               ],
                             ),
@@ -279,8 +280,8 @@ class _FAQPageState extends State<FAQPage> {
                             return Container(
                               margin: const EdgeInsets.only(bottom: 12),
                               decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(12),
+                                color: AppColors.cardBackground,
+                                borderRadius: AppSpacing.roundedMd,
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black.withValues(alpha: 0.05),
@@ -308,8 +309,8 @@ class _FAQPageState extends State<FAQPage> {
                                         'Q',
                                         style: TextStyle(
                                           color: category.color,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 18,
+                                          fontWeight: AppTypography.bold,
+                                          fontSize: AppTypography.headlineSmall,
                                         ),
                                       ),
                                     ),
@@ -317,8 +318,8 @@ class _FAQPageState extends State<FAQPage> {
                                   title: Text(
                                     question.question,
                                     style: const TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 15),
+                                        fontWeight: AppTypography.semiBold,
+                                        fontSize: AppTypography.titleMedium),
                                   ),
                                   trailing: Icon(
                                     isExpanded
@@ -334,9 +335,9 @@ class _FAQPageState extends State<FAQPage> {
                                   },
                                   children: [
                                     Container(
-                                      padding: const EdgeInsets.all(16),
+                                      padding: const EdgeInsets.all(AppSpacing.lg),
                                       decoration: BoxDecoration(
-                                        color: Colors.grey[50],
+                                        color: AppColors.backgroundGrey,
                                         borderRadius: const BorderRadius.only(
                                           bottomLeft: Radius.circular(12),
                                           bottomRight: Radius.circular(12),
@@ -358,20 +359,20 @@ class _FAQPageState extends State<FAQPage> {
                                               child: Text(
                                                 'A',
                                                 style: TextStyle(
-                                                  color: Color(0xFF4CAF50),
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 18,
+                                                  color: AppColors.primary,
+                                                  fontWeight: AppTypography.bold,
+                                                  fontSize: AppTypography.headlineSmall,
                                                 ),
                                               ),
                                             ),
                                           ),
-                                          const SizedBox(width: 12),
+                                          SizedBox(width: AppSpacing.md),
                                           Expanded(
                                             child: Text(
                                               question.answer,
                                               style: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.grey[700],
+                                                fontSize: AppTypography.titleSmall,
+                                                color: AppColors.textPrimary,
                                                 height: 1.5,
                                               ),
                                             ),
@@ -384,16 +385,16 @@ class _FAQPageState extends State<FAQPage> {
                               ),
                             );
                           }),
-                          const SizedBox(height: 8),
+                          SizedBox(height: AppSpacing.sm),
                         ],
                       );
                     },
                   ),
           ),
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.cardBackground,
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.05),
@@ -406,9 +407,9 @@ class _FAQPageState extends State<FAQPage> {
               children: [
                 Text(
                   lang.t('cant_find_answer'),
-                  style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                  style: TextStyle(fontSize: AppTypography.titleSmall, color: AppColors.textSecondary),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 SizedBox(
                   width: double.infinity,
                   height: 48,
@@ -422,10 +423,10 @@ class _FAQPageState extends State<FAQPage> {
                     icon: const Icon(Iconsax.message_question),
                     label: Text(lang.t('contact_admin')),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF4CAF50),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12)),
+                          borderRadius: AppSpacing.roundedMd),
                     ),
                   ),
                 ),

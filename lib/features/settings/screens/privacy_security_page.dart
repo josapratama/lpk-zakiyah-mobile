@@ -1,6 +1,7 @@
-// ignore_for_file: unused_import
+﻿// ignore_for_file: unused_import
 
 import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class SettingPage extends StatefulWidget {
   @override
@@ -13,7 +14,7 @@ class _SettingPageState extends State<SettingPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Setting'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         elevation: 0,
         actions: [
           IconButton(
@@ -28,7 +29,7 @@ class _SettingPageState extends State<SettingPage> {
       body: Center(
         child: Text(
           'Tidak ada pengaturan tersedia.',
-          style: TextStyle(fontSize: 16, color: Colors.black54),
+          style: TextStyle(fontSize: AppTypography.titleLarge, color: AppColors.textSecondary),
         ),
       ),
     );

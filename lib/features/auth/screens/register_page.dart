@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/providers/language_provider.dart';
 import '../widgets/register/register_widgets_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -96,7 +97,7 @@ class _RegisterPageState extends State<RegisterPage>
         backgroundColor: Colors.red[400],
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: AppSpacing.roundedSm,
         ),
       ),
     );
@@ -114,9 +115,9 @@ class _RegisterPageState extends State<RegisterPage>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF4CAF50),
+              AppColors.primary,
               Color(0xFF66BB6A),
-              Color(0xFF81C784),
+              AppColors.primaryLight,
             ],
           ),
         ),
@@ -131,10 +132,10 @@ class _RegisterPageState extends State<RegisterPage>
                     Container(
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AppSpacing.roundedMd,
                       ),
                       child: IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Colors.white),
+                        icon: const Icon(Icons.arrow_back, color: AppColors.cardBackground),
                         onPressed: () => Navigator.pop(context),
                       ),
                     ),
@@ -146,7 +147,7 @@ class _RegisterPageState extends State<RegisterPage>
               Expanded(
                 child: Container(
                   decoration: const BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.cardBackground,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(30),
                       topRight: Radius.circular(30),
@@ -163,7 +164,7 @@ class _RegisterPageState extends State<RegisterPage>
                           children: [
                             // Header
                             RegisterHeader(isIndonesian: isIndonesian),
-                            const SizedBox(height: 32),
+                            SizedBox(height: AppSpacing.xxxl),
 
                             // Form Fields
                             RegisterFormFields(
@@ -186,7 +187,7 @@ class _RegisterPageState extends State<RegisterPage>
                               },
                               isIndonesian: isIndonesian,
                             ),
-                            const SizedBox(height: 16),
+                            SizedBox(height: AppSpacing.lg),
 
                             // User Type Selector
                             UserTypeSelector(
@@ -196,7 +197,7 @@ class _RegisterPageState extends State<RegisterPage>
                               },
                               isIndonesian: isIndonesian,
                             ),
-                            const SizedBox(height: 32),
+                            SizedBox(height: AppSpacing.xxxl),
 
                             // Register Button
                             RegisterButton(
@@ -204,7 +205,7 @@ class _RegisterPageState extends State<RegisterPage>
                               onPressed: _register,
                               isIndonesian: isIndonesian,
                             ),
-                            const SizedBox(height: 16),
+                            SizedBox(height: AppSpacing.lg),
                           ],
                         ),
                       ),

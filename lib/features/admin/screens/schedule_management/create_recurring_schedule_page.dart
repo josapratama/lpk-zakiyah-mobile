@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/recurring_schedule_model.dart';
 import '../../../../core/models/class_model.dart';
 import '../../../../core/models/room_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class CreateRecurringSchedulePage extends StatefulWidget {
   final RecurringScheduleModel? schedule;
@@ -74,7 +75,7 @@ class _CreateRecurringSchedulePageState
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
             // Class Selection
             StreamBuilder<List<ClassModel>>(
@@ -113,14 +114,14 @@ class _CreateRecurringSchedulePageState
                 );
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Days of Week Selection
             const Text(
               'Select Days',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: AppTypography.titleLarge, fontWeight: AppTypography.bold),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: 8,
               children: [
@@ -138,10 +139,10 @@ class _CreateRecurringSchedulePageState
                 padding: EdgeInsets.only(top: 8),
                 child: Text(
                   'Please select at least one day',
-                  style: TextStyle(color: Colors.red, fontSize: 12),
+                  style: TextStyle(color: Colors.red, fontSize: AppTypography.labelMedium),
                 ),
               ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Time Selection
             Row(
@@ -152,8 +153,8 @@ class _CreateRecurringSchedulePageState
                     subtitle: Text(_startTime.format(context)),
                     leading: const Icon(Icons.access_time),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      side: BorderSide(color: Colors.grey[300]!),
+                      borderRadius: AppSpacing.roundedSm,
+                      side: BorderSide(color: AppColors.divider!),
                     ),
                     onTap: () async {
                       final time = await showTimePicker(
@@ -166,15 +167,15 @@ class _CreateRecurringSchedulePageState
                     },
                   ),
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: ListTile(
                     title: const Text('End Time'),
                     subtitle: Text(_endTime.format(context)),
                     leading: const Icon(Icons.access_time),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      side: BorderSide(color: Colors.grey[300]!),
+                      borderRadius: AppSpacing.roundedSm,
+                      side: BorderSide(color: AppColors.divider!),
                     ),
                     onTap: () async {
                       final time = await showTimePicker(
@@ -189,7 +190,7 @@ class _CreateRecurringSchedulePageState
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Room Selection
             StreamBuilder<List<RoomModel>>(
@@ -226,7 +227,7 @@ class _CreateRecurringSchedulePageState
                 );
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Valid From
             ListTile(
@@ -235,8 +236,8 @@ class _CreateRecurringSchedulePageState
               leading: const Icon(Icons.calendar_today),
               trailing: const Icon(Icons.edit),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-                side: BorderSide(color: Colors.grey[300]!),
+                borderRadius: AppSpacing.roundedSm,
+                side: BorderSide(color: AppColors.divider!),
               ),
               onTap: () async {
                 final date = await showDatePicker(
@@ -250,7 +251,7 @@ class _CreateRecurringSchedulePageState
                 }
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Valid Until
             ListTile(
@@ -259,8 +260,8 @@ class _CreateRecurringSchedulePageState
               leading: const Icon(Icons.event),
               trailing: const Icon(Icons.edit),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-                side: BorderSide(color: Colors.grey[300]!),
+                borderRadius: AppSpacing.roundedSm,
+                side: BorderSide(color: AppColors.divider!),
               ),
               onTap: () async {
                 final date = await showDatePicker(
@@ -274,7 +275,7 @@ class _CreateRecurringSchedulePageState
                 }
               },
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.xxl),
 
             // Submit Button
             SizedBox(
@@ -285,7 +286,7 @@ class _CreateRecurringSchedulePageState
                   backgroundColor: Colors.indigo,
                 ),
                 child: _isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
+                    ? const CircularProgressIndicator(color: AppColors.cardBackground)
                     : Text(isEdit ? 'Update Schedule' : 'Create Schedule'),
               ),
             ),

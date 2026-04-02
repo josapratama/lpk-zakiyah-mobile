@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class UserGuidePage extends StatelessWidget {
   const UserGuidePage({super.key});
@@ -7,18 +8,18 @@ class UserGuidePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
         title: const Text(
           'Panduan Pengguna',
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+            fontWeight: AppTypography.bold,
+            color: AppColors.cardBackground,
           ),
         ),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: AppColors.cardBackground),
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -26,45 +27,45 @@ class UserGuidePage extends StatelessWidget {
             // Header Section
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.all(AppSpacing.xxl),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Color.fromARGB(255, 130, 160, 130),
-                    Color.fromARGB(255, 100, 140, 100),
+                    AppColors.primary,
+                    AppColors.primaryDark,
                   ],
                 ),
               ),
               child: Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(AppSpacing.xl),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Iconsax.book_1,
-                      size: 48,
-                      color: Colors.white,
+                      size: AppSpacing.iconXxl,
+                      color: AppColors.cardBackground,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   const Text(
                     'Selamat Datang!',
                     style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      fontSize: AppTypography.displaySmall,
+                      fontWeight: AppTypography.bold,
+                      color: AppColors.cardBackground,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   const Text(
                     'Panduan lengkap menggunakan aplikasi LPK ZKY Hasan',
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: AppTypography.titleSmall,
                       color: Colors.white70,
                     ),
                     textAlign: TextAlign.center,
@@ -75,7 +76,7 @@ class UserGuidePage extends StatelessWidget {
 
             // Guide Items
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 children: [
                   _GuideSection(
@@ -107,7 +108,7 @@ class UserGuidePage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   _GuideSection(
                     title: 'Fitur Akademik',
                     items: [
@@ -125,7 +126,7 @@ class UserGuidePage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   _GuideSection(
                     title: 'Profil & Pengaturan',
                     items: [
@@ -143,14 +144,14 @@ class UserGuidePage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: AppSpacing.xxl),
 
                   // Tips Section
                   Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(AppSpacing.xl),
                     decoration: BoxDecoration(
                       color: Colors.blue[50],
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: AppSpacing.roundedLg,
                       border: Border.all(
                         color: Colors.blue[100]!,
                         width: 1,
@@ -164,20 +165,20 @@ class UserGuidePage extends StatelessWidget {
                             Icon(
                               Iconsax.lamp_on,
                               color: Colors.blue[700],
-                              size: 24,
+                              size: AppSpacing.iconMd,
                             ),
-                            const SizedBox(width: 12),
+                            SizedBox(width: AppSpacing.md),
                             Text(
                               'Tips Penggunaan',
                               style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
+                                fontSize: AppTypography.headlineSmall,
+                                fontWeight: AppTypography.bold,
                                 color: Colors.blue[900],
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: AppSpacing.lg),
                         _TipItem(
                           text:
                               'Pastikan Anda melakukan absensi setiap hari untuk mencatat kehadiran.',
@@ -197,42 +198,42 @@ class UserGuidePage extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: AppSpacing.xxl),
                   // Help Section
                   Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(AppSpacing.xl),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          Color.fromARGB(255, 130, 160, 130),
-                          Color.fromARGB(255, 100, 140, 100),
+                          AppColors.primary,
+                          AppColors.primaryDark,
                         ],
                       ),
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: AppSpacing.roundedLg,
                     ),
                     child: Column(
                       children: [
                         const Icon(
                           Iconsax.message_question,
-                          size: 48,
-                          color: Colors.white,
+                          size: AppSpacing.iconXxl,
+                          color: AppColors.cardBackground,
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: AppSpacing.lg),
                         const Text(
                           'Butuh Bantuan?',
                           style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                            fontSize: AppTypography.headlineMedium,
+                            fontWeight: AppTypography.bold,
+                            color: AppColors.cardBackground,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: AppSpacing.sm),
                         const Text(
                           'Jika Anda mengalami kesulitan atau memiliki pertanyaan, silakan hubungi admin atau instruktur Anda.',
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: AppTypography.titleSmall,
                             color: Colors.white70,
                           ),
                           textAlign: TextAlign.center,
@@ -264,8 +265,8 @@ class _GuideSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedLg,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -278,13 +279,13 @@ class _GuideSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Text(
               title,
               style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color.fromARGB(255, 130, 160, 130),
+                fontSize: AppTypography.headlineSmall,
+                fontWeight: AppTypography.bold,
+                color: AppColors.primary,
               ),
             ),
           ),
@@ -311,24 +312,24 @@ class _GuideItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
-              color: const Color.fromARGB(255, 130, 160, 130)
+              color: AppColors.primary
                   .withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: AppSpacing.roundedMd,
             ),
             child: Icon(
               icon,
-              size: 24,
-              color: const Color.fromARGB(255, 130, 160, 130),
+              size: AppSpacing.iconMd,
+              color: AppColors.primary,
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: AppSpacing.lg),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -336,17 +337,17 @@ class _GuideItem extends StatelessWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.bold,
+                    color: AppColors.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: AppSpacing.xs),
                 Text(
                   description,
                   style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey[600],
+                    fontSize: AppTypography.titleSmall,
+                    color: AppColors.textSecondary,
                     height: 1.5,
                   ),
                 ),
@@ -374,15 +375,15 @@ class _TipItem extends StatelessWidget {
         children: [
           Icon(
             Icons.check_circle,
-            size: 20,
+            size: AppSpacing.iconSm,
             color: Colors.blue[700],
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: AppSpacing.md),
           Expanded(
             child: Text(
               text,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: AppTypography.titleSmall,
                 color: Colors.blue[900],
                 height: 1.5,
               ),

@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class AccreditationPage extends StatelessWidget {
   const AccreditationPage({super.key});
@@ -9,29 +10,29 @@ class AccreditationPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Akreditasi'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
       ),
-      backgroundColor: Colors.grey[100],
+      backgroundColor: AppColors.backgroundGrey,
       body: SingleChildScrollView(
         child: Column(
           children: [
             // Header Card
             Container(
               width: double.infinity,
-              margin: const EdgeInsets.all(16),
-              padding: const EdgeInsets.all(24),
+              margin: const EdgeInsets.all(AppSpacing.lg),
+              padding: const EdgeInsets.all(AppSpacing.xxl),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Color.fromARGB(255, 130, 160, 130),
-                    Color.fromARGB(255, 100, 140, 100),
+                    AppColors.primary,
+                    AppColors.primaryDark,
                   ],
                 ),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: AppSpacing.roundedLg,
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.1),
@@ -43,9 +44,9 @@ class AccreditationPage extends StatelessWidget {
               child: Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.cardBackground,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
@@ -57,24 +58,24 @@ class AccreditationPage extends StatelessWidget {
                     ),
                     child: const Icon(
                       Iconsax.medal_star,
-                      size: 48,
-                      color: Color.fromARGB(255, 130, 160, 130),
+                      size: AppSpacing.iconXxl,
+                      color: AppColors.primary,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   const Text(
                     'LPK Zakiyah',
                     style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      fontSize: AppTypography.displaySmall,
+                      fontWeight: AppTypography.bold,
+                      color: AppColors.cardBackground,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   const Text(
                     'Lembaga Pelatihan Kerja Terakreditasi',
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: AppTypography.titleSmall,
                       color: Colors.white70,
                     ),
                     textAlign: TextAlign.center,
@@ -86,10 +87,10 @@ class AccreditationPage extends StatelessWidget {
             // Accreditation Info
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(AppSpacing.xl),
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
+                color: AppColors.cardBackground,
+                borderRadius: AppSpacing.roundedLg,
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.05),
@@ -104,11 +105,11 @@ class AccreditationPage extends StatelessWidget {
                   const Text(
                     'Informasi Akreditasi',
                     style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.headlineSmall,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: AppSpacing.xl),
                   _buildInfoRow(
                     icon: Iconsax.building,
                     label: 'Nama Lembaga',
@@ -143,15 +144,15 @@ class AccreditationPage extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Programs Card
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(AppSpacing.xl),
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
+                color: AppColors.cardBackground,
+                borderRadius: AppSpacing.roundedLg,
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.05),
@@ -166,11 +167,11 @@ class AccreditationPage extends StatelessWidget {
                   const Text(
                     'Program Pelatihan',
                     style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.headlineSmall,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   _buildProgramItem('Teknologi Informasi'),
                   _buildProgramItem('Bahasa Asing'),
                   _buildProgramItem('Keterampilan Kerja'),
@@ -179,15 +180,15 @@ class AccreditationPage extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Contact Card
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(AppSpacing.xl),
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
+                color: AppColors.cardBackground,
+                borderRadius: AppSpacing.roundedLg,
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.05),
@@ -202,21 +203,21 @@ class AccreditationPage extends StatelessWidget {
                   const Text(
                     'Kontak',
                     style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.headlineSmall,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   _buildContactItem(
                     icon: Iconsax.call,
                     text: '+62 XXX XXXX XXXX',
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   _buildContactItem(
                     icon: Iconsax.sms,
                     text: 'info@lpkzakiyah.ac.id',
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   _buildContactItem(
                     icon: Iconsax.global,
                     text: 'www.lpkzakiyah.ac.id',
@@ -225,7 +226,7 @@ class AccreditationPage extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 32),
+            SizedBox(height: AppSpacing.xxxl),
 
             // Footer
             Padding(
@@ -233,15 +234,15 @@ class AccreditationPage extends StatelessWidget {
               child: Text(
                 'Sumber Data: LPK Zakiyah Muara Enim',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: AppTypography.labelMedium,
                   fontStyle: FontStyle.italic,
-                  color: Colors.grey[600],
+                  color: AppColors.textSecondary,
                 ),
                 textAlign: TextAlign.center,
               ),
             ),
 
-            const SizedBox(height: 32),
+            SizedBox(height: AppSpacing.xxxl),
           ],
         ),
       ),
@@ -258,19 +259,19 @@ class AccreditationPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(AppSpacing.sm),
           decoration: BoxDecoration(
             color:
-                const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(8),
+                AppColors.primary.withValues(alpha: 0.1),
+            borderRadius: AppSpacing.roundedSm,
           ),
           child: Icon(
             icon,
-            size: 20,
-            color: const Color.fromARGB(255, 130, 160, 130),
+            size: AppSpacing.iconSm,
+            color: AppColors.primary,
           ),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: AppSpacing.md),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -278,17 +279,17 @@ class AccreditationPage extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 13,
-                  color: Colors.grey[600],
+                  fontSize: AppTypography.bodySmall,
+                  color: AppColors.textSecondary,
                 ),
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: AppSpacing.xs),
               Text(
                 value,
                 style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: valueColor ?? Colors.black87,
+                  fontSize: AppTypography.titleMedium,
+                  fontWeight: AppTypography.semiBold,
+                  color: valueColor ?? AppColors.textPrimary,
                 ),
               ),
             ],
@@ -306,22 +307,22 @@ class AccreditationPage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              color: const Color.fromARGB(255, 130, 160, 130)
+              color: AppColors.primary
                   .withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: AppSpacing.roundedXs,
             ),
             child: const Icon(
               Iconsax.tick_circle,
               size: 16,
-              color: Color.fromARGB(255, 130, 160, 130),
+              color: AppColors.primary,
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: AppSpacing.md),
           Text(
             program,
             style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
+              fontSize: AppTypography.titleMedium,
+              fontWeight: AppTypography.medium,
             ),
           ),
         ],
@@ -337,15 +338,15 @@ class AccreditationPage extends StatelessWidget {
       children: [
         Icon(
           icon,
-          size: 20,
-          color: const Color.fromARGB(255, 130, 160, 130),
+          size: AppSpacing.iconSm,
+          color: AppColors.primary,
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: AppSpacing.md),
         Text(
           text,
           style: const TextStyle(
-            fontSize: 14,
-            color: Colors.black87,
+            fontSize: AppTypography.titleSmall,
+            color: AppColors.textPrimary,
           ),
         ),
       ],

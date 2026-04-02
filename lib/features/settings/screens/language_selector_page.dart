@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/providers/language_provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class LanguageSelectorPage extends StatelessWidget {
   const LanguageSelectorPage({super.key});
@@ -25,7 +26,7 @@ class LanguageSelectorPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(langProvider.t('language')),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
       ),
       body: ListView.builder(
@@ -37,7 +38,7 @@ class LanguageSelectorPage extends StatelessWidget {
           return ListTile(
             leading: Text(
               lang['flag']!,
-              style: TextStyle(fontSize: 32),
+              style: TextStyle(fontSize: AppTypography.displayLarge),
             ),
             title: Text(
               lang['name']!,
@@ -48,7 +49,7 @@ class LanguageSelectorPage extends StatelessWidget {
             trailing: isSelected
                 ? Icon(
                     Icons.check_circle,
-                    color: Color.fromARGB(255, 130, 160, 130),
+                    color: AppColors.primary,
                   )
                 : null,
             onTap: () async {

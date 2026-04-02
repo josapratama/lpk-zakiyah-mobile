@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class RegisterButton extends StatelessWidget {
   final bool isLoading;
@@ -22,14 +23,14 @@ class RegisterButton extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: const LinearGradient(
               colors: [
-                Color(0xFF4CAF50),
+                AppColors.primary,
                 Color(0xFF388E3C),
               ],
             ),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: AppSpacing.roundedLg,
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF4CAF50).withOpacity(0.3),
+                color: AppColors.primary.withOpacity(0.3),
                 blurRadius: 20,
                 offset: const Offset(0, 10),
               ),
@@ -41,7 +42,7 @@ class RegisterButton extends StatelessWidget {
               backgroundColor: Colors.transparent,
               shadowColor: Colors.transparent,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: AppSpacing.roundedLg,
               ),
             ),
             child: isLoading
@@ -49,22 +50,22 @@ class RegisterButton extends StatelessWidget {
                     height: 24,
                     width: 24,
                     child: CircularProgressIndicator(
-                      color: Colors.white,
+                      color: AppColors.cardBackground,
                       strokeWidth: 2.5,
                     ),
                   )
                 : Text(
                     isIndonesian ? 'Daftar Sekarang' : 'Register Now',
                     style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      fontSize: AppTypography.titleLarge,
+                      fontWeight: AppTypography.bold,
+                      color: AppColors.cardBackground,
                       letterSpacing: 0.5,
                     ),
                   ),
           ),
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: AppSpacing.xxl),
 
         // Login Link
         Row(
@@ -73,8 +74,8 @@ class RegisterButton extends StatelessWidget {
             Text(
               isIndonesian ? 'Sudah punya akun? ' : 'Already have an account? ',
               style: TextStyle(
-                color: Colors.grey[600],
-                fontSize: 14,
+                color: AppColors.textSecondary,
+                fontSize: AppTypography.titleSmall,
               ),
             ),
             TextButton(
@@ -87,9 +88,9 @@ class RegisterButton extends StatelessWidget {
               child: Text(
                 isIndonesian ? 'Masuk' : 'Login',
                 style: const TextStyle(
-                  color: Color(0xFF4CAF50),
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
+                  color: AppColors.primary,
+                  fontWeight: AppTypography.bold,
+                  fontSize: AppTypography.titleSmall,
                 ),
               ),
             ),

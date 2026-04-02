@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/providers/language_provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorDrawer extends StatelessWidget {
   final AuthService authService;
@@ -126,8 +127,8 @@ class InstructorDrawer extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Color.fromARGB(255, 130, 160, 130),
-            Color.fromARGB(255, 100, 140, 100),
+            AppColors.primary,
+            AppColors.primaryDark,
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -139,11 +140,11 @@ class InstructorDrawer extends StatelessWidget {
         children: [
           const CircleAvatar(
             radius: 30,
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.background,
             child: Icon(
               Icons.school,
               size: 35,
-              color: Color.fromARGB(255, 130, 160, 130),
+              color: AppColors.primary,
             ),
           ),
           const SizedBox(height: 10),
@@ -151,16 +152,16 @@ class InstructorDrawer extends StatelessWidget {
             FirebaseAuth.instance.currentUser?.displayName ??
                 lang.t('instructor_panel'),
             style: const TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+              color: AppColors.cardBackground,
+              fontSize: AppTypography.headlineSmall,
+              fontWeight: AppTypography.bold,
             ),
           ),
           Text(
             FirebaseAuth.instance.currentUser?.email ?? '',
             style: const TextStyle(
               color: Colors.white70,
-              fontSize: 12,
+              fontSize: AppTypography.labelMedium,
             ),
           ),
         ],

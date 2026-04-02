@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/providers/language_provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class AdminStatisticsGrid extends StatelessWidget {
   final Map<String, int> userStats;
@@ -49,7 +50,7 @@ class AdminStatisticsGrid extends StatelessWidget {
           title: lang.t('active_schedules'),
           value: '$activeSchedules',
           icon: Icons.calendar_today,
-          color: const Color.fromARGB(255, 130, 160, 130),
+          color: AppColors.primary,
         ),
       ],
     );
@@ -76,8 +77,8 @@ class _StatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.grey.withValues(alpha: 0.1),
@@ -98,7 +99,7 @@ class _StatCard extends StatelessWidget {
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
                 child: Icon(icon, color: color, size: 18),
               ),
@@ -108,14 +109,14 @@ class _StatCard extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: Colors.red,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: AppSpacing.roundedSm,
                   ),
                   child: Text(
                     '$badge',
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
+                      color: AppColors.cardBackground,
+                      fontSize: AppTypography.caption,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                 ),
@@ -127,15 +128,15 @@ class _StatCard extends StatelessWidget {
               Text(
                 value,
                 style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppTypography.headlineMedium,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
               Text(
                 title,
                 style: TextStyle(
-                  fontSize: 10,
-                  color: Colors.grey[600],
+                  fontSize: AppTypography.caption,
+                  color: AppColors.textSecondary,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

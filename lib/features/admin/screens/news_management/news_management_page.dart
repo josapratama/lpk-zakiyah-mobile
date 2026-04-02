@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../../core/models/news_model.dart';
 import '../../../../core/services/services_exports.dart';
 import 'create_news_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class NewsManagementPage extends StatefulWidget {
   const NewsManagementPage({super.key});
@@ -40,7 +41,7 @@ class _NewsManagementPageState extends State<NewsManagementPage> {
 
           return ListView.builder(
             itemCount: newsList.length,
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             itemBuilder: (context, index) {
               final news = newsList[index];
               return Card(
@@ -64,10 +65,10 @@ class _NewsManagementPageState extends State<NewsManagementPage> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.xs),
                       Text(
                         'Oleh: ${news.authorName} • ${_formatDate(news.createdAt)}',
-                        style: const TextStyle(fontSize: 12),
+                        style: const TextStyle(fontSize: AppTypography.labelMedium),
                       ),
                     ],
                   ),
@@ -79,7 +80,7 @@ class _NewsManagementPageState extends State<NewsManagementPage> {
                             Icon(news.isPinned
                                 ? Icons.push_pin_outlined
                                 : Icons.push_pin),
-                            const SizedBox(width: 8),
+                            SizedBox(width: AppSpacing.sm),
                             Text(news.isPinned ? 'Unpin' : 'Pin'),
                           ],
                         ),
@@ -90,7 +91,7 @@ class _NewsManagementPageState extends State<NewsManagementPage> {
                         child: Row(
                           children: [
                             Icon(Icons.edit),
-                            SizedBox(width: 8),
+                            SizedBox(width: AppSpacing.sm),
                             Text('Edit'),
                           ],
                         ),
@@ -100,7 +101,7 @@ class _NewsManagementPageState extends State<NewsManagementPage> {
                         child: Row(
                           children: [
                             Icon(Icons.delete, color: Colors.red),
-                            SizedBox(width: 8),
+                            SizedBox(width: AppSpacing.sm),
                             Text('Hapus', style: TextStyle(color: Colors.red)),
                           ],
                         ),

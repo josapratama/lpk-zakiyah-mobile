@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:iconsax/iconsax.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/services/qr/class_qr_service.dart';
 import '../../../core/services/attendance/attendance_service.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class QRAttendanceScannerPage extends StatefulWidget {
   const QRAttendanceScannerPage({super.key});
@@ -37,13 +38,13 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
         title: const Text(
           'Scan QR Presensi',
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+            fontWeight: AppTypography.bold,
+            color: AppColors.cardBackground,
           ),
         ),
         backgroundColor: Colors.black,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: AppColors.cardBackground),
         actions: [
           IconButton(
             icon: Icon(
@@ -86,10 +87,10 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
               height: 250,
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: Colors.white,
+                  color: AppColors.cardBackground,
                   width: 3,
                 ),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
               child: Stack(
                 children: [
@@ -162,30 +163,30 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
             right: 0,
             child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 32),
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
                 color: Colors.black.withValues(alpha: 0.7),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
               child: const Column(
                 children: [
-                  Icon(Iconsax.scan_barcode, color: Colors.white, size: 32),
-                  SizedBox(height: 8),
+                  Icon(Iconsax.scan_barcode, color: AppColors.cardBackground, size: 32),
+                  SizedBox(height: AppSpacing.sm),
                   Text(
                     'Arahkan kamera ke QR Code',
                     style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      color: AppColors.cardBackground,
+                      fontSize: AppTypography.titleLarge,
+                      fontWeight: AppTypography.bold,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: 4),
+                  SizedBox(height: AppSpacing.xs),
                   Text(
                     'QR code akan terdeteksi otomatis',
                     style: TextStyle(
                       color: Colors.white70,
-                      fontSize: 14,
+                      fontSize: AppTypography.titleSmall,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -202,13 +203,13 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CircularProgressIndicator(color: Colors.white),
-                    SizedBox(height: 16),
+                    CircularProgressIndicator(color: AppColors.cardBackground),
+                    SizedBox(height: AppSpacing.lg),
                     Text(
                       'Memproses...',
                       style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
+                        color: AppColors.cardBackground,
+                        fontSize: AppTypography.titleLarge,
                       ),
                     ),
                   ],
@@ -283,37 +284,37 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: AppSpacing.roundedLg),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: const BoxDecoration(
                 color: Colors.green,
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Iconsax.tick_circle,
-                color: Colors.white,
-                size: 48,
+                color: AppColors.cardBackground,
+                size: AppSpacing.iconXxl,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             Text(
               title,
               style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
+                fontSize: AppTypography.headlineMedium,
+                fontWeight: AppTypography.bold,
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Text(
               message,
               style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey[600],
+                fontSize: AppTypography.titleSmall,
+                color: AppColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -330,9 +331,9 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
               ),
               child: const Text('OK'),
@@ -347,37 +348,37 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: AppSpacing.roundedLg),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: const BoxDecoration(
                 color: Colors.red,
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Iconsax.close_circle,
-                color: Colors.white,
-                size: 48,
+                color: AppColors.cardBackground,
+                size: AppSpacing.iconXxl,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             Text(
               title,
               style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
+                fontSize: AppTypography.headlineMedium,
+                fontWeight: AppTypography.bold,
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Text(
               message,
               style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey[600],
+                fontSize: AppTypography.titleSmall,
+                color: AppColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -395,9 +396,9 @@ class _QRAttendanceScannerPageState extends State<QRAttendanceScannerPage> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
               ),
               child: const Text('Coba Lagi'),

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ForgotPasswordHeader extends StatelessWidget {
   final bool isIndonesian;
@@ -13,18 +14,18 @@ class ForgotPasswordHeader extends StatelessWidget {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppSpacing.xl),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
               colors: [
-                Color(0xFF4CAF50),
+                AppColors.primary,
                 Color(0xFF388E3C),
               ],
             ),
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF4CAF50).withValues(alpha: 0.3),
+                color: AppColors.primary.withValues(alpha: 0.3),
                 blurRadius: 20,
                 offset: const Offset(0, 10),
               ),
@@ -33,19 +34,19 @@ class ForgotPasswordHeader extends StatelessWidget {
           child: const Icon(
             Icons.lock_reset_rounded,
             size: 50,
-            color: Colors.white,
+            color: AppColors.cardBackground,
           ),
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: AppSpacing.xxl),
         Text(
           isIndonesian ? 'Lupa Password?' : 'Forgot Password?',
           style: const TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: Colors.black87,
+            fontSize: AppTypography.displayMedium,
+            fontWeight: AppTypography.bold,
+            color: AppColors.textPrimary,
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: AppSpacing.md),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
@@ -53,8 +54,8 @@ class ForgotPasswordHeader extends StatelessWidget {
                 ? 'Masukkan email Anda dan kami akan mengirimkan link untuk reset password'
                 : 'Enter your email and we will send you a link to reset your password',
             style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
+              fontSize: AppTypography.titleSmall,
+              color: AppColors.textSecondary,
               height: 1.5,
             ),
             textAlign: TextAlign.center,

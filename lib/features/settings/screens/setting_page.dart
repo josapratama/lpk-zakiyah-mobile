@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:iconsax/iconsax.dart';
 import '../../../core/providers/language_provider.dart';
@@ -7,6 +7,7 @@ import '../../../core/models/user_settings_model.dart';
 import '../../../core/services/services_exports.dart';
 import 'language_selector_page.dart';
 import 'faq_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
@@ -78,17 +79,17 @@ class _SettingPageState extends State<SettingPage> {
     final langProvider = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(langProvider.t('settings')),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
       ),
       body: _isLoading
           ? const Center(
               child: CircularProgressIndicator(
-                color: Color.fromARGB(255, 130, 160, 130),
+                color: AppColors.primary,
               ),
             )
           : ListView(
@@ -97,7 +98,7 @@ class _SettingPageState extends State<SettingPage> {
                 // General Settings
                 _buildSectionHeader(langProvider.t('general')),
                 _buildLanguageSetting(context, langProvider),
-                const SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Notification Settings
                 _buildSectionHeader(langProvider.t('notifications_settings')),
@@ -141,7 +142,7 @@ class _SettingPageState extends State<SettingPage> {
                   onChanged: (value) =>
                       _updateNotificationSetting('general', value),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Privacy Settings
                 _buildSectionHeader(langProvider.t('privacy_settings')),
@@ -152,7 +153,7 @@ class _SettingPageState extends State<SettingPage> {
                   value: _settings?.privacy.chatEnabled ?? true,
                   onChanged: (value) => _updatePrivacySetting('chat', value),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Help Section
                 _buildSectionHeader(langProvider.t('help')),
@@ -179,9 +180,9 @@ class _SettingPageState extends State<SettingPage> {
       child: Text(
         title,
         style: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: Colors.grey[700],
+          fontSize: AppTypography.titleLarge,
+          fontWeight: AppTypography.semiBold,
+          color: AppColors.textPrimary,
         ),
       ),
     );
@@ -213,8 +214,8 @@ class _SettingPageState extends State<SettingPage> {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -233,29 +234,29 @@ class _SettingPageState extends State<SettingPage> {
           );
         },
         leading: Container(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(AppSpacing.sm),
           decoration: BoxDecoration(
             color:
-                const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(8),
+                AppColors.primary.withValues(alpha: 0.1),
+            borderRadius: AppSpacing.roundedSm,
           ),
           child: const Icon(
             Icons.language,
-            color: Color.fromARGB(255, 130, 160, 130),
+            color: AppColors.primary,
           ),
         ),
         title: Text(
           langProvider.t('language'),
           style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
+            fontSize: AppTypography.titleLarge,
+            fontWeight: AppTypography.medium,
           ),
         ),
         subtitle: Text(
           languageDisplay,
           style: TextStyle(
-            fontSize: 14,
-            color: Colors.grey[600],
+            fontSize: AppTypography.titleSmall,
+            color: AppColors.textSecondary,
           ),
         ),
         trailing: const Icon(
@@ -277,8 +278,8 @@ class _SettingPageState extends State<SettingPage> {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -289,34 +290,34 @@ class _SettingPageState extends State<SettingPage> {
       ),
       child: SwitchListTile(
         secondary: Container(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(AppSpacing.sm),
           decoration: BoxDecoration(
             color:
-                const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(8),
+                AppColors.primary.withValues(alpha: 0.1),
+            borderRadius: AppSpacing.roundedSm,
           ),
           child: Icon(
             icon,
-            color: const Color.fromARGB(255, 130, 160, 130),
+            color: AppColors.primary,
           ),
         ),
         title: Text(
           title,
           style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
+            fontSize: AppTypography.titleLarge,
+            fontWeight: AppTypography.medium,
           ),
         ),
         subtitle: Text(
           subtitle,
           style: TextStyle(
-            fontSize: 13,
-            color: Colors.grey[600],
+            fontSize: AppTypography.bodySmall,
+            color: AppColors.textSecondary,
           ),
         ),
         value: value,
         onChanged: onChanged,
-        activeColor: const Color.fromARGB(255, 130, 160, 130),
+        activeColor: AppColors.primary,
       ),
     );
   }
@@ -329,8 +330,8 @@ class _SettingPageState extends State<SettingPage> {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -342,22 +343,22 @@ class _SettingPageState extends State<SettingPage> {
       child: ListTile(
         onTap: onTap,
         leading: Container(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(AppSpacing.sm),
           decoration: BoxDecoration(
             color:
-                const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(8),
+                AppColors.primary.withValues(alpha: 0.1),
+            borderRadius: AppSpacing.roundedSm,
           ),
           child: Icon(
             icon,
-            color: const Color.fromARGB(255, 130, 160, 130),
+            color: AppColors.primary,
           ),
         ),
         title: Text(
           label,
           style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
+            fontSize: AppTypography.titleLarge,
+            fontWeight: AppTypography.medium,
           ),
         ),
         trailing: const Icon(

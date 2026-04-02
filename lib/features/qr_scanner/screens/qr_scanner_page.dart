@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class QRViewExample extends StatefulWidget {
   const QRViewExample({Key? key}) : super(key: key);
@@ -46,7 +47,7 @@ class _QRViewExampleState extends State<QRViewExample> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Text('Arahkan kamera ke QR code'),
-                const SizedBox(height: 16),
+                SizedBox(height: AppSpacing.lg),
                 ElevatedButton(
                   onPressed: () {
                     // Simulasi hasil scan QR

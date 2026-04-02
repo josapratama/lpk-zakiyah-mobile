@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/providers/language_provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class StudentStatisticsGrid extends StatelessWidget {
   const StudentStatisticsGrid({super.key});
@@ -18,11 +19,11 @@ class StudentStatisticsGrid extends StatelessWidget {
           Text(
             lang.t('your_statistics'),
             style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+              fontSize: AppTypography.headlineSmall,
+              fontWeight: AppTypography.bold,
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           Row(
             children: [
               Expanded(
@@ -33,7 +34,7 @@ class StudentStatisticsGrid extends StatelessWidget {
                   color: Colors.green,
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppSpacing.md),
               Expanded(
                 child: _StatCard(
                   icon: Iconsax.medal_star,
@@ -44,7 +45,7 @@ class StudentStatisticsGrid extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           Row(
             children: [
               Expanded(
@@ -52,10 +53,10 @@ class StudentStatisticsGrid extends StatelessWidget {
                   icon: Iconsax.task_square,
                   title: lang.t('completed_assignments'),
                   value: '12/15',
-                  color: Colors.purple,
+                  color: AppColors.accentTeal,
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppSpacing.md),
               Expanded(
                 child: _StatCard(
                   icon: Iconsax.chart,
@@ -66,7 +67,7 @@ class StudentStatisticsGrid extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          SizedBox(height: AppSpacing.xl),
         ],
       ),
     );
@@ -89,10 +90,10 @@ class _StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedLg,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -108,26 +109,26 @@ class _StatCard extends StatelessWidget {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: AppSpacing.roundedSm,
             ),
             child: Icon(icon, color: color, size: 24),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           Text(
             title,
             style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 12,
+              color: AppColors.textSecondary,
+              fontSize: AppTypography.labelMedium,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: AppSpacing.xs),
           Text(
             value,
             style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+              fontSize: AppTypography.headlineMedium,
+              fontWeight: AppTypography.bold,
               color: color,
             ),
           ),

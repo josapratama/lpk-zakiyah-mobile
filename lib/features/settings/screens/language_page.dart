@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class LanguagePage extends StatefulWidget {
   @override
@@ -29,7 +30,7 @@ class _LanguagePageState extends State<LanguagePage> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Bahasa'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         elevation: 0,
       ),
       body: Column(
@@ -65,15 +66,15 @@ class _LanguagePageState extends State<LanguagePage> {
             child: ElevatedButton(
               onPressed: _saveLanguage,
               style: ElevatedButton.styleFrom(
-                iconColor: const Color.fromARGB(255, 130, 160, 130),
+                iconColor: AppColors.primary,
                 padding: EdgeInsets.symmetric(horizontal: 50, vertical: 15),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
               ),
               child: Text(
                 'Simpan',
-                style: TextStyle(fontSize: 18, color: Colors.white),
+                style: TextStyle(fontSize: AppTypography.headlineSmall, color: AppColors.cardBackground),
               ),
             ),
           ),

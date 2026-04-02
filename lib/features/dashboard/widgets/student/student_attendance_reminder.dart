@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 // import '../../../absensi/screens/presensi_qr_code_page.dart'; // REMOVED: Old absensi folder
 
 class StudentAttendanceReminder extends StatelessWidget {
@@ -19,13 +20,13 @@ class StudentAttendanceReminder extends StatelessWidget {
     }
 
     return Container(
-      margin: const EdgeInsets.all(20),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.all(AppSpacing.xl),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [Colors.orange.shade400, Colors.deepOrange.shade400],
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppSpacing.roundedLg,
         boxShadow: [
           BoxShadow(
             color: Colors.orange.withValues(alpha: 0.3),
@@ -37,18 +38,18 @@ class StudentAttendanceReminder extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: AppSpacing.roundedMd,
             ),
             child: const Icon(
               Iconsax.warning_2,
-              color: Colors.white,
+              color: AppColors.cardBackground,
               size: 32,
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: AppSpacing.lg),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,39 +57,39 @@ class StudentAttendanceReminder extends StatelessWidget {
                 const Text(
                   'Reminder Absensi!',
                   style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    color: AppColors.cardBackground,
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: AppSpacing.xs),
                 Text(
                   'Anda belum absen hari ini. Jangan lupa scan QR Code!',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 13,
+                    fontSize: AppTypography.bodySmall,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: AppSpacing.sm),
           ElevatedButton(
             onPressed: () {
               // Navigate to QR scanner page (new attendance system)
               Navigator.pushNamed(context, '/user/qr-scanner');
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.background,
               foregroundColor: Colors.deepOrange,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppSpacing.roundedSm,
               ),
             ),
             child: const Text(
               'Absen',
-              style: TextStyle(fontWeight: FontWeight.bold),
+              style: TextStyle(fontWeight: AppTypography.bold),
             ),
           ),
         ],

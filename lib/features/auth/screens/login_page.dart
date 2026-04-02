@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/services/services_exports.dart';
 import '../widgets/login/login_widgets_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -121,15 +122,15 @@ class _LoginPageState extends State<LoginPage>
       SnackBar(
         content: Row(
           children: [
-            const Icon(Icons.error_outline, color: Colors.white),
-            const SizedBox(width: 12),
+            const Icon(Icons.error_outline, color: AppColors.cardBackground),
+            SizedBox(width: AppSpacing.md),
             Expanded(child: Text(message)),
           ],
         ),
         backgroundColor: Colors.red[600],
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: AppSpacing.roundedSm,
         ),
       ),
     );
@@ -144,9 +145,9 @@ class _LoginPageState extends State<LoginPage>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF4CAF50),
+              AppColors.primary,
               Color(0xFF66BB6A),
-              Color(0xFF81C784),
+              AppColors.primaryLight,
             ],
           ),
         ),
@@ -160,7 +161,7 @@ class _LoginPageState extends State<LoginPage>
               Expanded(
                 child: Container(
                   decoration: const BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.cardBackground,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(30),
                       topRight: Radius.circular(30),
@@ -175,24 +176,24 @@ class _LoginPageState extends State<LoginPage>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const SizedBox(height: 8),
+                            SizedBox(height: AppSpacing.sm),
                             const Text(
                               'Masuk ke Akun Anda',
                               style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black87,
+                                fontSize: AppTypography.displaySmall,
+                                fontWeight: AppTypography.bold,
+                                color: AppColors.textPrimary,
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            SizedBox(height: AppSpacing.sm),
                             Text(
                               'Silakan masukkan email dan password',
                               style: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey[600],
+                                fontSize: AppTypography.titleSmall,
+                                color: AppColors.textSecondary,
                               ),
                             ),
-                            const SizedBox(height: 32),
+                            SizedBox(height: AppSpacing.xxxl),
 
                             // Login Form
                             LoginForm(
@@ -209,7 +210,7 @@ class _LoginPageState extends State<LoginPage>
                                     context, '/forgot-password');
                               },
                             ),
-                            const SizedBox(height: 24),
+                            SizedBox(height: AppSpacing.xxl),
 
                             // Login Buttons
                             LoginButtons(

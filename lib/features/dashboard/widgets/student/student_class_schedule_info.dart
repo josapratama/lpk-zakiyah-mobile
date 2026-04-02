@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:iconsax/iconsax.dart';
@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/recurring_schedule_model.dart';
 import '../../../../core/providers/language_provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class StudentClassScheduleInfo extends StatefulWidget {
   const StudentClassScheduleInfo({super.key});
@@ -174,10 +175,10 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
     if (_isLoading) {
       return Container(
         margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          color: AppColors.cardBackground,
+          borderRadius: AppSpacing.roundedLg,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.05),
@@ -203,27 +204,27 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
     if (_status == 'no_class_today') {
       return Container(
         margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
-          color: Colors.grey[100],
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey[300]!),
+          color: AppColors.backgroundGrey,
+          borderRadius: AppSpacing.roundedLg,
+          border: Border.all(color: AppColors.divider!),
         ),
         child: Row(
           children: [
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(12),
+                color: AppColors.divider,
+                borderRadius: AppSpacing.roundedMd,
               ),
               child: const Icon(
                 Iconsax.calendar_remove,
                 color: Colors.grey,
-                size: 24,
+                size: AppSpacing.iconMd,
               ),
             ),
-            const SizedBox(width: 16),
+            SizedBox(width: AppSpacing.lg),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,16 +232,16 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
                   Text(
                     lang.t('no_class_today'),
                     style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.titleLarge,
+                      fontWeight: AppTypography.bold,
                       color: Colors.grey,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: AppSpacing.xs),
                   Text(
                     lang.t('today_no_schedule'),
                     style: const TextStyle(
-                      fontSize: 13,
+                      fontSize: AppTypography.bodySmall,
                       color: Colors.grey,
                     ),
                   ),
@@ -278,7 +279,7 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
         }
         break;
       case 'ongoing':
-        statusColor = const Color(0xFF4CAF50);
+        statusColor = AppColors.primary;
         statusText = 'Sedang Berlangsung';
         statusIcon = Iconsax.play_circle;
         final minutes = _timeUntilStart!.inMinutes;
@@ -297,7 +298,7 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -305,7 +306,7 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
             statusColor.withValues(alpha: 0.05),
           ],
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppSpacing.roundedLg,
         border: Border.all(
           color: statusColor.withValues(alpha: 0.3),
           width: 2,
@@ -320,15 +321,15 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   color: statusColor,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: AppSpacing.roundedMd,
                 ),
                 child: Icon(
                   statusIcon,
-                  color: Colors.white,
-                  size: 24,
+                  color: AppColors.cardBackground,
+                  size: AppSpacing.iconMd,
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -336,8 +337,8 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
                     Text(
                       _nextSchedule!.className,
                       style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                        fontSize: AppTypography.titleLarge,
+                        fontWeight: AppTypography.bold,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -347,16 +348,16 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
                       children: [
                         Icon(
                           Iconsax.location,
-                          size: 14,
-                          color: Colors.grey[600],
+                          size: AppSpacing.iconXs,
+                          color: AppColors.textSecondary,
                         ),
-                        const SizedBox(width: 4),
+                        SizedBox(width: AppSpacing.xs),
                         Flexible(
                           child: Text(
                             _nextSchedule!.roomName ?? 'No room',
                             style: TextStyle(
-                              fontSize: 13,
-                              color: Colors.grey[600],
+                              fontSize: AppTypography.bodySmall,
+                              color: AppColors.textSecondary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -374,14 +375,14 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
                 ),
                 decoration: BoxDecoration(
                   color: statusColor,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: AppSpacing.roundedFull,
                 ),
                 child: Text(
                   statusText,
                   style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
+                    color: AppColors.cardBackground,
+                    fontSize: AppTypography.labelSmall,
+                    fontWeight: AppTypography.bold,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -389,12 +390,12 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
+              color: AppColors.cardBackground,
+              borderRadius: AppSpacing.roundedMd,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -405,16 +406,16 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
                       Icon(
                         Iconsax.clock,
                         size: 16,
-                        color: Colors.grey[700],
+                        color: AppColors.textPrimary,
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: AppSpacing.sm),
                       Flexible(
                         child: Text(
                           '${_nextSchedule!.startTime} - ${_nextSchedule!.endTime}',
                           style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.grey[800],
+                            fontSize: AppTypography.titleSmall,
+                            fontWeight: AppTypography.semiBold,
+                            color: AppColors.textPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -423,13 +424,13 @@ class _StudentClassScheduleInfoState extends State<StudentClassScheduleInfo> {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 Flexible(
                   child: Text(
                     timeText,
                     style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.bodySmall,
+                      fontWeight: AppTypography.bold,
                       color: statusColor,
                     ),
                     maxLines: 1,

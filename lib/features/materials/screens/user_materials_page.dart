@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/material_model.dart';
 import 'material_detail_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class UserMaterialsPage extends StatefulWidget {
   const UserMaterialsPage({super.key});
@@ -31,14 +32,14 @@ class _UserMaterialsPageState extends State<UserMaterialsPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Learning Materials'),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
       ),
       body: Column(
         children: [
           // Search and Filter
           Container(
-            padding: const EdgeInsets.all(16),
-            color: Colors.grey[100],
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            color: AppColors.backgroundGrey,
             child: Column(
               children: [
                 TextField(
@@ -46,17 +47,17 @@ class _UserMaterialsPageState extends State<UserMaterialsPage> {
                     hintText: 'Search materials...',
                     prefixIcon: const Icon(Icons.search),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AppSpacing.roundedMd,
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: AppColors.background,
                   ),
                   onChanged: (value) {
                     setState(() => _searchQuery = value.toLowerCase());
                   },
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
@@ -69,11 +70,11 @@ class _UserMaterialsPageState extends State<UserMaterialsPage> {
                           onSelected: (selected) {
                             setState(() => _selectedCategory = category);
                           },
-                          selectedColor: const Color(0xFF4CAF50),
+                          selectedColor: AppColors.primary,
                           labelStyle: TextStyle(
                             color: _selectedCategory == category
                                 ? Colors.white
-                                : Colors.black87,
+                                : AppColors.textPrimary,
                           ),
                         ),
                       );
@@ -119,18 +120,18 @@ class _UserMaterialsPageState extends State<UserMaterialsPage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.book_outlined,
-                            size: 80, color: Colors.grey[400]),
-                        const SizedBox(height: 16),
+                            size: 80, color: AppColors.border),
+                        SizedBox(height: AppSpacing.lg),
                         Text('No materials available',
                             style: TextStyle(
-                                fontSize: 18, color: Colors.grey[600])),
+                                fontSize: AppTypography.headlineSmall, color: AppColors.textSecondary)),
                       ],
                     ),
                   );
                 }
 
                 return ListView.builder(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   itemCount: materials.length,
                   itemBuilder: (context, index) {
                     final material = materials[index];
@@ -158,25 +159,25 @@ class _UserMaterialsPageState extends State<UserMaterialsPage> {
           );
         },
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(AppSpacing.md),
                     decoration: BoxDecoration(
                       color: _getFileTypeColor(material.fileType).withAlpha(25),
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: AppSpacing.roundedSm,
                     ),
                     child: Icon(
                       _getFileTypeIcon(material.fileType),
                       color: _getFileTypeColor(material.fileType),
-                      size: 24,
+                      size: AppSpacing.iconMd,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,12 +185,12 @@ class _UserMaterialsPageState extends State<UserMaterialsPage> {
                         Text(
                           material.title,
                           style: const TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.bold),
+                              fontSize: AppTypography.titleLarge, fontWeight: AppTypography.bold),
                         ),
                         Text(
                           material.category,
                           style:
-                              TextStyle(fontSize: 14, color: Colors.grey[600]),
+                              TextStyle(fontSize: AppTypography.titleSmall, color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -198,29 +199,29 @@ class _UserMaterialsPageState extends State<UserMaterialsPage> {
                       size: 16, color: Colors.grey),
                 ],
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: AppSpacing.md),
               Text(
                 material.description,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: Colors.grey[700]),
+                style: TextStyle(color: AppColors.textPrimary),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: AppSpacing.md),
               Row(
                 children: [
                   _buildStatChip(
                       Icons.visibility, '${material.viewCount} views'),
-                  const SizedBox(width: 8),
+                  SizedBox(width: AppSpacing.sm),
                   _buildStatChip(
                       Icons.download, '${material.downloadCount} downloads'),
-                  const SizedBox(width: 8),
+                  SizedBox(width: AppSpacing.sm),
                   _buildStatChip(Icons.person, material.createdByName),
                 ],
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: AppSpacing.sm),
               Text(
                 'Added ${DateFormat('dd MMM yyyy').format(material.createdAt)}',
-                style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+                style: TextStyle(fontSize: AppTypography.labelMedium, color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -234,14 +235,14 @@ class _UserMaterialsPageState extends State<UserMaterialsPage> {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.grey[200],
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppSpacing.roundedMd,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: Colors.grey[700]),
-          const SizedBox(width: 4),
-          Text(label, style: TextStyle(fontSize: 12, color: Colors.grey[700])),
+          Icon(icon, size: AppSpacing.iconXs, color: AppColors.textPrimary),
+          SizedBox(width: AppSpacing.xs),
+          Text(label, style: TextStyle(fontSize: AppTypography.labelMedium, color: AppColors.textPrimary)),
         ],
       ),
     );

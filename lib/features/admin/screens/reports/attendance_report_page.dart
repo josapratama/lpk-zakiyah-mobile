@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/attendance_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class AttendanceReportPage extends StatefulWidget {
   const AttendanceReportPage({super.key});
@@ -19,22 +20,22 @@ class _AttendanceReportPageState extends State<AttendanceReportPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Attendance Reports'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
       ),
       body: Column(
         children: [
           // Date Selector
           Container(
-            padding: const EdgeInsets.all(16),
-            color: Colors.grey[100],
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            color: AppColors.backgroundGrey,
             child: Row(
               children: [
                 Expanded(
                   child: Text(
                     DateFormat('EEEE, dd MMMM yyyy').format(_selectedDate),
                     style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.titleLarge,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                 ),
@@ -78,7 +79,7 @@ class _AttendanceReportPageState extends State<AttendanceReportPage> {
                 }
 
                 return ListView.builder(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   itemCount: attendances.length,
                   itemBuilder: (context, index) {
                     final attendance = attendances[index];
@@ -91,7 +92,7 @@ class _AttendanceReportPageState extends State<AttendanceReportPage> {
                               : Colors.orange,
                           child: Text(
                             attendance.userName.substring(0, 1).toUpperCase(),
-                            style: const TextStyle(color: Colors.white),
+                            style: const TextStyle(color: AppColors.cardBackground),
                           ),
                         ),
                         title: Text(attendance.userName),
@@ -106,13 +107,13 @@ class _AttendanceReportPageState extends State<AttendanceReportPage> {
                                 color: attendance.status == 'Hadir'
                                     ? Colors.green
                                     : Colors.orange,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: AppTypography.bold,
                               ),
                             ),
                             Text(
                               DateFormat('HH:mm')
                                   .format(attendance.checkInTime),
-                              style: const TextStyle(fontSize: 12),
+                              style: const TextStyle(fontSize: AppTypography.labelMedium),
                             ),
                           ],
                         ),

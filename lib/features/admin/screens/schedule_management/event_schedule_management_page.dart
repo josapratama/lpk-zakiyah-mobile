@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/services/services_exports.dart';
@@ -6,6 +6,7 @@ import '../../../../core/models/schedule_model.dart';
 import '../../../../core/models/user_model.dart';
 import 'event_qr_attendance_page.dart';
 import 'event_attendance_list_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class EventScheduleManagementPage extends StatefulWidget {
   const EventScheduleManagementPage({super.key});
@@ -36,11 +37,11 @@ class _EventScheduleManagementPageState
     return Scaffold(
       appBar: AppBar(
         title: const Text('One-Time Events'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showAddScheduleDialog(),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         icon: const Icon(Icons.add),
         label: const Text('Add Event'),
       ),
@@ -48,8 +49,8 @@ class _EventScheduleManagementPageState
         children: [
           // Search and Filter
           Container(
-            padding: const EdgeInsets.all(16),
-            color: Colors.grey[100],
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            color: AppColors.backgroundGrey,
             child: Column(
               children: [
                 TextField(
@@ -57,17 +58,17 @@ class _EventScheduleManagementPageState
                     hintText: 'Search events...',
                     prefixIcon: const Icon(Icons.search),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AppSpacing.roundedMd,
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: AppColors.background,
                   ),
                   onChanged: (value) {
                     setState(() => _searchQuery = value.toLowerCase());
                   },
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
@@ -80,11 +81,11 @@ class _EventScheduleManagementPageState
                           onSelected: (selected) {
                             setState(() => _selectedFilter = filter);
                           },
-                          selectedColor: const Color.fromARGB(255, 130, 160, 130),
+                          selectedColor: AppColors.primary,
                           labelStyle: TextStyle(
                             color: _selectedFilter == filter
                                 ? Colors.white
-                                : Colors.black87,
+                                : AppColors.textPrimary,
                           ),
                         ),
                       );
@@ -133,18 +134,18 @@ class _EventScheduleManagementPageState
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.event_outlined,
-                            size: 80, color: Colors.grey[400]),
-                        const SizedBox(height: 16),
+                            size: 80, color: AppColors.border),
+                        SizedBox(height: AppSpacing.lg),
                         Text('No events found',
                             style: TextStyle(
-                                fontSize: 18, color: Colors.grey[600])),
+                                fontSize: AppTypography.headlineSmall, color: AppColors.textSecondary)),
                       ],
                     ),
                   );
                 }
 
                 return ListView.builder(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   itemCount: schedules.length,
                   itemBuilder: (context, index) {
                     final schedule = schedules[index];
@@ -182,92 +183,92 @@ class _EventScheduleManagementPageState
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   decoration: BoxDecoration(
                     color: _getStatusColor(schedule.status).withAlpha(25),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: AppSpacing.roundedSm,
                   ),
                   child: Icon(
                     _getTypeIcon(schedule.type),
                     color: _getStatusColor(schedule.status),
-                    size: 24,
+                    size: AppSpacing.iconMd,
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(schedule.title,
                           style: const TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.bold)),
+                              fontSize: AppTypography.titleLarge, fontWeight: AppTypography.bold)),
                       Text(schedule.instructor,
                           style:
-                              TextStyle(fontSize: 14, color: Colors.grey[600])),
+                              TextStyle(fontSize: AppTypography.titleSmall, color: AppColors.textSecondary)),
                     ],
                   ),
                 ),
                 _buildStatusBadge(schedule.status),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Text(schedule.description,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: Colors.grey[700])),
-            const SizedBox(height: 12),
+                style: TextStyle(color: AppColors.textPrimary)),
+            SizedBox(height: AppSpacing.md),
             Row(
               children: [
                 _buildInfoChip(Icons.calendar_today,
                     DateFormat('dd MMM yyyy').format(schedule.date)),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 _buildInfoChip(Icons.access_time,
                     '${schedule.startTime} - ${schedule.endTime}'),
               ],
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Row(
               children: [
                 _buildInfoChip(Icons.location_on, schedule.location),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 _buildInfoChip(
                     schedule.type == 'online' ? Icons.videocam : Icons.room,
                     schedule.type),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             // QR Code Status
             if (isQRValid)
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(AppSpacing.sm),
                 decoration: BoxDecoration(
                   color: Colors.green[50],
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppSpacing.roundedSm,
                   border: Border.all(color: Colors.green),
                 ),
                 child: Row(
                   children: [
                     Icon(Icons.qr_code, color: Colors.green[700], size: 20),
-                    const SizedBox(width: 8),
+                    SizedBox(width: AppSpacing.sm),
                     const Text(
                       'QR Code Active - Attendance Open',
                       style: TextStyle(
                         color: Colors.green,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
+                        fontWeight: AppTypography.bold,
+                        fontSize: AppTypography.labelMedium,
                       ),
                     ),
                   ],
                 ),
               ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             // Action Buttons
             Wrap(
               spacing: 8,
@@ -278,7 +279,7 @@ class _EventScheduleManagementPageState
                   icon: const Icon(Icons.qr_code, size: 18),
                   label: const Text('QR Code'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                    backgroundColor: AppColors.primary,
                   ),
                 ),
                 OutlinedButton.icon(
@@ -317,14 +318,14 @@ class _EventScheduleManagementPageState
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: _getStatusColor(status).withAlpha(50),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: AppSpacing.roundedSm,
       ),
       child: Text(
         status.toUpperCase(),
         style: TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.labelSmall,
             color: _getStatusColor(status),
-            fontWeight: FontWeight.bold),
+            fontWeight: AppTypography.bold),
       ),
     );
   }
@@ -334,14 +335,14 @@ class _EventScheduleManagementPageState
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.grey[200],
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppSpacing.roundedMd,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: Colors.grey[700]),
-          const SizedBox(width: 4),
-          Text(label, style: TextStyle(fontSize: 12, color: Colors.grey[700])),
+          Icon(icon, size: AppSpacing.iconXs, color: AppColors.textPrimary),
+          SizedBox(width: AppSpacing.xs),
+          Text(label, style: TextStyle(fontSize: AppTypography.labelMedium, color: AppColors.textPrimary)),
         ],
       ),
     );
@@ -433,7 +434,7 @@ class _EventScheduleManagementPageState
                         labelText: 'Event Title *',
                         border: OutlineInputBorder()),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   TextField(
                     controller: descController,
                     decoration: const InputDecoration(
@@ -441,7 +442,7 @@ class _EventScheduleManagementPageState
                         border: OutlineInputBorder()),
                     maxLines: 3,
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   // Instructor Dropdown
                   DropdownButtonFormField<UserModel>(
                     value: selectedInstructor,
@@ -460,7 +461,7 @@ class _EventScheduleManagementPageState
                       setState(() => selectedInstructor = value);
                     },
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   ListTile(
                     title: Text(
                         'Date: ${DateFormat('dd MMM yyyy').format(selectedDate)}'),
@@ -493,7 +494,7 @@ class _EventScheduleManagementPageState
                       if (time != null) setState(() => endTime = time);
                     },
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   DropdownButtonFormField<String>(
                     value: selectedType,
                     decoration: const InputDecoration(
@@ -505,7 +506,7 @@ class _EventScheduleManagementPageState
                     ],
                     onChanged: (value) => setState(() => selectedType = value!),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   TextField(
                     controller: locationController,
                     decoration: InputDecoration(
@@ -516,7 +517,7 @@ class _EventScheduleManagementPageState
                     ),
                   ),
                   if (selectedType == 'online') ...[
-                    const SizedBox(height: 12),
+                    SizedBox(height: AppSpacing.md),
                     TextField(
                       controller: meetingLinkController,
                       decoration: const InputDecoration(
@@ -524,7 +525,7 @@ class _EventScheduleManagementPageState
                           border: OutlineInputBorder()),
                     ),
                   ],
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   TextField(
                     controller: maxParticipantsController,
                     decoration: const InputDecoration(
@@ -645,7 +646,7 @@ class _EventScheduleManagementPageState
                         labelText: 'Event Title *',
                         border: OutlineInputBorder()),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   TextField(
                     controller: descController,
                     decoration: const InputDecoration(
@@ -653,7 +654,7 @@ class _EventScheduleManagementPageState
                         border: OutlineInputBorder()),
                     maxLines: 3,
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   // Instructor Dropdown
                   DropdownButtonFormField<UserModel>(
                     value: selectedInstructor,
@@ -672,7 +673,7 @@ class _EventScheduleManagementPageState
                       setState(() => selectedInstructor = value);
                     },
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   ListTile(
                     title: Text(
                         'Date: ${DateFormat('dd MMM yyyy').format(selectedDate)}'),
@@ -705,7 +706,7 @@ class _EventScheduleManagementPageState
                       if (time != null) setState(() => endTime = time);
                     },
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   DropdownButtonFormField<String>(
                     value: selectedType,
                     decoration: const InputDecoration(
@@ -717,7 +718,7 @@ class _EventScheduleManagementPageState
                     ],
                     onChanged: (value) => setState(() => selectedType = value!),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   TextField(
                     controller: locationController,
                     decoration: InputDecoration(
@@ -728,7 +729,7 @@ class _EventScheduleManagementPageState
                     ),
                   ),
                   if (selectedType == 'online') ...[
-                    const SizedBox(height: 12),
+                    SizedBox(height: AppSpacing.md),
                     TextField(
                       controller: meetingLinkController,
                       decoration: const InputDecoration(
@@ -736,7 +737,7 @@ class _EventScheduleManagementPageState
                           border: OutlineInputBorder()),
                     ),
                   ],
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   TextField(
                     controller: maxParticipantsController,
                     decoration: const InputDecoration(
@@ -806,7 +807,7 @@ class _EventScheduleManagementPageState
           mainAxisSize: MainAxisSize.min,
           children: [
             Text('Are you sure you want to cancel "${schedule.title}"?'),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             TextField(
               controller: reasonController,
               decoration: const InputDecoration(

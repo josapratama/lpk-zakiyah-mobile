@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'login_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class IntroScreen extends StatefulWidget {
   @override
@@ -93,13 +94,13 @@ class _IntroScreenState extends State<IntroScreen> {
                               Text(
                                 data["title"]!,
                                 style: TextStyle(
-                                    fontSize: 24, fontWeight: FontWeight.bold),
+                                    fontSize: AppTypography.displaySmall, fontWeight: AppTypography.bold),
                                 textAlign: TextAlign.center,
                               ),
-                              SizedBox(height: 20),
+                              SizedBox(height: AppSpacing.xl),
                               Text(
                                 data["subtitle"]!,
-                                style: TextStyle(fontSize: 16),
+                                style: TextStyle(fontSize: AppTypography.titleLarge),
                                 textAlign: TextAlign.center,
                               ),
                             ],
@@ -109,7 +110,7 @@ class _IntroScreenState extends State<IntroScreen> {
                     },
                   ),
                 ),
-                SizedBox(height: 16),
+                SizedBox(height: AppSpacing.lg),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(_introData.length, (index) {
@@ -126,7 +127,7 @@ class _IntroScreenState extends State<IntroScreen> {
                     );
                   }),
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 30.0),
                   child: ElevatedButton(
@@ -135,7 +136,7 @@ class _IntroScreenState extends State<IntroScreen> {
                       backgroundColor: Colors.green,
                       minimumSize: Size(double.infinity, 50),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
+                        borderRadius: AppSpacing.roundedFull,
                       ),
                     ),
                     child: Text(
@@ -143,13 +144,13 @@ class _IntroScreenState extends State<IntroScreen> {
                           ? "Mulai"
                           : "Lewati",
                       style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.white,
+                        fontSize: AppTypography.titleLarge,
+                        color: AppColors.cardBackground,
                       ),
                     ),
                   ),
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
               ],
             ),
             // Panah kiri

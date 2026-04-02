@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import '../../../../core/constants/constants.dart';
 import '../../../../core/models/news_model.dart';
 import '../../../../core/services/services_exports.dart';
 
@@ -52,7 +53,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
             TextFormField(
               controller: _titleController,
@@ -67,7 +68,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             TextFormField(
               controller: _contentController,
               decoration: const InputDecoration(
@@ -83,7 +84,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             TextFormField(
               controller: _imageUrlController,
               decoration: const InputDecoration(
@@ -92,7 +93,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                 hintText: 'https://example.com/image.jpg',
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             SwitchListTile(
               title: const Text('Pin sebagai berita penting'),
               subtitle: const Text('Berita akan muncul di atas dashboard'),
@@ -103,7 +104,7 @@ class _CreateNewsPageState extends State<CreateNewsPage> {
                 });
               },
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.xxl),
             ElevatedButton(
               onPressed: _isLoading ? null : _saveNews,
               style: ElevatedButton.styleFrom(

@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/providers/language_provider.dart';
 import '../../../settings/screens/user_guide_page.dart';
 import '../../../settings/screens/about_app_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class StudentDrawer extends StatelessWidget {
   final AuthService authService;
@@ -23,7 +24,7 @@ class StudentDrawer extends StatelessWidget {
 
     return Drawer(
       child: Container(
-        color: Colors.white,
+        color: AppColors.cardBackground,
         child: Column(
           children: [
             // User Profile Header
@@ -35,8 +36,8 @@ class StudentDrawer extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Color.fromARGB(255, 130, 160, 130),
-                    Color.fromARGB(255, 100, 140, 100),
+                    AppColors.primary,
+                    AppColors.primaryDark,
                   ],
                 ),
               ),
@@ -46,7 +47,7 @@ class StudentDrawer extends StatelessWidget {
                   // User Avatar
                   CircleAvatar(
                     radius: 35,
-                    backgroundColor: Colors.white,
+                    backgroundColor: AppColors.background,
                     backgroundImage: user?.photoURL != null
                         ? NetworkImage(user!.photoURL!)
                         : null,
@@ -56,9 +57,9 @@ class StudentDrawer extends StatelessWidget {
                                 user?.email?.substring(0, 1).toUpperCase() ??
                                 'U',
                             style: const TextStyle(
-                              fontSize: 32,
-                              fontWeight: FontWeight.bold,
-                              color: Color.fromARGB(255, 130, 160, 130),
+                              fontSize: AppTypography.displayLarge,
+                              fontWeight: AppTypography.bold,
+                              color: AppColors.primary,
                             ),
                           )
                         : null,
@@ -68,9 +69,9 @@ class StudentDrawer extends StatelessWidget {
                   Text(
                     user?.displayName ?? user?.email ?? 'User',
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                      color: AppColors.cardBackground,
+                      fontSize: AppTypography.headlineMedium,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                   const SizedBox(height: 5),
@@ -80,7 +81,7 @@ class StudentDrawer extends StatelessWidget {
                       user!.email!,
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 14,
+                        fontSize: AppTypography.titleSmall,
                       ),
                     ),
                 ],
@@ -152,24 +153,24 @@ class StudentDrawer extends StatelessWidget {
 
             // Logout Button
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
                 border: Border(
-                  top: BorderSide(color: Colors.grey[300]!, width: 1),
+                  top: BorderSide(color: AppColors.divider!, width: 1),
                 ),
               ),
               child: ListTile(
                 leading: const Icon(
                   Iconsax.logout,
                   color: Colors.red,
-                  size: 24,
+                  size: AppSpacing.iconMd,
                 ),
                 title: Text(
                   lang.t('logout'),
                   style: const TextStyle(
                     color: Colors.red,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
+                    fontWeight: AppTypography.semiBold,
+                    fontSize: AppTypography.titleLarge,
                   ),
                 ),
                 onTap: () {
@@ -201,14 +202,14 @@ class _DrawerItem extends StatelessWidget {
     return ListTile(
       leading: Icon(
         icon,
-        color: const Color.fromARGB(255, 130, 160, 130),
-        size: 24,
+        color: AppColors.primary,
+        size: AppSpacing.iconMd,
       ),
       title: Text(
         title,
         style: const TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w500,
+          fontSize: AppTypography.titleMedium,
+          fontWeight: AppTypography.medium,
         ),
       ),
       onTap: onTap,

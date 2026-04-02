@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/models/class_model.dart';
 import '../../../../core/models/class_enrollment_model.dart';
@@ -7,6 +7,7 @@ import '../../../../core/services/services_exports.dart';
 import 'add_student_to_class_page.dart';
 import '../curriculum/create_curriculum_page.dart';
 import 'class_chat_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ClassDetailPage extends StatefulWidget {
   final ClassModel classItem;
@@ -44,7 +45,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.classItem.name),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         bottom: TabBar(
           controller: _tabController,
           tabs: const [
@@ -73,7 +74,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
                   ),
                 );
               },
-              backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+              backgroundColor: AppColors.primary,
               child: const Icon(Icons.add),
             )
           : null,
@@ -82,26 +83,26 @@ class _ClassDetailPageState extends State<ClassDetailPage>
 
   Widget _buildInfoTab() {
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
         // Class Info Card
         Card(
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   widget.classItem.name,
                   style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.displaySmall,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: AppSpacing.sm),
                 Text(
                   widget.classItem.description,
-                  style: TextStyle(color: Colors.grey[600]),
+                  style: TextStyle(color: AppColors.textSecondary),
                 ),
                 const Divider(height: 24),
                 _buildInfoRow(Icons.person, 'Instructor',
@@ -123,7 +124,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: AppSpacing.lg),
 
         // Group Chat Button
         SizedBox(
@@ -154,11 +155,11 @@ class _ClassDetailPageState extends State<ClassDetailPage>
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: const Color.fromARGB(255, 130, 160, 130)),
-          const SizedBox(width: 12),
+          Icon(icon, size: AppSpacing.iconSm, color: AppColors.primary),
+          SizedBox(width: AppSpacing.md),
           Text(
             '$label: ',
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            style: const TextStyle(fontWeight: AppTypography.bold),
           ),
           Expanded(child: Text(value)),
         ],
@@ -171,16 +172,16 @@ class _ClassDetailPageState extends State<ClassDetailPage>
       children: [
         // Header with Add Button
         Container(
-          padding: const EdgeInsets.all(16),
-          color: Colors.grey[100],
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          color: AppColors.backgroundGrey,
           child: Row(
             children: [
               Expanded(
                 child: Text(
                   'Enrolled: ${widget.classItem.enrolledCount}/${widget.classItem.capacity}',
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
               ),
@@ -200,7 +201,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
                 icon: const Icon(Icons.person_add),
                 label: const Text('Add Student'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                  backgroundColor: AppColors.primary,
                 ),
               ),
             ],
@@ -225,7 +226,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
               }
 
               return ListView.builder(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 itemCount: enrollments.length,
                 itemBuilder: (context, index) {
                   final enrollment = enrollments[index];
@@ -233,10 +234,10 @@ class _ClassDetailPageState extends State<ClassDetailPage>
                     margin: const EdgeInsets.only(bottom: 12),
                     child: ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                        backgroundColor: AppColors.primary,
                         child: Text(
                           enrollment.studentName.substring(0, 1).toUpperCase(),
-                          style: const TextStyle(color: Colors.white),
+                          style: const TextStyle(color: AppColors.cardBackground),
                         ),
                       ),
                       title: Text(enrollment.studentName),
@@ -274,7 +275,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           itemCount: curriculums.length,
           itemBuilder: (context, index) {
             final curriculum = curriculums[index];
@@ -282,10 +283,10 @@ class _ClassDetailPageState extends State<ClassDetailPage>
               margin: const EdgeInsets.only(bottom: 12),
               child: ListTile(
                 leading: CircleAvatar(
-                  backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                  backgroundColor: AppColors.primary,
                   child: Text(
                     curriculum.order.toString(),
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(color: AppColors.cardBackground),
                   ),
                 ),
                 title: Text(curriculum.materialTitle),
@@ -295,7 +296,7 @@ class _ClassDetailPageState extends State<ClassDetailPage>
                     Text('Instructor: ${curriculum.instructorName}'),
                     Text(
                       'Days: ${_getDaysText(curriculum.scheduleId)}',
-                      style: const TextStyle(fontSize: 12),
+                      style: const TextStyle(fontSize: AppTypography.labelMedium),
                     ),
                   ],
                 ),

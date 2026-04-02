@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'dart:io';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/material_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class MaterialManagementPage extends StatefulWidget {
   const MaterialManagementPage({super.key});
@@ -33,11 +34,11 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Material Management'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showAddMaterialDialog(),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         icon: const Icon(Icons.add),
         label: const Text('Add Material'),
       ),
@@ -45,8 +46,8 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
         children: [
           // Search and Filter
           Container(
-            padding: const EdgeInsets.all(16),
-            color: Colors.grey[100],
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            color: AppColors.backgroundGrey,
             child: Column(
               children: [
                 TextField(
@@ -54,17 +55,17 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                     hintText: 'Search materials...',
                     prefixIcon: const Icon(Icons.search),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AppSpacing.roundedMd,
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: AppColors.background,
                   ),
                   onChanged: (value) {
                     setState(() => _searchQuery = value.toLowerCase());
                   },
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
@@ -77,11 +78,11 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                           onSelected: (selected) {
                             setState(() => _selectedCategory = category);
                           },
-                          selectedColor: const Color.fromARGB(255, 130, 160, 130),
+                          selectedColor: AppColors.primary,
                           labelStyle: TextStyle(
                             color: _selectedCategory == category
                                 ? Colors.white
-                                : Colors.black87,
+                                : AppColors.textPrimary,
                           ),
                         ),
                       );
@@ -127,12 +128,12 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.book_outlined,
-                            size: 80, color: Colors.grey[400]),
-                        const SizedBox(height: 16),
+                            size: 80, color: AppColors.border),
+                        SizedBox(height: AppSpacing.lg),
                         Text(
                           'No materials found',
                           style:
-                              TextStyle(fontSize: 18, color: Colors.grey[600]),
+                              TextStyle(fontSize: AppTypography.headlineSmall, color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -140,7 +141,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                 }
 
                 return ListView.builder(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   itemCount: materials.length,
                   itemBuilder: (context, index) {
                     final material = materials[index];
@@ -159,26 +160,26 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   decoration: BoxDecoration(
                     color: _getFileTypeColor(material.fileType)
                         .withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: AppSpacing.roundedSm,
                   ),
                   child: Icon(
                     _getFileTypeIcon(material.fileType),
                     color: _getFileTypeColor(material.fileType),
-                    size: 24,
+                    size: AppSpacing.iconMd,
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,15 +187,15 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                       Text(
                         material.title,
                         style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontSize: AppTypography.titleLarge,
+                          fontWeight: AppTypography.bold,
                         ),
                       ),
                       Text(
                         material.category,
                         style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey[600],
+                          fontSize: AppTypography.titleSmall,
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ],
@@ -203,27 +204,27 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                 _buildStatusBadge(material.isPublished),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Text(
               material.description,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: Colors.grey[700]),
+              style: TextStyle(color: AppColors.textPrimary),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Row(
               children: [
                 _buildStatChip(Icons.visibility, '${material.viewCount}'),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 _buildStatChip(Icons.download, '${material.downloadCount}'),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 _buildStatChip(
                   Icons.person,
                   material.createdByName,
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Row(
               children: [
                 Expanded(
@@ -233,7 +234,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                     label: const Text('Edit'),
                   ),
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: () => _togglePublish(material),
@@ -241,7 +242,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                       material.isPublished
                           ? Icons.visibility_off
                           : Icons.visibility,
-                      size: 18,
+                      size: AppSpacing.iconSm,
                     ),
                     label: Text(material.isPublished ? 'Unpublish' : 'Publish'),
                     style: ElevatedButton.styleFrom(
@@ -250,7 +251,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 IconButton(
                   onPressed: () => _deleteMaterial(material),
                   icon: const Icon(Icons.delete, color: Colors.red),
@@ -270,14 +271,14 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
         color: isPublished
             ? Colors.green.withValues(alpha: 0.2)
             : Colors.grey.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: AppSpacing.roundedSm,
       ),
       child: Text(
         isPublished ? 'Published' : 'Draft',
         style: TextStyle(
-          fontSize: 11,
-          color: isPublished ? Colors.green[700] : Colors.grey[700],
-          fontWeight: FontWeight.bold,
+          fontSize: AppTypography.labelSmall,
+          color: isPublished ? Colors.green[700] : AppColors.textPrimary,
+          fontWeight: AppTypography.bold,
         ),
       ),
     );
@@ -288,16 +289,16 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.grey[200],
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppSpacing.roundedMd,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: Colors.grey[700]),
-          const SizedBox(width: 4),
+          Icon(icon, size: AppSpacing.iconXs, color: AppColors.textPrimary),
+          SizedBox(width: AppSpacing.xs),
           Text(
             label,
-            style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+            style: TextStyle(fontSize: AppTypography.labelMedium, color: AppColors.textPrimary),
           ),
         ],
       ),
@@ -356,7 +357,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                     border: OutlineInputBorder(),
                   ),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 TextField(
                   controller: descController,
                   decoration: const InputDecoration(
@@ -365,7 +366,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                   ),
                   maxLines: 3,
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 DropdownButtonFormField<String>(
                   initialValue: selectedCategory,
                   decoration: const InputDecoration(
@@ -380,13 +381,13 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                     setState(() => selectedCategory = value!);
                   },
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 // File Upload Section
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.grey),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: AppSpacing.roundedSm,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -394,17 +395,17 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                       Row(
                         children: [
                           const Icon(Icons.picture_as_pdf, color: Colors.red),
-                          const SizedBox(width: 8),
+                          SizedBox(width: AppSpacing.sm),
                           const Text(
                             'PDF/Ebook File *',
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                            style: TextStyle(fontWeight: AppTypography.bold),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: AppSpacing.sm),
                       if (fileName != null)
                         Container(
-                          padding: const EdgeInsets.all(8),
+                          padding: const EdgeInsets.all(AppSpacing.sm),
                           decoration: BoxDecoration(
                             color: Colors.green.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(4),
@@ -413,11 +414,11 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                             children: [
                               const Icon(Icons.check_circle,
                                   color: Colors.green, size: 20),
-                              const SizedBox(width: 8),
+                              SizedBox(width: AppSpacing.sm),
                               Expanded(
                                 child: Text(
                                   fileName!,
-                                  style: const TextStyle(fontSize: 12),
+                                  style: const TextStyle(fontSize: AppTypography.labelMedium),
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
@@ -473,15 +474,15 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                           icon: const Icon(Icons.upload_file),
                           label: const Text('Choose PDF File'),
                         ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.xs),
                       const Text(
                         'Required: PDF only, max 50MB',
-                        style: TextStyle(fontSize: 11, color: Colors.grey),
+                        style: TextStyle(fontSize: AppTypography.labelSmall, color: Colors.grey),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 CheckboxListTile(
                   title: const Text('Publish immediately'),
                   value: publishImmediately,
@@ -495,7 +496,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                     child: Column(
                       children: [
                         CircularProgressIndicator(),
-                        SizedBox(height: 8),
+                        SizedBox(height: AppSpacing.sm),
                         Text('Uploading file...'),
                       ],
                     ),
@@ -616,7 +617,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                     border: OutlineInputBorder(),
                   ),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 TextField(
                   controller: descController,
                   decoration: const InputDecoration(
@@ -625,7 +626,7 @@ class _MaterialManagementPageState extends State<MaterialManagementPage> {
                   ),
                   maxLines: 3,
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 DropdownButtonFormField<String>(
                   initialValue: selectedCategory,
                   decoration: const InputDecoration(

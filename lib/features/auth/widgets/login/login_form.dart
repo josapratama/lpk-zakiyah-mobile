@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class LoginForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
@@ -34,16 +35,16 @@ class LoginForm extends StatelessWidget {
               hintText: 'contoh@email.com',
               prefixIcon: const Icon(Icons.email_outlined),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: Colors.grey[300]!),
+                borderRadius: AppSpacing.roundedMd,
+                borderSide: BorderSide(color: AppColors.divider!),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
                 borderSide: const BorderSide(
-                  color: Color(0xFF4CAF50),
+                  color: AppColors.primary,
                   width: 2,
                 ),
               ),
@@ -58,7 +59,7 @@ class LoginForm extends StatelessWidget {
               return null;
             },
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.lg),
 
           // Password Field
           TextFormField(
@@ -77,16 +78,16 @@ class LoginForm extends StatelessWidget {
                 onPressed: onObscurePasswordToggle,
               ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: Colors.grey[300]!),
+                borderRadius: AppSpacing.roundedMd,
+                borderSide: BorderSide(color: AppColors.divider!),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
                 borderSide: const BorderSide(
-                  color: Color(0xFF4CAF50),
+                  color: AppColors.primary,
                   width: 2,
                 ),
               ),
@@ -98,7 +99,7 @@ class LoginForm extends StatelessWidget {
               return null;
             },
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
 
           // Forgot Password
           Align(
@@ -108,8 +109,8 @@ class LoginForm extends StatelessWidget {
               child: const Text(
                 'Lupa Password?',
                 style: TextStyle(
-                  color: Color(0xFF4CAF50),
-                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                  fontWeight: AppTypography.semiBold,
                 ),
               ),
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -6,6 +6,7 @@ import 'dart:io';
 import '../../../core/services/services_exports.dart';
 import '../../../core/services/attendance/absence_request_service.dart';
 import '../../../core/models/class_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class AbsenceRequestPage extends StatefulWidget {
   const AbsenceRequestPage({super.key});
@@ -141,23 +142,23 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
         title: const Text(
           'Permohonan Izin',
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+            fontWeight: AppTypography.bold,
+            color: AppColors.cardBackground,
           ),
         ),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: AppColors.cardBackground),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Form(
                 key: _formKey,
                 child: Column(
@@ -165,21 +166,21 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
                   children: [
                     // Info Card
                     Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       decoration: BoxDecoration(
                         color: Colors.blue[50],
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AppSpacing.roundedMd,
                         border: Border.all(color: Colors.blue[100]!),
                       ),
                       child: Row(
                         children: [
                           Icon(Iconsax.info_circle, color: Colors.blue[700]),
-                          const SizedBox(width: 12),
+                          SizedBox(width: AppSpacing.md),
                           Expanded(
                             child: Text(
                               'Ajukan izin jika tidak bisa hadir. Sertakan foto bukti untuk mempercepat persetujuan.',
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: AppTypography.bodySmall,
                                 color: Colors.blue[900],
                               ),
                             ),
@@ -187,27 +188,27 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppSpacing.xxl),
 
                     // Class Selection
                     _buildClassSelection(),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
 
                     // Date Selection
                     _buildDateSelection(),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
 
                     // Reason Selection
                     _buildReasonSelection(),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
 
                     // Description
                     _buildDescription(),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
 
                     // Photo Proof
                     _buildPhotoProof(),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppSpacing.xxl),
 
                     // Submit Button
                     SizedBox(
@@ -217,10 +218,10 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
                         onPressed: _isSubmitting ? null : _submitRequest,
                         style: ElevatedButton.styleFrom(
                           backgroundColor:
-                              const Color.fromARGB(255, 130, 160, 130),
+                              AppColors.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: AppSpacing.roundedMd,
                           ),
                           elevation: 0,
                         ),
@@ -230,14 +231,14 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
                                 width: 20,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: Colors.white,
+                                  color: AppColors.cardBackground,
                                 ),
                               )
                             : const Text(
                                 'Kirim Permohonan',
                                 style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontSize: AppTypography.titleLarge,
+                                  fontWeight: AppTypography.bold,
                                 ),
                               ),
                       ),
@@ -251,10 +252,10 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
 
   Widget _buildClassSelection() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -269,32 +270,32 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(AppSpacing.sm),
                 decoration: BoxDecoration(
-                  color: Colors.purple.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppColors.accentTealSurface,
+                  borderRadius: AppSpacing.roundedSm,
                 ),
-                child: const Icon(Iconsax.book, color: Colors.purple, size: 20),
+                child: const Icon(Iconsax.book, color: AppColors.accentTeal, size: 20),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppSpacing.md),
               const Text(
                 'Pilih Kelas',
                 style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppTypography.titleLarge,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           DropdownButtonFormField<String>(
             value: _selectedClassId,
             decoration: InputDecoration(
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppSpacing.roundedSm,
               ),
               filled: true,
-              fillColor: Colors.grey[50],
+              fillColor: AppColors.backgroundGrey,
             ),
             items: _enrolledClasses.map((classItem) {
               return DropdownMenuItem(
@@ -317,10 +318,10 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
 
   Widget _buildDateSelection() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -335,25 +336,25 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(AppSpacing.sm),
                 decoration: BoxDecoration(
                   color: Colors.blue.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
                 child:
                     const Icon(Iconsax.calendar, color: Colors.blue, size: 20),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppSpacing.md),
               const Text(
                 'Tanggal Tidak Hadir',
                 style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppTypography.titleLarge,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           InkWell(
             onTap: () async {
               final date = await showDatePicker(
@@ -367,18 +368,18 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
               }
             },
             child: Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey[300]!),
-                borderRadius: BorderRadius.circular(10),
-                color: Colors.grey[50],
+                border: Border.all(color: AppColors.divider!),
+                borderRadius: AppSpacing.roundedSm,
+                color: AppColors.backgroundGrey,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     DateFormat('EEEE, dd MMMM yyyy').format(_selectedDate),
-                    style: const TextStyle(fontSize: 16),
+                    style: const TextStyle(fontSize: AppTypography.titleLarge),
                   ),
                   const Icon(Icons.arrow_drop_down),
                 ],
@@ -392,10 +393,10 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
 
   Widget _buildReasonSelection() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -410,25 +411,25 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(AppSpacing.sm),
                 decoration: BoxDecoration(
                   color: Colors.orange.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
                 child: const Icon(Iconsax.note_text,
                     color: Colors.orange, size: 20),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppSpacing.md),
               const Text(
                 'Alasan',
                 style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppTypography.titleLarge,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           Wrap(
             spacing: 8,
             children: [
@@ -450,9 +451,9 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
       onSelected: (selected) {
         setState(() => _selectedReason = value);
       },
-      selectedColor: const Color.fromARGB(255, 130, 160, 130),
+      selectedColor: AppColors.primary,
       labelStyle: TextStyle(
-        color: isSelected ? Colors.white : Colors.black87,
+        color: isSelected ? Colors.white : AppColors.textPrimary,
         fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
       ),
     );
@@ -460,10 +461,10 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
 
   Widget _buildDescription() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -478,35 +479,35 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(AppSpacing.sm),
                 decoration: BoxDecoration(
                   color: Colors.green.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
                 child: const Icon(Iconsax.message_text,
                     color: Colors.green, size: 20),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppSpacing.md),
               const Text(
                 'Keterangan',
                 style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppTypography.titleLarge,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           TextFormField(
             controller: _descriptionController,
             maxLines: 4,
             decoration: InputDecoration(
               hintText: 'Jelaskan alasan tidak hadir...',
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppSpacing.roundedSm,
               ),
               filled: true,
-              fillColor: Colors.grey[50],
+              fillColor: AppColors.backgroundGrey,
             ),
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
@@ -522,10 +523,10 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
 
   Widget _buildPhotoProof() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -540,27 +541,27 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(AppSpacing.sm),
                 decoration: BoxDecoration(
                   color: Colors.red.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
                 child: const Icon(Iconsax.camera, color: Colors.red, size: 20),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppSpacing.md),
               const Text(
                 'Foto Bukti',
                 style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppTypography.titleLarge,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           if (_proofImage != null) ...[
             ClipRRect(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: AppSpacing.roundedSm,
               child: Image.file(
                 _proofImage!,
                 height: 200,
@@ -568,7 +569,7 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
                 fit: BoxFit.cover,
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
           ],
           SizedBox(
             width: double.infinity,
@@ -577,9 +578,9 @@ class _AbsenceRequestPageState extends State<AbsenceRequestPage> {
               icon: const Icon(Iconsax.camera),
               label: Text(_proofImage == null ? 'Ambil Foto' : 'Ganti Foto'),
               style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
               ),
             ),

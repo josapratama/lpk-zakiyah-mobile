@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/providers/language_provider.dart';
@@ -6,6 +6,7 @@ import '../widgets/forgot_password/forgot_password_header.dart';
 import '../widgets/forgot_password/forgot_password_form.dart';
 import '../widgets/forgot_password/forgot_password_button.dart';
 import '../widgets/forgot_password/forgot_password_success.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
@@ -88,8 +89,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
       SnackBar(
         content: Row(
           children: [
-            const Icon(Icons.check_circle, color: Colors.white),
-            const SizedBox(width: 12),
+            const Icon(Icons.check_circle, color: AppColors.cardBackground),
+            SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
                 isIndonesian
@@ -102,7 +103,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
         backgroundColor: Colors.green[600],
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: AppSpacing.roundedSm,
         ),
       ),
     );
@@ -113,15 +114,15 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
       SnackBar(
         content: Row(
           children: [
-            const Icon(Icons.error_outline, color: Colors.white),
-            const SizedBox(width: 12),
+            const Icon(Icons.error_outline, color: AppColors.cardBackground),
+            SizedBox(width: AppSpacing.md),
             Expanded(child: Text(message)),
           ],
         ),
         backgroundColor: Colors.red[600],
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: AppSpacing.roundedSm,
         ),
       ),
     );
@@ -139,9 +140,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF4CAF50),
+              AppColors.primary,
               Color(0xFF66BB6A),
-              Color(0xFF81C784),
+              AppColors.primaryLight,
             ],
           ),
         ),
@@ -156,10 +157,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                     Container(
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AppSpacing.roundedMd,
                       ),
                       child: IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Colors.white),
+                        icon: const Icon(Icons.arrow_back, color: AppColors.cardBackground),
                         onPressed: () => Navigator.pop(context),
                       ),
                     ),
@@ -171,7 +172,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
               Expanded(
                 child: Container(
                   decoration: const BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.cardBackground,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(30),
                       topRight: Radius.circular(30),
@@ -188,7 +189,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              const SizedBox(height: 20),
+                              SizedBox(height: AppSpacing.xl),
 
                               // Content based on state
                               if (!_emailSent) ...[
@@ -199,7 +200,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                   emailController: _emailController,
                                   isIndonesian: isIndonesian,
                                 ),
-                                const SizedBox(height: 32),
+                                SizedBox(height: AppSpacing.xxxl),
                                 ForgotPasswordButton(
                                   isLoading: _isLoading,
                                   onPressed: _sendResetEmail,
@@ -222,7 +223,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                 ),
                               ],
 
-                              const SizedBox(height: 24),
+                              SizedBox(height: AppSpacing.xxl),
 
                               // Back to Login Link
                               if (!_emailSent)
@@ -233,9 +234,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                         ? 'Kembali ke Login'
                                         : 'Back to Login',
                                     style: const TextStyle(
-                                      color: Color(0xFF4CAF50),
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14,
+                                      color: AppColors.primary,
+                                      fontWeight: AppTypography.semiBold,
+                                      fontSize: AppTypography.titleSmall,
                                     ),
                                   ),
                                 ),
@@ -244,10 +245,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
 
                               // Info Box
                               Container(
-                                padding: const EdgeInsets.all(16),
+                                padding: const EdgeInsets.all(AppSpacing.lg),
                                 decoration: BoxDecoration(
                                   color: Colors.green[50],
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: AppSpacing.roundedMd,
                                   border: Border.all(
                                     color: Colors.green[100]!,
                                     width: 1,
@@ -258,16 +259,16 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>
                                     Icon(
                                       Icons.info_outline_rounded,
                                       color: Colors.green[700],
-                                      size: 24,
+                                      size: AppSpacing.iconMd,
                                     ),
-                                    const SizedBox(width: 12),
+                                    SizedBox(width: AppSpacing.md),
                                     Expanded(
                                       child: Text(
                                         isIndonesian
                                             ? 'Jika tidak menerima email, cek folder spam atau kirim ulang setelah beberapa menit'
                                             : 'If you don\'t receive the email, check your spam folder or resend after a few minutes',
                                         style: TextStyle(
-                                          fontSize: 12,
+                                          fontSize: AppTypography.labelMedium,
                                           color: Colors.green[900],
                                           height: 1.4,
                                         ),

@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorWelcomeSection extends StatelessWidget {
   const InstructorWelcomeSection({super.key});
@@ -9,33 +10,33 @@ class InstructorWelcomeSection extends StatelessWidget {
     final user = FirebaseAuth.instance.currentUser;
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [
-            Color.fromARGB(255, 130, 160, 130),
-            Color.fromARGB(255, 100, 140, 100),
+            AppColors.primary,
+            AppColors.primaryDark,
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppSpacing.roundedLg,
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 30,
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.background,
             child: Text(
               user?.displayName?.substring(0, 1).toUpperCase() ?? 'I',
               style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Color.fromARGB(255, 130, 160, 130),
+                fontSize: AppTypography.displaySmall,
+                fontWeight: AppTypography.bold,
+                color: AppColors.primary,
               ),
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: AppSpacing.lg),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,15 +45,15 @@ class InstructorWelcomeSection extends StatelessWidget {
                   'Welcome back, Instructor',
                   style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 14,
+                    fontSize: AppTypography.titleSmall,
                   ),
                 ),
                 Text(
                   user?.displayName ?? 'Instructor',
                   style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
+                    color: AppColors.cardBackground,
+                    fontSize: AppTypography.headlineMedium,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
               ],

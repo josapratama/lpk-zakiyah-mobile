@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onRefresh;
@@ -18,7 +19,7 @@ class InstructorAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       title: const Text('Instructor Dashboard'),
-      backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+      backgroundColor: AppColors.primary,
       elevation: 0,
       actions: [
         IconButton(

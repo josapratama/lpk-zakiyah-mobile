@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../core/models/schedule_model.dart';
 import '../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class PublicEventAttendanceFormPage extends StatefulWidget {
   final String scheduleId;
@@ -91,7 +92,7 @@ class _PublicEventAttendanceFormPageState
       return Scaffold(
         appBar: AppBar(
           title: const Text('Event Attendance'),
-          backgroundColor: Colors.purple,
+          backgroundColor: AppColors.accentTeal,
         ),
         body: const Center(child: CircularProgressIndicator()),
       );
@@ -101,22 +102,22 @@ class _PublicEventAttendanceFormPageState
       return Scaffold(
         appBar: AppBar(
           title: const Text('Event Attendance'),
-          backgroundColor: Colors.purple,
+          backgroundColor: AppColors.accentTeal,
         ),
         body: Center(
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(AppSpacing.xxl),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Icons.error_outline, size: 80, color: Colors.red[300]),
-                const SizedBox(height: 24),
+                SizedBox(height: AppSpacing.xxl),
                 Text(
                   _errorMessage ?? 'Event tidak tersedia',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 16),
+                  style: const TextStyle(fontSize: AppTypography.titleLarge),
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: AppSpacing.xxl),
                 ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   child: const Text('Kembali'),
@@ -131,29 +132,29 @@ class _PublicEventAttendanceFormPageState
     return Scaffold(
       appBar: AppBar(
         title: const Text('Form Kehadiran Event'),
-        backgroundColor: Colors.purple,
+        backgroundColor: AppColors.accentTeal,
       ),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
             // Event Info Card
             Card(
-              color: Colors.purple[50],
+              color: AppColors.primarySurface,
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       _schedule!.title,
                       style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
+                        fontSize: AppTypography.headlineMedium,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: AppSpacing.sm),
                     Text(_schedule!.description),
                     const Divider(height: 24),
                     _buildEventInfo(
@@ -180,38 +181,38 @@ class _PublicEventAttendanceFormPageState
                 ),
               ),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.xxl),
 
             // Warning Card
             Card(
               color: Colors.orange[50],
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Row(
                   children: [
                     Icon(Icons.warning_amber, color: Colors.orange[700]),
-                    const SizedBox(width: 12),
+                    SizedBox(width: AppSpacing.md),
                     const Expanded(
                       child: Text(
                         'Pastikan data yang Anda isi benar dan lengkap. Data ini akan digunakan untuk pembuatan sertifikat.',
-                        style: TextStyle(fontSize: 13),
+                        style: TextStyle(fontSize: AppTypography.bodySmall),
                       ),
                     ),
                   ],
                 ),
               ),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.xxl),
 
             // Form Title
             const Text(
               'Data Peserta',
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontSize: AppTypography.headlineSmall,
+                fontWeight: AppTypography.bold,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Full Name
             TextFormField(
@@ -232,7 +233,7 @@ class _PublicEventAttendanceFormPageState
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Email
             TextFormField(
@@ -255,7 +256,7 @@ class _PublicEventAttendanceFormPageState
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Phone Number
             TextFormField(
@@ -277,7 +278,7 @@ class _PublicEventAttendanceFormPageState
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Address
             TextFormField(
@@ -300,7 +301,7 @@ class _PublicEventAttendanceFormPageState
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // School Origin
             TextFormField(
@@ -318,7 +319,7 @@ class _PublicEventAttendanceFormPageState
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Birth Place
             TextFormField(
@@ -336,7 +337,7 @@ class _PublicEventAttendanceFormPageState
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Birth Date
             InkWell(
@@ -360,7 +361,7 @@ class _PublicEventAttendanceFormPageState
                 ),
               ),
             ),
-            const SizedBox(height: 32),
+            SizedBox(height: AppSpacing.xxxl),
 
             // Submit Button
             SizedBox(
@@ -368,25 +369,25 @@ class _PublicEventAttendanceFormPageState
               child: ElevatedButton(
                 onPressed: _isSubmitting ? null : _submitAttendance,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
+                  backgroundColor: AppColors.accentTeal,
                 ),
                 child: _isSubmitting
-                    ? const CircularProgressIndicator(color: Colors.white)
+                    ? const CircularProgressIndicator(color: AppColors.cardBackground)
                     : const Text(
                         'Submit Kehadiran',
-                        style: TextStyle(fontSize: 16),
+                        style: TextStyle(fontSize: AppTypography.titleLarge),
                       ),
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Privacy Note
             Text(
               'Dengan mengisi formulir ini, Anda menyetujui bahwa data yang Anda berikan akan digunakan untuk keperluan administrasi event dan pembuatan sertifikat.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey[600],
+                fontSize: AppTypography.labelMedium,
+                color: AppColors.textSecondary,
               ),
             ),
           ],
@@ -400,11 +401,11 @@ class _PublicEventAttendanceFormPageState
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: Colors.grey[700]),
-          const SizedBox(width: 8),
+          Icon(icon, size: AppSpacing.iconSm, color: AppColors.textPrimary),
+          SizedBox(width: AppSpacing.sm),
           Text(
             '$label: ',
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            style: const TextStyle(fontWeight: AppTypography.bold),
           ),
           Expanded(child: Text(value)),
         ],
@@ -491,7 +492,7 @@ class _PublicEventAttendanceFormPageState
             title: Row(
               children: [
                 Icon(Icons.check_circle, color: Colors.green[700], size: 32),
-                const SizedBox(width: 12),
+                SizedBox(width: AppSpacing.md),
                 const Text('Berhasil!'),
               ],
             ),
@@ -501,27 +502,27 @@ class _PublicEventAttendanceFormPageState
               children: [
                 const Text(
                   'Kehadiran Anda telah tercatat.',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  style: TextStyle(fontWeight: AppTypography.bold),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 const Text(
                   'Terima kasih telah menghadiri event ini. Sertifikat akan dikirimkan ke email Anda setelah event selesai.',
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   decoration: BoxDecoration(
                     color: Colors.blue[50],
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: AppSpacing.roundedSm,
                   ),
                   child: Row(
                     children: [
                       Icon(Icons.info, color: Colors.blue[700], size: 20),
-                      const SizedBox(width: 8),
+                      SizedBox(width: AppSpacing.sm),
                       const Expanded(
                         child: Text(
                           'Pastikan email Anda aktif untuk menerima sertifikat.',
-                          style: TextStyle(fontSize: 12),
+                          style: TextStyle(fontSize: AppTypography.labelMedium),
                         ),
                       ),
                     ],
@@ -536,7 +537,7 @@ class _PublicEventAttendanceFormPageState
                   Navigator.pop(context); // Close form page
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
+                  backgroundColor: AppColors.accentTeal,
                 ),
                 child: const Text('Selesai'),
               ),

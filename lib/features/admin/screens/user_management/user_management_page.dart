@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/user_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class UserManagementPage extends StatefulWidget {
   const UserManagementPage({super.key});
@@ -34,7 +35,7 @@ class _UserManagementPageState extends State<UserManagementPage>
     return Scaffold(
       appBar: AppBar(
         title: const Text('User Management'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         bottom: TabBar(
           controller: _tabController,
           tabs: const [
@@ -73,11 +74,11 @@ class _UserManagementPageState extends State<UserManagementPage>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Icons.check_circle_outline,
-                    size: 80, color: Colors.grey[400]),
-                const SizedBox(height: 16),
+                    size: 80, color: AppColors.border),
+                SizedBox(height: AppSpacing.lg),
                 Text(
                   'No pending registrations',
-                  style: TextStyle(fontSize: 18, color: Colors.grey[600]),
+                  style: TextStyle(fontSize: AppTypography.headlineSmall, color: AppColors.textSecondary),
                 ),
               ],
             ),
@@ -85,7 +86,7 @@ class _UserManagementPageState extends State<UserManagementPage>
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           itemCount: pendingUsers.length,
           itemBuilder: (context, index) {
             final user = pendingUsers[index];
@@ -100,7 +101,7 @@ class _UserManagementPageState extends State<UserManagementPage>
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -112,11 +113,11 @@ class _UserManagementPageState extends State<UserManagementPage>
                     user.displayName.substring(0, 1).toUpperCase(),
                     style: TextStyle(
                       color: Colors.orange[700],
-                      fontWeight: FontWeight.bold,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,15 +125,15 @@ class _UserManagementPageState extends State<UserManagementPage>
                       Text(
                         user.displayName,
                         style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontSize: AppTypography.titleLarge,
+                          fontWeight: AppTypography.bold,
                         ),
                       ),
                       Text(
                         user.email,
                         style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey[600],
+                          fontSize: AppTypography.titleSmall,
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ],
@@ -144,22 +145,22 @@ class _UserManagementPageState extends State<UserManagementPage>
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Row(
               children: [
                 _buildInfoChip(Icons.person, user.userType),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 _buildInfoChip(Icons.phone, user.phoneNumber ?? 'N/A'),
               ],
             ),
             if (user.registrationDate != null) ...[
-              const SizedBox(height: 8),
+              SizedBox(height: AppSpacing.sm),
               Text(
                 'Registered: ${_formatDate(user.registrationDate!)}',
-                style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                style: TextStyle(fontSize: AppTypography.labelMedium, color: AppColors.textSecondary),
               ),
             ],
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Row(
               children: [
                 Expanded(
@@ -173,7 +174,7 @@ class _UserManagementPageState extends State<UserManagementPage>
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () => _rejectUser(user),
@@ -198,8 +199,8 @@ class _UserManagementPageState extends State<UserManagementPage>
       children: [
         // Filter and Search
         Container(
-          padding: const EdgeInsets.all(16),
-          color: Colors.grey[100],
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          color: AppColors.backgroundGrey,
           child: Column(
             children: [
               TextField(
@@ -207,17 +208,17 @@ class _UserManagementPageState extends State<UserManagementPage>
                   hintText: 'Search users...',
                   prefixIcon: const Icon(Icons.search),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: AppSpacing.roundedMd,
                     borderSide: BorderSide.none,
                   ),
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: AppColors.background,
                 ),
                 onChanged: (value) {
                   setState(() => _searchQuery = value.toLowerCase());
                 },
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: AppSpacing.md),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
@@ -271,7 +272,7 @@ class _UserManagementPageState extends State<UserManagementPage>
               }
 
               return ListView.builder(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 itemCount: users.length,
                 itemBuilder: (context, index) {
                   final user = users[index];
@@ -295,7 +296,7 @@ class _UserManagementPageState extends State<UserManagementPage>
             user.displayName.substring(0, 1).toUpperCase(),
             style: TextStyle(
               color: _getStatusColor(user.status),
-              fontWeight: FontWeight.bold,
+              fontWeight: AppTypography.bold,
             ),
           ),
         ),
@@ -304,11 +305,11 @@ class _UserManagementPageState extends State<UserManagementPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(user.email),
-            const SizedBox(height: 4),
+            SizedBox(height: AppSpacing.xs),
             Row(
               children: [
                 _buildStatusBadge(user.role),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 _buildStatusBadge(user.status),
               ],
             ),
@@ -343,9 +344,9 @@ class _UserManagementPageState extends State<UserManagementPage>
         onSelected: (selected) {
           setState(() => _filterStatus = value);
         },
-        selectedColor: const Color.fromARGB(255, 130, 160, 130),
+        selectedColor: AppColors.primary,
         labelStyle: TextStyle(
-          color: isSelected ? Colors.white : Colors.black87,
+          color: isSelected ? Colors.white : AppColors.textPrimary,
         ),
       ),
     );
@@ -356,16 +357,16 @@ class _UserManagementPageState extends State<UserManagementPage>
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.grey[200],
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppSpacing.roundedMd,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: Colors.grey[700]),
-          const SizedBox(width: 4),
+          Icon(icon, size: AppSpacing.iconXs, color: AppColors.textPrimary),
+          SizedBox(width: AppSpacing.xs),
           Text(
             label,
-            style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+            style: TextStyle(fontSize: AppTypography.labelMedium, color: AppColors.textPrimary),
           ),
         ],
       ),
@@ -377,14 +378,14 @@ class _UserManagementPageState extends State<UserManagementPage>
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
         color: _getStatusColor(status).withOpacity(0.2),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: AppSpacing.roundedSm,
       ),
       child: Text(
         status,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.labelSmall,
           color: _getStatusColor(status),
-          fontWeight: FontWeight.bold,
+          fontWeight: AppTypography.bold,
         ),
       ),
     );
@@ -401,7 +402,7 @@ class _UserManagementPageState extends State<UserManagementPage>
       case 'suspended':
         return Colors.grey;
       case 'admin':
-        return const Color.fromARGB(255, 130, 160, 130);
+        return AppColors.primary;
       case 'user':
         return Colors.blue;
       default:
@@ -457,7 +458,7 @@ class _UserManagementPageState extends State<UserManagementPage>
             width: 100,
             child: Text(
               '$label:',
-              style: const TextStyle(fontWeight: FontWeight.bold),
+              style: const TextStyle(fontWeight: AppTypography.bold),
             ),
           ),
           Expanded(child: Text(value)),
@@ -501,7 +502,7 @@ class _UserManagementPageState extends State<UserManagementPage>
           mainAxisSize: MainAxisSize.min,
           children: [
             Text('Are you sure you want to reject ${user.displayName}?'),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             TextField(
               controller: reasonController,
               decoration: const InputDecoration(
@@ -701,7 +702,7 @@ class _UserManagementPageState extends State<UserManagementPage>
           mainAxisSize: MainAxisSize.min,
           children: [
             Text('Suspend ${user.displayName}?'),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             TextField(
               controller: reasonController,
               decoration: const InputDecoration(

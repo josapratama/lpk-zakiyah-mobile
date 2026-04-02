@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../../core/models/curriculum_model.dart';
 import '../../../../core/models/material_model.dart';
 import '../../../../core/models/user_model.dart';
 import '../../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class CreateCurriculumPage extends StatefulWidget {
   final String classId;
@@ -85,35 +86,35 @@ class _CreateCurriculumPageState extends State<CreateCurriculumPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Add Curriculum'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
       ),
       body: _isLoadingData
           ? const Center(child: CircularProgressIndicator())
           : Form(
               key: _formKey,
               child: ListView(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 children: [
                   // Info Card
                   Card(
                     color: Colors.blue[50],
                     child: Padding(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(AppSpacing.md),
                       child: Row(
                         children: [
                           Icon(Icons.info, color: Colors.blue[700], size: 20),
-                          const SizedBox(width: 8),
+                          SizedBox(width: AppSpacing.sm),
                           const Expanded(
                             child: Text(
                               'Pilih Material, Instructor, dan Hari untuk materi ini',
-                              style: TextStyle(fontSize: 13),
+                              style: TextStyle(fontSize: AppTypography.bodySmall),
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
 
                   // Order
                   TextFormField(
@@ -135,7 +136,7 @@ class _CreateCurriculumPageState extends State<CreateCurriculumPage> {
                       return null;
                     },
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
 
                   // Material Selection
                   DropdownButtonFormField<String>(
@@ -184,10 +185,10 @@ class _CreateCurriculumPageState extends State<CreateCurriculumPage> {
                       child: Text(
                         'Belum ada material. Buat material dulu.',
                         style:
-                            TextStyle(color: Colors.orange[700], fontSize: 12),
+                            TextStyle(color: Colors.orange[700], fontSize: AppTypography.labelMedium),
                       ),
                     ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
 
                   // Instructor Selection
                   DropdownButtonFormField<String>(
@@ -236,17 +237,17 @@ class _CreateCurriculumPageState extends State<CreateCurriculumPage> {
                       child: Text(
                         'Belum ada instructor. Approve user dengan role instructor dulu.',
                         style:
-                            TextStyle(color: Colors.orange[700], fontSize: 12),
+                            TextStyle(color: Colors.orange[700], fontSize: AppTypography.labelMedium),
                       ),
                     ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
 
                   // Day Selection
                   const Text(
                     'Schedule Days *',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: AppTypography.titleLarge, fontWeight: AppTypography.bold),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -265,7 +266,7 @@ class _CreateCurriculumPageState extends State<CreateCurriculumPage> {
                             }
                           });
                         },
-                        selectedColor: const Color.fromARGB(255, 130, 160, 130),
+                        selectedColor: AppColors.primary,
                         labelStyle: TextStyle(
                           color: isSelected ? Colors.white : Colors.black,
                         ),
@@ -277,10 +278,10 @@ class _CreateCurriculumPageState extends State<CreateCurriculumPage> {
                       padding: EdgeInsets.only(top: 8),
                       child: Text(
                         'Please select at least one day',
-                        style: TextStyle(color: Colors.red, fontSize: 12),
+                        style: TextStyle(color: Colors.red, fontSize: AppTypography.labelMedium),
                       ),
                     ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: AppSpacing.xxl),
 
                   // Submit Button
                   SizedBox(
@@ -292,10 +293,10 @@ class _CreateCurriculumPageState extends State<CreateCurriculumPage> {
                           ? null
                           : _submit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                        backgroundColor: AppColors.primary,
                       ),
                       child: _isLoading
-                          ? const CircularProgressIndicator(color: Colors.white)
+                          ? const CircularProgressIndicator(color: AppColors.cardBackground)
                           : const Text('Add Curriculum'),
                     ),
                   ),

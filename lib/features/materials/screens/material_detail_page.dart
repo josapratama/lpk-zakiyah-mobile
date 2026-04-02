@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/material_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class MaterialDetailPage extends StatefulWidget {
   final MaterialModel material;
@@ -34,7 +35,7 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Material Details'),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -43,10 +44,10 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
             // Header Card
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.all(AppSpacing.xxl),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [const Color(0xFF4CAF50), Colors.green[700]!],
+                  colors: [AppColors.primary, Colors.green[700]!],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -55,37 +56,37 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     decoration: BoxDecoration(
                       color: Colors.white.withAlpha(50),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AppSpacing.roundedMd,
                     ),
                     child: Icon(
                       _getFileTypeIcon(widget.material.fileType),
-                      size: 48,
-                      color: Colors.white,
+                      size: AppSpacing.iconXxl,
+                      color: AppColors.cardBackground,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   Text(
                     widget.material.title,
                     style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      fontSize: AppTypography.displaySmall,
+                      fontWeight: AppTypography.bold,
+                      color: AppColors.cardBackground,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
                       color: Colors.white.withAlpha(50),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: AppSpacing.roundedFull,
                     ),
                     child: Text(
                       widget.material.category,
-                      style: const TextStyle(color: Colors.white, fontSize: 14),
+                      style: const TextStyle(color: AppColors.cardBackground, fontSize: AppTypography.titleSmall),
                     ),
                   ),
                 ],
@@ -93,7 +94,7 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
             ),
             // Content
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -108,7 +109,7 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
                           Colors.blue,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: _buildStatCard(
                           Icons.download,
@@ -119,25 +120,25 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: AppSpacing.xxl),
                   // Description
                   const Text(
                     'Description',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: AppTypography.headlineSmall, fontWeight: AppTypography.bold),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Text(
                     widget.material.description,
                     style: TextStyle(
-                        fontSize: 16, color: Colors.grey[700], height: 1.5),
+                        fontSize: AppTypography.titleLarge, color: AppColors.textPrimary, height: 1.5),
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: AppSpacing.xxl),
                   // Details
                   const Text(
                     'Details',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: AppTypography.headlineSmall, fontWeight: AppTypography.bold),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   _buildDetailRow(Icons.person, 'Created by',
                       widget.material.createdByName),
                   _buildDetailRow(
@@ -157,7 +158,7 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
                     'File type',
                     widget.material.fileType.toUpperCase(),
                   ),
-                  const SizedBox(height: 32),
+                  SizedBox(height: AppSpacing.xxxl),
                   // Action Buttons
                   SizedBox(
                     width: double.infinity,
@@ -167,15 +168,15 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
                       icon: const Icon(Icons.download),
                       label: const Text('Download Material'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF4CAF50),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: AppSpacing.roundedMd,
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   SizedBox(
                     width: double.infinity,
                     height: 50,
@@ -184,10 +185,10 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
                       icon: const Icon(Icons.visibility),
                       label: const Text('View Material'),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF4CAF50),
-                        side: const BorderSide(color: Color(0xFF4CAF50)),
+                        foregroundColor: AppColors.primary,
+                        side: const BorderSide(color: AppColors.primary),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: AppSpacing.roundedMd,
                         ),
                       ),
                     ),
@@ -204,21 +205,21 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
   Widget _buildStatCard(
       IconData icon, String value, String label, Color color) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: color.withAlpha(25),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppSpacing.roundedMd,
       ),
       child: Column(
         children: [
           Icon(icon, color: color, size: 32),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           Text(
             value,
             style: TextStyle(
-                fontSize: 24, fontWeight: FontWeight.bold, color: color),
+                fontSize: AppTypography.displaySmall, fontWeight: AppTypography.bold, color: color),
           ),
-          Text(label, style: TextStyle(fontSize: 14, color: Colors.grey[600])),
+          Text(label, style: TextStyle(fontSize: AppTypography.titleSmall, color: AppColors.textSecondary)),
         ],
       ),
     );
@@ -229,16 +230,16 @@ class _MaterialDetailPageState extends State<MaterialDetailPage> {
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: Colors.grey[600]),
-          const SizedBox(width: 12),
+          Icon(icon, size: AppSpacing.iconSm, color: AppColors.textSecondary),
+          SizedBox(width: AppSpacing.md),
           Text(
             '$label: ',
-            style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+            style: TextStyle(fontSize: AppTypography.titleSmall, color: AppColors.textSecondary),
           ),
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              style: const TextStyle(fontSize: AppTypography.titleSmall, fontWeight: AppTypography.medium),
             ),
           ),
         ],

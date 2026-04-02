@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/recurring_schedule_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorSchedulePage extends StatefulWidget {
   const InstructorSchedulePage({super.key});
@@ -59,13 +60,13 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
         title: const Text(
           'My Schedule',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: AppTypography.bold),
         ),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         elevation: 0,
       ),
       body: _isLoading
@@ -75,7 +76,7 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
               : RefreshIndicator(
                   onRefresh: _loadSchedules,
                   child: ListView.builder(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     itemCount: _schedules.length,
                     itemBuilder: (context, index) {
                       return _buildScheduleCard(_schedules[index]);
@@ -90,20 +91,20 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Iconsax.calendar_1, size: 80, color: Colors.grey[400]),
-          const SizedBox(height: 16),
+          Icon(Iconsax.calendar_1, size: 80, color: AppColors.border),
+          SizedBox(height: AppSpacing.lg),
           Text(
             'No Schedule Yet',
             style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.grey[600],
+              fontSize: AppTypography.headlineMedium,
+              fontWeight: AppTypography.bold,
+              color: AppColors.textSecondary,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           Text(
             'Your teaching schedule will appear here',
-            style: TextStyle(color: Colors.grey[500]),
+            style: TextStyle(color: AppColors.textSecondary),
           ),
         ],
       ),
@@ -116,11 +117,11 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedLg,
         border: Border.all(
           color: isActive
-              ? const Color(0xFF4CAF50).withValues(alpha: 0.3)
+              ? AppColors.primary.withValues(alpha: 0.3)
               : Colors.grey.withValues(alpha: 0.2),
           width: 2,
         ),
@@ -136,10 +137,10 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
         children: [
           // Header
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
               color: isActive
-                  ? const Color(0xFF4CAF50).withValues(alpha: 0.1)
+                  ? AppColors.primary.withValues(alpha: 0.1)
                   : Colors.grey.withValues(alpha: 0.1),
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(14),
@@ -149,18 +150,18 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   decoration: BoxDecoration(
-                    color: isActive ? const Color(0xFF4CAF50) : Colors.grey,
-                    borderRadius: BorderRadius.circular(12),
+                    color: isActive ? AppColors.primary : Colors.grey,
+                    borderRadius: AppSpacing.roundedMd,
                   ),
                   child: const Icon(
                     Iconsax.book_1,
-                    color: Colors.white,
-                    size: 24,
+                    color: AppColors.cardBackground,
+                    size: AppSpacing.iconMd,
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,21 +169,21 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
                       Text(
                         schedule.className,
                         style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontSize: AppTypography.headlineSmall,
+                          fontWeight: AppTypography.bold,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.xs),
                       Row(
                         children: [
                           Icon(Iconsax.location,
-                              size: 14, color: Colors.grey[600]),
-                          const SizedBox(width: 4),
+                              size: AppSpacing.iconXs, color: AppColors.textSecondary),
+                          SizedBox(width: AppSpacing.xs),
                           Text(
                             schedule.roomName ?? 'No room',
                             style: TextStyle(
-                              fontSize: 13,
-                              color: Colors.grey[600],
+                              fontSize: AppTypography.bodySmall,
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ],
@@ -195,14 +196,14 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: isActive ? Colors.green : Colors.grey,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: AppSpacing.roundedFull,
                   ),
                   child: Text(
                     schedule.status.toUpperCase(),
                     style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      fontSize: AppTypography.labelSmall,
+                      fontWeight: AppTypography.bold,
+                      color: AppColors.cardBackground,
                     ),
                   ),
                 ),
@@ -212,7 +213,7 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
 
           // Body
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               children: [
                 _buildInfoRow(
@@ -221,19 +222,19 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
                   schedule.getDayNamesIndonesian(),
                   Colors.blue,
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 _buildInfoRow(
                   Iconsax.clock,
                   'Time',
                   '${schedule.startTime} - ${schedule.endTime}',
                   Colors.orange,
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 _buildInfoRow(
                   Iconsax.calendar_tick,
                   'Period',
                   '${_formatDate(schedule.validFrom)} - ${_formatDate(schedule.validUntil)}',
-                  Colors.purple,
+                  AppColors.accentTeal,
                 ),
               ],
             ),
@@ -247,14 +248,14 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
     return Row(
       children: [
         Container(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(AppSpacing.sm),
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: AppSpacing.roundedSm,
           ),
-          child: Icon(icon, size: 20, color: color),
+          child: Icon(icon, size: AppSpacing.iconSm, color: color),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: AppSpacing.md),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -262,17 +263,17 @@ class _InstructorSchedulePageState extends State<InstructorSchedulePage> {
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey[600],
-                  fontWeight: FontWeight.w500,
+                  fontSize: AppTypography.labelMedium,
+                  color: AppColors.textSecondary,
+                  fontWeight: AppTypography.medium,
                 ),
               ),
               const SizedBox(height: 2),
               Text(
                 value,
                 style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+                  fontSize: AppTypography.titleSmall,
+                  fontWeight: AppTypography.semiBold,
                 ),
               ),
             ],

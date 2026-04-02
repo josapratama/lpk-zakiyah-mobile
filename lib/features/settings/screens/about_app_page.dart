@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class AboutAppPage extends StatelessWidget {
   @override
@@ -6,7 +7,7 @@ class AboutAppPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Tentang Aplikasi'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -30,15 +31,15 @@ class AboutAppPage extends StatelessWidget {
                   child: Icon(
                     Icons.info_outline,
                     size: 100,
-                    color: const Color.fromARGB(255, 130, 160, 130),
+                    color: AppColors.primary,
                   ),
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
                 Text(
                   'Tentang Aplikasi',
                   style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.normal,
+                    fontSize: AppTypography.displaySmall,
+                    fontWeight: AppTypography.regular,
                     color: Colors.black,
                   ),
                 ),
@@ -46,19 +47,19 @@ class AboutAppPage extends StatelessWidget {
                 Text(
                   'Aplikasi ini dirancang untuk membantu pengelolaan absensi, komunikasi antar pengguna, dan memberikan informasi penting terkait aktivitas harian.',
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.normal,
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.regular,
                     color: Colors.black,
                   ),
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Fitur Utama
                 Text(
                   'Fitur Utama:',
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.headlineSmall,
+                    fontWeight: AppTypography.bold,
                     color: Colors.black,
                   ),
                 ),
@@ -79,14 +80,14 @@ class AboutAppPage extends StatelessWidget {
 
                 _buildFeatureItem('Pengingat Tugas',
                     'Fitur untuk mengingatkan pengguna mengenai tugas atau deadline penting.'),
-                SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Informasi Versi
                 Text(
                   'Versi Aplikasi:',
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.headlineSmall,
+                    fontWeight: AppTypography.bold,
                     color: Colors.black,
                   ),
                 ),
@@ -94,33 +95,33 @@ class AboutAppPage extends StatelessWidget {
                 Text(
                   'Version 1.1.0',
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.normal,
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.regular,
                     color: Colors.black,
                   ),
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Kontak Pengembang
                 Text(
                   'Hubungi Pengembang:',
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.headlineSmall,
+                    fontWeight: AppTypography.bold,
                     color: const Color.fromARGB(255, 0, 0, 0),
                   ),
                 ),
                 SizedBox(height: 10),
                 _buildContactInfo('Email', 'Lkp Zakiyah@gmail.com'),
                 _buildContactInfo('Website', 'www.LKP ZAKIYAH.com'),
-                SizedBox(height: 20),
+                SizedBox(height: AppSpacing.xl),
 
                 // Disclaimer
                 Text(
                   'Disclaimer:',
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.headlineSmall,
+                    fontWeight: AppTypography.bold,
                     color: Colors.black,
                   ),
                 ),
@@ -128,8 +129,8 @@ class AboutAppPage extends StatelessWidget {
                 Text(
                   'Aplikasi ini dibuat untuk mempermudah pengelolaan absensi, namun kami tidak bertanggung jawab atas kesalahan data atau penggunaan aplikasi.',
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.normal,
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.regular,
                     color: Colors.black,
                   ),
                 ),
@@ -147,7 +148,7 @@ class AboutAppPage extends StatelessWidget {
       child: Card(
         color: Colors.white.withOpacity(0.8),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: AppSpacing.roundedSm,
         ),
         elevation: 5,
         child: Padding(
@@ -159,7 +160,7 @@ class AboutAppPage extends StatelessWidget {
               Expanded(
                 child: Text(
                   '$title: $description',
-                  style: TextStyle(fontSize: 16, color: Colors.black),
+                  style: TextStyle(fontSize: AppTypography.titleLarge, color: Colors.black),
                 ),
               ),
             ],
@@ -179,7 +180,7 @@ class AboutAppPage extends StatelessWidget {
         child: Text(
           '$label: $info',
           style: TextStyle(
-            fontSize: 16,
+            fontSize: AppTypography.titleLarge,
             color: Colors.grey,
             decoration: TextDecoration.underline,
           ),

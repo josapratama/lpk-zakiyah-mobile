@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../../core/services/services_exports.dart';
 import 'qr_debug_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class QRSettingsPage extends StatefulWidget {
   const QRSettingsPage({super.key});
@@ -97,7 +98,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+              backgroundColor: AppColors.primary,
             ),
             child: const Text('Generate'),
           ),
@@ -199,16 +200,16 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text(
           'QR Code Settings',
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+            fontWeight: AppTypography.bold,
+            color: AppColors.cardBackground,
           ),
         ),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
         actions: [
@@ -229,14 +230,14 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildSettingsCard(),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   _buildActionsCard(),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   _buildInfoCard(),
                 ],
               ),
@@ -248,28 +249,28 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
     return Card(
       elevation: 2,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
               'Pengaturan QR Code',
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontSize: AppTypography.headlineSmall,
+                fontWeight: AppTypography.bold,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Buffer Before
             const Text(
               'Menit Sebelum Kelas',
               style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
+                fontSize: AppTypography.titleSmall,
+                fontWeight: AppTypography.semiBold,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Row(
               children: [
                 Expanded(
@@ -279,7 +280,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                     max: 60,
                     divisions: 12,
                     label: '$_bufferBefore menit',
-                    activeColor: const Color.fromARGB(255, 130, 160, 130),
+                    activeColor: AppColors.primary,
                     onChanged: (value) {
                       setState(() => _bufferBefore = value.toInt());
                     },
@@ -290,8 +291,8 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                   child: Text(
                     '$_bufferBefore min',
                     style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.titleLarge,
+                      fontWeight: AppTypography.bold,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -301,21 +302,21 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
             Text(
               'QR code akan aktif $_bufferBefore menit sebelum kelas dimulai',
               style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey[600],
+                fontSize: AppTypography.labelMedium,
+                color: AppColors.textSecondary,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Buffer After
             const Text(
               'Menit Setelah Kelas',
               style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
+                fontSize: AppTypography.titleSmall,
+                fontWeight: AppTypography.semiBold,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Row(
               children: [
                 Expanded(
@@ -325,7 +326,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                     max: 60,
                     divisions: 12,
                     label: '$_bufferAfter menit',
-                    activeColor: const Color.fromARGB(255, 130, 160, 130),
+                    activeColor: AppColors.primary,
                     onChanged: (value) {
                       setState(() => _bufferAfter = value.toInt());
                     },
@@ -336,8 +337,8 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                   child: Text(
                     '$_bufferAfter min',
                     style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.titleLarge,
+                      fontWeight: AppTypography.bold,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -347,28 +348,28 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
             Text(
               'QR code akan tetap aktif $_bufferAfter menit setelah kelas selesai',
               style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey[600],
+                fontSize: AppTypography.labelMedium,
+                color: AppColors.textSecondary,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Auto Generate
             SwitchListTile(
               title: const Text(
                 'Auto Generate QR Code',
-                style: TextStyle(fontWeight: FontWeight.w600),
+                style: TextStyle(fontWeight: AppTypography.semiBold),
               ),
               subtitle: const Text(
                 'Otomatis generate QR code saat jadwal dibuat',
               ),
               value: _autoGenerate,
-              activeColor: const Color.fromARGB(255, 130, 160, 130),
+              activeColor: AppColors.primary,
               onChanged: (value) {
                 setState(() => _autoGenerate = value);
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Save Button
             SizedBox(
@@ -377,7 +378,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
               child: ElevatedButton(
                 onPressed: _isSaving ? null : _saveSettings,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                 ),
                 child: _isSaving
@@ -385,7 +386,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                         height: 20,
                         width: 20,
                         child: CircularProgressIndicator(
-                          color: Colors.white,
+                          color: AppColors.cardBackground,
                           strokeWidth: 2,
                         ),
                       )
@@ -402,18 +403,18 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
     return Card(
       elevation: 2,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
               'Aksi Manual',
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontSize: AppTypography.headlineSmall,
+                fontWeight: AppTypography.bold,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Generate All
             SizedBox(
@@ -426,20 +427,20 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                         height: 20,
                         width: 20,
                         child: CircularProgressIndicator(
-                          color: Colors.white,
+                          color: AppColors.cardBackground,
                           strokeWidth: 2,
                         ),
                       )
                     : const Icon(Icons.qr_code_2),
                 label: const Text('Generate QR untuk Semua Jadwal'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                 ),
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
 
             // Cleanup
             SizedBox(
@@ -451,7 +452,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: Colors.orange,
                   side: const BorderSide(color: Colors.orange),
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                 ),
               ),
             ),
@@ -466,32 +467,32 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
       elevation: 2,
       color: Colors.blue[50],
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Icon(Icons.info_outline, color: Colors.blue[700]),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 Text(
                   'Informasi',
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.bold,
                     color: Colors.blue[700],
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Text(
               '• QR code otomatis dibuat saat recurring schedule dibuat/diupdate\n'
               '• QR code valid sesuai buffer time yang diatur\n'
               '• Generate manual untuk membuat QR 2 minggu ke depan\n'
               '• Cleanup untuk nonaktifkan QR yang sudah lewat',
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AppTypography.bodySmall,
                 color: Colors.blue[900],
                 height: 1.5,
               ),

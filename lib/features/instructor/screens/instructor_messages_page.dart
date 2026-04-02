@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/class_model.dart';
 import '../../../core/models/class_chat_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorMessagesPage extends StatefulWidget {
   const InstructorMessagesPage({super.key});
@@ -41,13 +42,13 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Pesan Kelas'),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         elevation: 0,
       ),
       body: _instructorClasses.isEmpty
           ? const Center(
               child: CircularProgressIndicator(
-                color: Color(0xFF4CAF50),
+                color: AppColors.primary,
               ),
             )
           : Column(
@@ -67,9 +68,9 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
 
   Widget _buildClassSelector() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: const Color(0xFF4CAF50),
+        color: AppColors.primary,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.1),
@@ -84,17 +85,17 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
           const Text(
             'Pilih Kelas',
             style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
+              color: AppColors.cardBackground,
+              fontSize: AppTypography.titleSmall,
+              fontWeight: AppTypography.medium,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(8),
+              color: AppColors.cardBackground,
+              borderRadius: AppSpacing.roundedSm,
             ),
             child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
@@ -127,7 +128,7 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(
             child: CircularProgressIndicator(
-              color: Color(0xFF4CAF50),
+              color: AppColors.primary,
             ),
           );
         }
@@ -148,14 +149,14 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
                 Icon(
                   Icons.chat_bubble_outline,
                   size: 64,
-                  color: Colors.grey[400],
+                  color: AppColors.border,
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: AppSpacing.lg),
                 Text(
                   'Belum ada pesan',
                   style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey[600],
+                    fontSize: AppTypography.titleLarge,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -164,7 +165,7 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           itemCount: messages.length,
           itemBuilder: (context, index) {
             final message = messages[index];
@@ -198,12 +199,12 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
                     Text(
                       message.senderName,
                       style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey[600],
-                        fontWeight: FontWeight.w500,
+                        fontSize: AppTypography.labelMedium,
+                        color: AppColors.textSecondary,
+                        fontWeight: AppTypography.medium,
                       ),
                     ),
-                    const SizedBox(width: 4),
+                    SizedBox(width: AppSpacing.xs),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 6,
@@ -217,9 +218,9 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
                       child: Text(
                         _getRoleLabel(message.senderRole),
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: AppTypography.caption,
                           color: _getRoleColor(message.senderRole),
-                          fontWeight: FontWeight.w500,
+                          fontWeight: AppTypography.medium,
                         ),
                       ),
                     ),
@@ -227,10 +228,10 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
                 ),
               ),
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
-                color: isMe ? const Color(0xFF4CAF50) : Colors.grey[200],
-                borderRadius: BorderRadius.circular(12),
+                color: isMe ? AppColors.primary : Colors.grey[200],
+                borderRadius: AppSpacing.roundedMd,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -240,7 +241,7 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
                       Container(
                         margin: const EdgeInsets.only(bottom: 8),
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: AppSpacing.roundedSm,
                           child: Image.network(
                             message.imageUrl!,
                             width: 200,
@@ -251,12 +252,12 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
                     if (message.fileUrl != null)
                       Container(
                         margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(AppSpacing.sm),
                         decoration: BoxDecoration(
                           color: isMe
                               ? Colors.white.withValues(alpha: 0.2)
                               : Colors.white,
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: AppSpacing.roundedSm,
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -264,15 +265,15 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
                             Icon(
                               Icons.attach_file,
                               size: 16,
-                              color: isMe ? Colors.white : Colors.grey[700],
+                              color: isMe ? Colors.white : AppColors.textPrimary,
                             ),
-                            const SizedBox(width: 4),
+                            SizedBox(width: AppSpacing.xs),
                             Flexible(
                               child: Text(
                                 message.fileName ?? 'File',
                                 style: TextStyle(
-                                  fontSize: 12,
-                                  color: isMe ? Colors.white : Colors.grey[700],
+                                  fontSize: AppTypography.labelMedium,
+                                  color: isMe ? Colors.white : AppColors.textPrimary,
                                 ),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -284,18 +285,18 @@ class _InstructorMessagesPageState extends State<InstructorMessagesPage> {
                   Text(
                     message.message,
                     style: TextStyle(
-                      fontSize: 14,
-                      color: isMe ? Colors.white : Colors.black87,
+                      fontSize: AppTypography.titleSmall,
+                      color: isMe ? Colors.white : AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: AppSpacing.xs),
                   Text(
                     _formatTime(message.sentAt),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: AppTypography.labelSmall,
                       color: isMe
                           ? Colors.white.withValues(alpha: 0.7)
-                          : Colors.grey[600],
+                          : AppColors.textSecondary,
                     ),
                   ),
                 ],

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/providers/language_provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class AdminDrawer extends StatelessWidget {
   final AuthService authService;
@@ -158,8 +159,8 @@ class AdminDrawer extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Color.fromARGB(255, 130, 160, 130),
-            Color(0xFF4CAF50),
+            AppColors.primary,
+            AppColors.primary,
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -171,24 +172,24 @@ class AdminDrawer extends StatelessWidget {
         children: [
           const CircleAvatar(
             radius: 30,
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.background,
             child: Icon(Icons.admin_panel_settings,
-                size: 35, color: Color.fromARGB(255, 130, 160, 130)),
+                size: 35, color: AppColors.primary),
           ),
           const SizedBox(height: 10),
           Text(
             FirebaseAuth.instance.currentUser?.displayName ?? lang.t('admin'),
             style: const TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+              color: AppColors.cardBackground,
+              fontSize: AppTypography.headlineSmall,
+              fontWeight: AppTypography.bold,
             ),
           ),
           Text(
             FirebaseAuth.instance.currentUser?.email ?? '',
             style: const TextStyle(
               color: Colors.white70,
-              fontSize: 12,
+              fontSize: AppTypography.labelMedium,
             ),
           ),
         ],
@@ -272,15 +273,15 @@ class AdminDrawer extends StatelessWidget {
     final isSelected = lang.locale.languageCode == code;
 
     return ListTile(
-      leading: Text(flag, style: const TextStyle(fontSize: 24)),
+      leading: Text(flag, style: const TextStyle(fontSize: AppTypography.displaySmall)),
       title: Text(name),
       trailing: isSelected
           ? const Icon(Icons.check_circle,
-              color: Color.fromARGB(255, 130, 160, 130))
+              color: AppColors.primary)
           : null,
       selected: isSelected,
       selectedTileColor:
-          const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
+          AppColors.primary.withValues(alpha: 0.1),
       onTap: () async {
         // Map language codes to country codes
         final countryCode = {
@@ -298,7 +299,7 @@ class AdminDrawer extends StatelessWidget {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(lang.t('language_changed')),
-              backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+              backgroundColor: AppColors.primary,
             ),
           );
         }

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/class_qr_code_model.dart';
 import '../../../../core/models/recurring_schedule_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class QRDebugPage extends StatefulWidget {
   const QRDebugPage({super.key});
@@ -62,16 +63,16 @@ class _QRDebugPageState extends State<QRDebugPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text(
           'QR Debug Info',
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+            fontWeight: AppTypography.bold,
+            color: AppColors.cardBackground,
           ),
         ),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
         actions: [
@@ -87,14 +88,14 @@ class _QRDebugPageState extends State<QRDebugPage> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildSettingsCard(),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   _buildSchedulesCard(),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   _buildTodaySchedulesCard(),
                 ],
               ),
@@ -106,18 +107,18 @@ class _QRDebugPageState extends State<QRDebugPage> {
     return Card(
       elevation: 2,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
               'QR Settings',
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontSize: AppTypography.headlineSmall,
+                fontWeight: AppTypography.bold,
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             _buildInfoRow('Buffer Before',
                 '${_settings?.bufferMinutesBefore ?? 0} minutes'),
             _buildInfoRow('Buffer After',
@@ -142,18 +143,18 @@ class _QRDebugPageState extends State<QRDebugPage> {
     return Card(
       elevation: 2,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               'Active Recurring Schedules (${_schedules.length})',
               style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontSize: AppTypography.headlineSmall,
+                fontWeight: AppTypography.bold,
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             if (_schedules.isEmpty)
               const Text('No active schedules found')
             else
@@ -179,11 +180,11 @@ class _QRDebugPageState extends State<QRDebugPage> {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: Colors.grey[50],
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey[300]!),
+        color: AppColors.backgroundGrey,
+        borderRadius: AppSpacing.roundedSm,
+        border: Border.all(color: AppColors.divider!),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -194,8 +195,8 @@ class _QRDebugPageState extends State<QRDebugPage> {
                 child: Text(
                   schedule.className,
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
               ),
@@ -203,33 +204,33 @@ class _QRDebugPageState extends State<QRDebugPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: todayQR.isNotEmpty ? Colors.green : Colors.orange,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: AppSpacing.roundedMd,
                 ),
                 child: Text(
                   todayQR.isNotEmpty ? 'QR Today ✓' : 'No QR Today',
                   style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
+                    color: AppColors.cardBackground,
+                    fontSize: AppTypography.labelSmall,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text('Days: $daysStr', style: const TextStyle(fontSize: 13)),
+          SizedBox(height: AppSpacing.sm),
+          Text('Days: $daysStr', style: const TextStyle(fontSize: AppTypography.bodySmall)),
           Text('Time: ${schedule.startTime} - ${schedule.endTime}',
-              style: const TextStyle(fontSize: 13)),
+              style: const TextStyle(fontSize: AppTypography.bodySmall)),
           Text(
             'Valid: ${DateFormat('dd/MM/yy').format(schedule.validFrom)} - ${DateFormat('dd/MM/yy').format(schedule.validUntil)}',
-            style: const TextStyle(fontSize: 13),
+            style: const TextStyle(fontSize: AppTypography.bodySmall),
           ),
           Text('Total QR Codes: ${qrCodes.length}',
-              style: const TextStyle(fontSize: 13)),
+              style: const TextStyle(fontSize: AppTypography.bodySmall)),
           if (todayQR.isNotEmpty)
             Text(
               'Today QR: ${todayQR.first.qrCodeData.substring(0, 30)}...',
-              style: const TextStyle(fontSize: 11, color: Colors.green),
+              style: const TextStyle(fontSize: AppTypography.labelSmall, color: Colors.green),
             ),
         ],
       ),
@@ -249,25 +250,25 @@ class _QRDebugPageState extends State<QRDebugPage> {
       elevation: 2,
       color: Colors.blue[50],
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Icon(Icons.today, color: Colors.blue[700]),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 Text(
                   'Today\'s Schedules (${DateFormat('EEEE, dd MMM yyyy', 'id_ID').format(today)})',
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.bold,
                     color: Colors.blue[900],
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             if (todaySchedules.isEmpty)
               Text(
                 'No schedules for today (Weekday: $todayWeekday)',
@@ -284,10 +285,10 @@ class _QRDebugPageState extends State<QRDebugPage> {
 
                 return Container(
                   margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
+                    color: AppColors.cardBackground,
+                    borderRadius: AppSpacing.roundedSm,
                     border: Border.all(
                       color: todayQR.isNotEmpty ? Colors.green : Colors.red,
                       width: 2,
@@ -302,7 +303,7 @@ class _QRDebugPageState extends State<QRDebugPage> {
                             child: Text(
                               schedule.className,
                               style: const TextStyle(
-                                fontWeight: FontWeight.bold,
+                                fontWeight: AppTypography.bold,
                               ),
                             ),
                           ),
@@ -312,31 +313,31 @@ class _QRDebugPageState extends State<QRDebugPage> {
                                 : Icons.error,
                             color:
                                 todayQR.isNotEmpty ? Colors.green : Colors.red,
-                            size: 20,
+                            size: AppSpacing.iconSm,
                           ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.xs),
                       Text(
                         '${schedule.startTime} - ${schedule.endTime}',
-                        style: const TextStyle(fontSize: 13),
+                        style: const TextStyle(fontSize: AppTypography.bodySmall),
                       ),
                       if (todayQR.isEmpty)
                         Text(
                           '⚠️ QR Code belum di-generate!',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: AppTypography.labelMedium,
                             color: Colors.red[700],
-                            fontWeight: FontWeight.bold,
+                            fontWeight: AppTypography.bold,
                           ),
                         )
                       else
                         Text(
                           '✓ QR Code tersedia',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: AppTypography.labelMedium,
                             color: Colors.green[700],
-                            fontWeight: FontWeight.bold,
+                            fontWeight: AppTypography.bold,
                           ),
                         ),
                     ],
@@ -358,15 +359,15 @@ class _QRDebugPageState extends State<QRDebugPage> {
           Text(
             label,
             style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[700],
+              fontSize: AppTypography.titleSmall,
+              color: AppColors.textPrimary,
             ),
           ),
           Text(
             value,
             style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
+              fontSize: AppTypography.titleSmall,
+              fontWeight: AppTypography.semiBold,
             ),
           ),
         ],

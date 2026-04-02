@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/class_model.dart';
 import '../../../core/models/class_enrollment_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorStudentsPage extends StatefulWidget {
   const InstructorStudentsPage({super.key});
@@ -52,13 +53,13 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
         title: const Text(
           'My Students',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: AppTypography.bold),
         ),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         elevation: 0,
       ),
       body: _isLoading
@@ -83,20 +84,20 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Iconsax.people, size: 80, color: Colors.grey[400]),
-          const SizedBox(height: 16),
+          Icon(Iconsax.people, size: 80, color: AppColors.border),
+          SizedBox(height: AppSpacing.lg),
           Text(
             'No Classes Assigned',
             style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.grey[600],
+              fontSize: AppTypography.headlineMedium,
+              fontWeight: AppTypography.bold,
+              color: AppColors.textSecondary,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           Text(
             'You don\'t have any classes yet',
-            style: TextStyle(color: Colors.grey[500]),
+            style: TextStyle(color: AppColors.textSecondary),
           ),
         ],
       ),
@@ -105,9 +106,9 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
 
   Widget _buildClassSelector() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.cardBackground,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -122,20 +123,20 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
           const Text(
             'Select Class',
             style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
+              fontSize: AppTypography.titleSmall,
+              fontWeight: AppTypography.semiBold,
               color: Colors.grey,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           DropdownButtonFormField<String>(
             value: _selectedClassId,
             decoration: InputDecoration(
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
               filled: true,
-              fillColor: Colors.grey[50],
+              fillColor: AppColors.backgroundGrey,
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
@@ -145,31 +146,31 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
                 child: Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.all(AppSpacing.sm),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF4CAF50).withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(8),
+                        color: AppColors.primary.withValues(alpha: 0.1),
+                        borderRadius: AppSpacing.roundedSm,
                       ),
                       child: const Icon(
                         Iconsax.book,
-                        size: 20,
-                        color: Color(0xFF4CAF50),
+                        size: AppSpacing.iconSm,
+                        color: AppColors.primary,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             classItem.name,
-                            style: const TextStyle(fontWeight: FontWeight.w600),
+                            style: const TextStyle(fontWeight: AppTypography.semiBold),
                           ),
                           Text(
                             '${classItem.enrolledCount} students',
                             style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey[600],
+                              fontSize: AppTypography.labelMedium,
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ],
@@ -207,14 +208,14 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Iconsax.user_search, size: 64, color: Colors.grey[400]),
-                const SizedBox(height: 16),
+                Icon(Iconsax.user_search, size: 64, color: AppColors.border),
+                SizedBox(height: AppSpacing.lg),
                 Text(
                   'No Students Enrolled',
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey[600],
+                    fontSize: AppTypography.headlineSmall,
+                    fontWeight: AppTypography.bold,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -223,7 +224,7 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           itemCount: students.length,
           itemBuilder: (context, index) {
             final student = students[index];
@@ -238,8 +239,8 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedLg,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -249,16 +250,16 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
         ],
       ),
       child: ListTile(
-        contentPadding: const EdgeInsets.all(16),
+        contentPadding: const EdgeInsets.all(AppSpacing.lg),
         leading: CircleAvatar(
           radius: 28,
-          backgroundColor: const Color(0xFF4CAF50).withValues(alpha: 0.1),
+          backgroundColor: AppColors.primary.withValues(alpha: 0.1),
           child: Text(
             student.studentName[0].toUpperCase(),
             style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF4CAF50),
+              fontSize: AppTypography.headlineMedium,
+              fontWeight: AppTypography.bold,
+              color: AppColors.primary,
             ),
           ),
         ),
@@ -268,23 +269,23 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 color: Colors.grey[200],
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: AppSpacing.roundedXs,
               ),
               child: Text(
                 '#$number',
                 style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppTypography.labelMedium,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(
                 student.studentName,
                 style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
+                  fontWeight: AppTypography.bold,
+                  fontSize: AppTypography.titleLarge,
                 ),
               ),
             ),
@@ -293,32 +294,32 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Row(
               children: [
-                Icon(Iconsax.sms, size: 14, color: Colors.grey[600]),
+                Icon(Iconsax.sms, size: AppSpacing.iconXs, color: AppColors.textSecondary),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     student.studentEmail,
                     style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.grey[600],
+                      fontSize: AppTypography.bodySmall,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: AppSpacing.xs),
             Row(
               children: [
-                Icon(Iconsax.calendar, size: 14, color: Colors.grey[600]),
+                Icon(Iconsax.calendar, size: AppSpacing.iconXs, color: AppColors.textSecondary),
                 const SizedBox(width: 6),
                 Text(
                   'Enrolled: ${_formatDate(student.enrolledAt)}',
                   style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[500],
+                    fontSize: AppTypography.labelMedium,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -331,13 +332,13 @@ class _InstructorStudentsPageState extends State<InstructorStudentsPage> {
             color: student.status == 'enrolled'
                 ? Colors.green.withValues(alpha: 0.1)
                 : Colors.grey.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AppSpacing.roundedFull,
           ),
           child: Text(
             student.status.toUpperCase(),
             style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.bold,
+              fontSize: AppTypography.labelSmall,
+              fontWeight: AppTypography.bold,
               color: student.status == 'enrolled' ? Colors.green : Colors.grey,
             ),
           ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
@@ -7,6 +7,7 @@ import 'student/student_dashboard_page.dart';
 import '../../../shared/widgets/search_widget.dart';
 import '../../chat/screens/messenger_page.dart';
 import '../../profile/screens/account_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class MainWrapper extends StatefulWidget {
   const MainWrapper({super.key});
@@ -72,22 +73,22 @@ class _MainWrapperState extends State<MainWrapper> {
           SalomonBottomBarItem(
             icon: const Icon(Iconsax.home, size: 20),
             title: Text(lang.t('home')),
-            selectedColor: const Color.fromARGB(255, 130, 160, 130),
+            selectedColor: AppColors.primary,
           ),
           SalomonBottomBarItem(
             icon: const Icon(Iconsax.search_normal, size: 20),
             title: Text(lang.t('search')),
-            selectedColor: const Color.fromARGB(255, 130, 160, 130),
+            selectedColor: AppColors.primary,
           ),
           SalomonBottomBarItem(
             icon: const Icon(Iconsax.message, size: 20),
             title: Text(lang.t('chat')),
-            selectedColor: const Color.fromARGB(255, 130, 160, 130),
+            selectedColor: AppColors.primary,
           ),
           SalomonBottomBarItem(
             icon: const Icon(Iconsax.user, size: 20),
             title: Text(lang.t('account')),
-            selectedColor: const Color.fromARGB(255, 130, 160, 130),
+            selectedColor: AppColors.primary,
           ),
         ],
       ),

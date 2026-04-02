@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class LoginButtons extends StatelessWidget {
   final bool isLoading;
@@ -25,10 +26,10 @@ class LoginButtons extends StatelessWidget {
           child: ElevatedButton(
             onPressed: isLoading ? null : onLogin,
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF4CAF50),
+              backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
               elevation: 2,
             ),
@@ -44,29 +45,29 @@ class LoginButtons extends StatelessWidget {
                 : const Text(
                     'Masuk',
                     style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.titleLarge,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
           ),
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: AppSpacing.xxl),
 
         // Divider
         Row(
           children: [
-            Expanded(child: Divider(color: Colors.grey[300])),
+            Expanded(child: Divider(color: AppColors.divider)),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
                 'atau',
-                style: TextStyle(color: Colors.grey[600]),
+                style: TextStyle(color: AppColors.textSecondary),
               ),
             ),
-            Expanded(child: Divider(color: Colors.grey[300])),
+            Expanded(child: Divider(color: AppColors.divider)),
           ],
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: AppSpacing.xxl),
 
         // Google Sign In
         SizedBox(
@@ -80,20 +81,20 @@ class LoginButtons extends StatelessWidget {
             label: const Text(
               'Masuk dengan Google',
               style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
+                fontSize: AppTypography.titleLarge,
+                fontWeight: AppTypography.semiBold,
+                color: AppColors.textPrimary,
               ),
             ),
             style: OutlinedButton.styleFrom(
-              side: BorderSide(color: Colors.grey[300]!),
+              side: BorderSide(color: AppColors.divider!),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
             ),
           ),
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: AppSpacing.xxl),
 
         // Register Link
         Row(
@@ -101,15 +102,15 @@ class LoginButtons extends StatelessWidget {
           children: [
             Text(
               'Belum punya akun? ',
-              style: TextStyle(color: Colors.grey[600]),
+              style: TextStyle(color: AppColors.textSecondary),
             ),
             TextButton(
               onPressed: onRegister,
               child: const Text(
                 'Daftar Sekarang',
                 style: TextStyle(
-                  color: Color(0xFF4CAF50),
-                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                  fontWeight: AppTypography.bold,
                 ),
               ),
             ),

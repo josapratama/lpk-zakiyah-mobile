@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class UserTypeSelector extends StatelessWidget {
   final String selectedType;
@@ -20,12 +21,12 @@ class UserTypeSelector extends StatelessWidget {
         Text(
           isIndonesian ? 'Tipe Pengguna' : 'User Type',
           style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            fontSize: AppTypography.titleLarge,
+            fontWeight: AppTypography.semiBold,
+            color: AppColors.textPrimary,
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: AppSpacing.md),
         Row(
           children: [
             Expanded(
@@ -36,7 +37,7 @@ class UserTypeSelector extends StatelessWidget {
                 isSelected: selectedType == 'siswa',
               ),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: AppSpacing.md),
             Expanded(
               child: _buildUserTypeCard(
                 type: 'karyawan',
@@ -61,23 +62,23 @@ class UserTypeSelector extends StatelessWidget {
       onTap: () => onTypeChanged(type),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
           gradient: isSelected
               ? const LinearGradient(
-                  colors: [Color(0xFF4CAF50), Color(0xFF388E3C)],
+                  colors: [AppColors.primary, Color(0xFF388E3C)],
                 )
               : null,
-          color: isSelected ? null : Colors.grey[100],
-          borderRadius: BorderRadius.circular(16),
+          color: isSelected ? null : AppColors.backgroundGrey,
+          borderRadius: AppSpacing.roundedLg,
           border: Border.all(
-            color: isSelected ? Colors.transparent : Colors.grey[300]!,
+            color: isSelected ? Colors.transparent : AppColors.divider!,
             width: 2,
           ),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: const Color(0xFF4CAF50).withOpacity(0.3),
+                    color: AppColors.primary.withOpacity(0.3),
                     blurRadius: 15,
                     offset: const Offset(0, 8),
                   ),
@@ -89,15 +90,15 @@ class UserTypeSelector extends StatelessWidget {
             Icon(
               icon,
               size: 32,
-              color: isSelected ? Colors.white : Colors.grey[600],
+              color: isSelected ? Colors.white : AppColors.textSecondary,
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Text(
               label,
               style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: isSelected ? Colors.white : Colors.grey[700],
+                fontSize: AppTypography.titleSmall,
+                fontWeight: AppTypography.semiBold,
+                color: isSelected ? Colors.white : AppColors.textPrimary,
               ),
             ),
           ],

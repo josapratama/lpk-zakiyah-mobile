@@ -1,62 +1,20 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'firebase_options.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'core/constants/constants.dart';
 
 // Core
-import 'core/routes/app_routes.dart';
+import 'core/app_routes.dart';
 import 'core/services/services_exports.dart';
 import 'core/providers/language_provider.dart';
 
-// Features - Auth
-import 'features/auth/screens/intro_screen.dart';
-import 'features/auth/screens/login_page.dart';
-import 'features/auth/screens/register_page.dart';
-import 'features/auth/screens/forgot_password_page.dart';
-import 'features/auth/screens/pending_approval_page.dart';
+// Features - Auth (needed for AuthChecker navigation)
+// import 'features/auth/screens/login_page.dart'; // moved to app_routes.dart
 
-// Features - Dashboard
-import 'features/dashboard/dashboard_exports.dart';
-
-// Features - Admin
-import 'features/admin/admin_exports.dart';
-
-// Features - Instructor
-import 'features/instructor/screens/instructor_classes_page.dart';
-import 'features/instructor/screens/instructor_debug_page.dart';
-import 'features/instructor/screens/instructor_students_page.dart';
-import 'features/instructor/screens/instructor_schedule_page.dart';
-import 'features/instructor/screens/instructor_attendance_page.dart';
-import 'features/instructor/screens/instructor_materials_page.dart';
-import 'features/instructor/screens/instructor_messages_page.dart';
-import 'features/instructor/screens/absence_approval_page.dart';
-import 'features/instructor/screens/instructor_qr_page.dart';
-
-// Features - Student
-import 'features/student/screens/absence_request_page.dart';
-import 'features/student/screens/qr_attendance_scanner_page.dart';
-
-// Features - Materials
-import 'features/materials/screens/user_materials_page.dart';
-
-// Features - Schedules
-import 'features/schedules/screens/user_schedules_page.dart';
-
-// Features - Profile
-import 'features/profile/screens/account_page.dart';
-import 'features/profile/screens/edit_profile_page.dart';
-import 'features/profile/screens/change_password_page.dart';
-
-// Features - Settings
-import 'features/settings/screens/setting_page.dart';
-import 'features/settings/screens/accreditation_page.dart';
-
-// Features - Chat
-import 'features/chat/screens/chat_bot_page.dart';
-
-// Features - Public
+// Features - Public (needed for onGenerateRoute)
 import 'features/public/screens/public_event_attendance_form_page.dart';
 
 void main() async {
@@ -89,6 +47,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'LPK Zakiyah',
+      theme: AppTheme.light,
       initialRoute: '/',
       onGenerateRoute: (settings) {
         // Handle /attendance route with query parameters for public access
@@ -104,15 +63,15 @@ class MyApp extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.error_outline, size: 64, color: Colors.red),
-                      SizedBox(height: 16),
+                      SizedBox(height: AppSpacing.lg),
                       Text(
                         'Invalid Event Link',
                         style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                          fontSize: AppTypography.headlineMedium,
+                          fontWeight: AppTypography.bold,
                         ),
                       ),
-                      SizedBox(height: 8),
+                      SizedBox(height: AppSpacing.sm),
                       Text('Event ID tidak ditemukan dalam URL'),
                     ],
                   ),
@@ -150,49 +109,7 @@ class MyApp extends StatelessWidget {
 
         return null;
       },
-      routes: {
-        AppRoutes.intro: (context) => IntroScreen(),
-        AppRoutes.login: (context) => const LoginPage(),
-        '/register': (context) => const RegisterPage(),
-        '/forgot-password': (context) => const ForgotPasswordPage(),
-        '/pending-approval': (context) => const PendingApprovalPage(),
-        '/admin-setup': (context) =>
-            const AdminSetupPage(), // 🔧 Setup admin pertama
-        '/user/dashboard': (context) => const MainWrapper(),
-        '/admin/dashboard': (context) => const AdminDashboardPage(),
-        '/instructor/dashboard': (context) => const InstructorDashboardPage(),
-        '/instructor/debug': (context) => const InstructorDebugPage(),
-        '/instructor/classes': (context) => const InstructorClassesPage(),
-        '/instructor/students': (context) => const InstructorStudentsPage(),
-        '/instructor/schedule': (context) => const InstructorSchedulePage(),
-        '/instructor/attendance': (context) => const InstructorAttendancePage(),
-        '/instructor/materials': (context) => const InstructorMaterialsPage(),
-        '/instructor/messages': (context) => const InstructorMessagesPage(),
-        '/instructor/absence-approval': (context) =>
-            const AbsenceApprovalPage(),
-        '/instructor/qr-codes': (context) => const InstructorQRPage(),
-        '/user/absence-request': (context) => const AbsenceRequestPage(),
-        '/user/qr-scanner': (context) => const QRAttendanceScannerPage(),
-        '/admin/users': (context) => const UserManagementPage(),
-        '/admin/materials': (context) => const MaterialManagementPage(),
-        '/admin/schedules': (context) => const EventScheduleManagementPage(),
-        '/admin/news': (context) => const NewsManagementPage(),
-        '/admin/attendance': (context) => const AttendanceReportPage(),
-        '/admin/classes': (context) => const ClassManagementPage(),
-        '/admin/rooms': (context) => const RoomManagementPage(),
-        '/admin/recurring-schedules': (context) =>
-            const RecurringScheduleManagementPage(),
-        '/admin/qr-settings': (context) => const QRSettingsPage(),
-        '/user/materials': (context) => const UserMaterialsPage(),
-        '/user/schedules': (context) => const UserSchedulesPage(),
-        '/profile': (context) => const AccountPage(),
-        '/settings': (context) => const SettingPage(),
-        '/accreditation': (context) => const AccreditationPage(),
-        '/chat-bot': (context) => const ChatBotPage(),
-        // Profile & Settings Routes
-        '/profile/edit': (context) => const EditProfilePage(),
-        '/profile/change-password': (context) => const ChangePasswordPage(),
-      },
+      routes: AppRoutes.routes,
     );
   }
 }
@@ -294,21 +211,21 @@ class _AuthCheckerState extends State<AuthChecker> {
   Widget build(BuildContext context) {
     // Show loading screen while checking
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+      backgroundColor: AppColors.primary,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset('assets/r.png', height: 120),
             const SizedBox(height: 30),
-            const CircularProgressIndicator(color: Colors.white),
-            const SizedBox(height: 20),
+            const CircularProgressIndicator(color: AppColors.cardBackground),
+            SizedBox(height: AppSpacing.xl),
             const Text(
               'LPK Zakiyah',
               style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+                fontSize: AppTypography.displaySmall,
+                fontWeight: AppTypography.bold,
+                color: AppColors.cardBackground,
               ),
             ),
           ],

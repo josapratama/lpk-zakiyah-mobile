@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class LoginHeader extends StatelessWidget {
   final Animation<double> fadeAnimation;
@@ -17,9 +18,9 @@ class LoginHeader extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(AppSpacing.xl),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.cardBackground,
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
@@ -32,24 +33,24 @@ class LoginHeader extends StatelessWidget {
               child: const Icon(
                 Icons.school_rounded,
                 size: 50,
-                color: Color(0xFF4CAF50),
+                color: AppColors.primary,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             const Text(
               'LPK Zakiyah',
               style: TextStyle(
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+                fontSize: AppTypography.displayLarge,
+                fontWeight: AppTypography.bold,
+                color: AppColors.cardBackground,
                 letterSpacing: 1.2,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Text(
               'Selamat Datang Kembali',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: AppTypography.titleLarge,
                 color: Colors.white.withOpacity(0.9),
               ),
             ),

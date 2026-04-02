@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/providers/language_provider.dart';
@@ -7,6 +7,7 @@ import '../../widgets/instructor/instructor_welcome_section.dart';
 import '../../widgets/instructor/instructor_statistics_grid.dart';
 import '../../widgets/instructor/instructor_quick_actions.dart';
 import '../../widgets/instructor/instructor_drawer.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorDashboardPage extends StatefulWidget {
   const InstructorDashboardPage({super.key});
@@ -74,7 +75,7 @@ class _InstructorDashboardPageState extends State<InstructorDashboardPage> {
     final lang = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: InstructorAppBar(
         onRefresh: _handleRefresh,
         authService: _authService,
@@ -86,26 +87,26 @@ class _InstructorDashboardPageState extends State<InstructorDashboardPage> {
               onRefresh: _loadStatistics,
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const InstructorWelcomeSection(),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppSpacing.xxl),
                     InstructorStatisticsGrid(
                       myClasses: _myClasses,
                       activeStudents: _activeStudents,
                       todaySchedules: _todaySchedules,
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppSpacing.xxl),
                     Text(
                       lang.t('quick_actions'),
                       style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
+                        fontSize: AppTypography.headlineMedium,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
                     const InstructorQuickActions(),
                   ],
                 ),

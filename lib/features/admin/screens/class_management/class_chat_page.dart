@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/models/class_model.dart';
 import '../../../../core/models/class_chat_model.dart';
 import '../../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ClassChatPage extends StatefulWidget {
   final ClassModel classItem;
@@ -36,11 +37,11 @@ class _ClassChatPageState extends State<ClassChatPage> {
             Text(widget.classItem.name),
             Text(
               'Group Chat',
-              style: const TextStyle(fontSize: 12),
+              style: const TextStyle(fontSize: AppTypography.labelMedium),
             ),
           ],
         ),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
       ),
       body: Column(
         children: [
@@ -74,7 +75,7 @@ class _ClassChatPageState extends State<ClassChatPage> {
 
                 return ListView.builder(
                   controller: _scrollController,
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   itemCount: messages.length,
                   itemBuilder: (context, index) {
                     final message = messages[index];
@@ -90,9 +91,9 @@ class _ClassChatPageState extends State<ClassChatPage> {
 
           // Message Input
           Container(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.cardBackground,
               boxShadow: [
                 BoxShadow(
                   color: Colors.grey.withOpacity(0.2),
@@ -110,7 +111,7 @@ class _ClassChatPageState extends State<ClassChatPage> {
                     decoration: InputDecoration(
                       hintText: 'Type a message...',
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius: AppSpacing.roundedXxl,
                       ),
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: 16,
@@ -120,11 +121,11 @@ class _ClassChatPageState extends State<ClassChatPage> {
                     maxLines: null,
                   ),
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: AppSpacing.sm),
                 CircleAvatar(
-                  backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                  backgroundColor: AppColors.primary,
                   child: IconButton(
-                    icon: const Icon(Icons.send, color: Colors.white),
+                    icon: const Icon(Icons.send, color: AppColors.cardBackground),
                     onPressed: _sendMessage,
                   ),
                 ),
@@ -141,13 +142,13 @@ class _ClassChatPageState extends State<ClassChatPage> {
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         constraints: BoxConstraints(
           maxWidth: MediaQuery.of(context).size.width * 0.7,
         ),
         decoration: BoxDecoration(
-          color: isMe ? const Color.fromARGB(255, 130, 160, 130) : Colors.grey[200],
-          borderRadius: BorderRadius.circular(12),
+          color: isMe ? AppColors.primary : Colors.grey[200],
+          borderRadius: AppSpacing.roundedMd,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,24 +157,24 @@ class _ClassChatPageState extends State<ClassChatPage> {
               Text(
                 message.senderName,
                 style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: isMe ? Colors.white70 : const Color.fromARGB(255, 130, 160, 130),
-                  fontSize: 12,
+                  fontWeight: AppTypography.bold,
+                  color: isMe ? Colors.white70 : AppColors.primary,
+                  fontSize: AppTypography.labelMedium,
                 ),
               ),
-            if (!isMe) const SizedBox(height: 4),
+            if (!isMe) SizedBox(height: AppSpacing.xs),
             Text(
               message.message,
               style: TextStyle(
-                color: isMe ? Colors.white : Colors.black87,
+                color: isMe ? Colors.white : AppColors.textPrimary,
               ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: AppSpacing.xs),
             Text(
               DateFormat('HH:mm').format(message.sentAt),
               style: TextStyle(
-                fontSize: 10,
-                color: isMe ? Colors.white70 : Colors.grey[600],
+                fontSize: AppTypography.caption,
+                color: isMe ? Colors.white70 : AppColors.textSecondary,
               ),
             ),
           ],

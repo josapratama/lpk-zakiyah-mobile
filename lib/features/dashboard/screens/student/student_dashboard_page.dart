@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/services/services_exports.dart';
@@ -11,6 +11,7 @@ import '../../widgets/student/student_statistics_grid.dart';
 import '../../widgets/student/student_quick_actions.dart';
 import '../../widgets/student/student_news_carousel.dart';
 import '../../widgets/student/student_drawer.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class StudentDashboardPage extends StatefulWidget {
   const StudentDashboardPage({super.key});
@@ -71,12 +72,12 @@ class _StudentDashboardPageState extends State<StudentDashboardPage> {
       context: context,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: AppSpacing.roundedLg,
         ),
         title: Row(
           children: [
             const Icon(Iconsax.logout, color: Colors.red),
-            const SizedBox(width: 12),
+            SizedBox(width: AppSpacing.md),
             Text(lang.t('logout')),
           ],
         ),
@@ -98,7 +99,7 @@ class _StudentDashboardPageState extends State<StudentDashboardPage> {
               backgroundColor: Colors.red,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: AppSpacing.roundedSm,
               ),
             ),
             child: Text(lang.t('logout')),
@@ -139,7 +140,7 @@ class _StudentDashboardPageState extends State<StudentDashboardPage> {
             // Recent News
             const StudentNewsCarousel(),
 
-            const SizedBox(height: 20),
+            SizedBox(height: AppSpacing.xl),
           ],
         ),
       ),

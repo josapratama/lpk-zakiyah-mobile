@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/services/attendance/absence_request_service.dart';
 import '../../../core/models/absence_request_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class AbsenceApprovalPage extends StatefulWidget {
   const AbsenceApprovalPage({super.key});
@@ -44,18 +45,18 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
         title: const Text(
           'Persetujuan Izin',
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+            fontWeight: AppTypography.bold,
+            color: AppColors.cardBackground,
           ),
         ),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: AppColors.cardBackground),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -78,7 +79,7 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
                 }
 
                 return ListView.builder(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   itemCount: requests.length,
                   itemBuilder: (context, index) {
                     return _buildRequestCard(requests[index]);
@@ -94,14 +95,14 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Iconsax.task_square, size: 80, color: Colors.grey[400]),
-          const SizedBox(height: 16),
+          Icon(Iconsax.task_square, size: 80, color: AppColors.border),
+          SizedBox(height: AppSpacing.lg),
           Text(
             'Tidak ada permohonan izin',
             style: TextStyle(
-              fontSize: 18,
-              color: Colors.grey[600],
-              fontWeight: FontWeight.w500,
+              fontSize: AppTypography.headlineSmall,
+              color: AppColors.textSecondary,
+              fontWeight: AppTypography.medium,
             ),
           ),
         ],
@@ -113,8 +114,8 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -128,7 +129,7 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
         children: [
           // Header
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
               color: _getReasonColor(request.reason).withValues(alpha: 0.1),
               borderRadius:
@@ -141,12 +142,12 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
                   child: Text(
                     request.studentName.substring(0, 1).toUpperCase(),
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
+                      color: AppColors.cardBackground,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,15 +155,15 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
                       Text(
                         request.studentName,
                         style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontSize: AppTypography.titleLarge,
+                          fontWeight: AppTypography.bold,
                         ),
                       ),
                       Text(
                         request.className,
                         style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey[600],
+                          fontSize: AppTypography.titleSmall,
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ],
@@ -173,14 +174,14 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: _getReasonColor(request.reason),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: AppSpacing.roundedFull,
                   ),
                   child: Text(
                     _getReasonLabel(request.reason),
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
+                      color: AppColors.cardBackground,
+                      fontSize: AppTypography.labelMedium,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                 ),
@@ -190,7 +191,7 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
 
           // Content
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -200,24 +201,24 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
                   value: DateFormat('EEEE, dd MMM yyyy', 'id_ID')
                       .format(request.absenceDate),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 _buildInfoRow(
                   icon: Iconsax.message_text,
                   label: 'Keterangan',
                   value: request.description,
                 ),
                 if (request.proofImageUrl != null) ...[
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
                   const Text(
                     'Foto Bukti:',
                     style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontSize: AppTypography.titleSmall,
+                      fontWeight: AppTypography.semiBold,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: AppSpacing.roundedSm,
                     child: Image.network(
                       request.proofImageUrl!,
                       height: 200,
@@ -226,7 +227,7 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
                       errorBuilder: (context, error, stackTrace) {
                         return Container(
                           height: 200,
-                          color: Colors.grey[300],
+                          color: AppColors.divider,
                           child: const Center(
                             child: Icon(Icons.error, color: Colors.red),
                           ),
@@ -241,7 +242,7 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
 
           // Actions
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Row(
               children: [
                 Expanded(
@@ -252,14 +253,14 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.red,
                       side: const BorderSide(color: Colors.red),
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(AppSpacing.md),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: AppSpacing.roundedSm,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: () => _approveRequest(request),
@@ -268,9 +269,9 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(AppSpacing.md),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: AppSpacing.roundedSm,
                       ),
                       elevation: 0,
                     ),
@@ -292,8 +293,8 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 20, color: Colors.grey[600]),
-        const SizedBox(width: 8),
+        Icon(icon, size: AppSpacing.iconSm, color: AppColors.textSecondary),
+        SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -301,15 +302,15 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey[600],
+                  fontSize: AppTypography.labelMedium,
+                  color: AppColors.textSecondary,
                 ),
               ),
               Text(
                 value,
                 style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
+                  fontSize: AppTypography.titleSmall,
+                  fontWeight: AppTypography.medium,
                 ),
               ),
             ],
@@ -375,21 +376,21 @@ class _AbsenceApprovalPageState extends State<AbsenceApprovalPage> {
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: AppSpacing.roundedLg),
         title: const Text('Tolak Permohonan'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text('Berikan alasan penolakan:'),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             TextField(
               controller: noteController,
               maxLines: 3,
               decoration: InputDecoration(
                 hintText: 'Alasan penolakan...',
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
               ),
             ),

@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import '../../../../core/services/qr/class_qr_service.dart';
 import '../../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class QRSettingsPage extends StatefulWidget {
   const QRSettingsPage({super.key});
@@ -94,23 +95,23 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
         title: const Text(
           'QR Code Settings',
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+            fontWeight: AppTypography.bold,
+            color: AppColors.cardBackground,
           ),
         ),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: AppColors.cardBackground),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Form(
                 key: _formKey,
                 child: Column(
@@ -118,21 +119,21 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                   children: [
                     // Info Card
                     Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       decoration: BoxDecoration(
                         color: Colors.blue[50],
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AppSpacing.roundedMd,
                         border: Border.all(color: Colors.blue[100]!),
                       ),
                       child: Row(
                         children: [
                           Icon(Iconsax.info_circle, color: Colors.blue[700]),
-                          const SizedBox(width: 12),
+                          SizedBox(width: AppSpacing.md),
                           Expanded(
                             child: Text(
                               'QR Code akan dibuat otomatis untuk setiap kelas berdasarkan jadwal',
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: AppTypography.bodySmall,
                                 color: Colors.blue[900],
                               ),
                             ),
@@ -140,14 +141,14 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppSpacing.xxl),
 
                     // Auto Generate Toggle
                     Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
+                        color: AppColors.cardBackground,
+                        borderRadius: AppSpacing.roundedMd,
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.05),
@@ -161,15 +162,15 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                           Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: const Color.fromARGB(255, 130, 160, 130).withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(10),
+                              color: AppColors.primary.withValues(alpha: 0.1),
+                              borderRadius: AppSpacing.roundedSm,
                             ),
                             child: const Icon(
                               Iconsax.autobrightness,
-                              color: const Color.fromARGB(255, 130, 160, 130),
+                              color: AppColors.primary,
                             ),
                           ),
-                          const SizedBox(width: 16),
+                          SizedBox(width: AppSpacing.lg),
                           const Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,15 +178,15 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                                 Text(
                                   'Auto Generate QR Code',
                                   style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
+                                    fontSize: AppTypography.titleLarge,
+                                    fontWeight: AppTypography.bold,
                                   ),
                                 ),
-                                SizedBox(height: 4),
+                                SizedBox(height: AppSpacing.xs),
                                 Text(
                                   'Buat QR code otomatis untuk kelas',
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: AppTypography.labelMedium,
                                     color: Colors.grey,
                                   ),
                                 ),
@@ -197,19 +198,19 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                             onChanged: (value) {
                               setState(() => _autoGenerate = value);
                             },
-                            activeColor: const Color.fromARGB(255, 130, 160, 130),
+                            activeColor: AppColors.primary,
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
 
                     // Buffer Before
                     Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
+                        color: AppColors.cardBackground,
+                        borderRadius: AppSpacing.roundedMd,
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.05),
@@ -227,14 +228,14 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   color: Colors.green.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: AppSpacing.roundedSm,
                                 ),
                                 child: const Icon(
                                   Iconsax.timer_start,
                                   color: Colors.green,
                                 ),
                               ),
-                              const SizedBox(width: 16),
+                              SizedBox(width: AppSpacing.lg),
                               const Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,15 +243,15 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                                     Text(
                                       'Buffer Sebelum Kelas',
                                       style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
+                                        fontSize: AppTypography.titleLarge,
+                                        fontWeight: AppTypography.bold,
                                       ),
                                     ),
-                                    SizedBox(height: 4),
+                                    SizedBox(height: AppSpacing.xs),
                                     Text(
                                       'QR code aktif sebelum kelas dimulai',
                                       style: TextStyle(
-                                        fontSize: 12,
+                                        fontSize: AppTypography.labelMedium,
                                         color: Colors.grey,
                                       ),
                                     ),
@@ -259,7 +260,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 16),
+                          SizedBox(height: AppSpacing.lg),
                           TextFormField(
                             controller: _bufferBeforeController,
                             keyboardType: TextInputType.number,
@@ -268,10 +269,10 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                               hintText: 'Contoh: 30',
                               suffixText: 'menit',
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: AppSpacing.roundedSm,
                               ),
                               filled: true,
-                              fillColor: Colors.grey[50],
+                              fillColor: AppColors.backgroundGrey,
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
@@ -287,14 +288,14 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
 
                     // Buffer After
                     Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
+                        color: AppColors.cardBackground,
+                        borderRadius: AppSpacing.roundedMd,
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.05),
@@ -312,14 +313,14 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   color: Colors.orange.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: AppSpacing.roundedSm,
                                 ),
                                 child: const Icon(
                                   Iconsax.timer_pause,
                                   color: Colors.orange,
                                 ),
                               ),
-                              const SizedBox(width: 16),
+                              SizedBox(width: AppSpacing.lg),
                               const Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -327,15 +328,15 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                                     Text(
                                       'Buffer Setelah Kelas',
                                       style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
+                                        fontSize: AppTypography.titleLarge,
+                                        fontWeight: AppTypography.bold,
                                       ),
                                     ),
-                                    SizedBox(height: 4),
+                                    SizedBox(height: AppSpacing.xs),
                                     Text(
                                       'QR code aktif setelah kelas selesai',
                                       style: TextStyle(
-                                        fontSize: 12,
+                                        fontSize: AppTypography.labelMedium,
                                         color: Colors.grey,
                                       ),
                                     ),
@@ -344,7 +345,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 16),
+                          SizedBox(height: AppSpacing.lg),
                           TextFormField(
                             controller: _bufferAfterController,
                             keyboardType: TextInputType.number,
@@ -353,10 +354,10 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                               hintText: 'Contoh: 0',
                               suffixText: 'menit',
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: AppSpacing.roundedSm,
                               ),
                               filled: true,
-                              fillColor: Colors.grey[50],
+                              fillColor: AppColors.backgroundGrey,
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
@@ -372,14 +373,14 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppSpacing.xxl),
 
                     // Example Card
                     Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       decoration: BoxDecoration(
                         color: Colors.green[50],
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AppSpacing.roundedMd,
                         border: Border.all(color: Colors.green[100]!),
                       ),
                       child: Column(
@@ -388,25 +389,25 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                           Row(
                             children: [
                               Icon(Iconsax.lamp_on, color: Colors.green[700]),
-                              const SizedBox(width: 12),
+                              SizedBox(width: AppSpacing.md),
                               Text(
                                 'Contoh',
                                 style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontSize: AppTypography.titleLarge,
+                                  fontWeight: AppTypography.bold,
                                   color: Colors.green[900],
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 12),
+                          SizedBox(height: AppSpacing.md),
                           Text(
                             'Jika kelas dimulai jam 08:00 dan selesai jam 10:00:\n'
                             '• Buffer 30 menit sebelum = QR aktif dari 07:30\n'
                             '• Buffer 0 menit setelah = QR aktif sampai 10:00\n'
                             '• QR code berlaku: 07:30 - 10:00',
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: AppTypography.bodySmall,
                               color: Colors.green[900],
                               height: 1.5,
                             ),
@@ -414,7 +415,7 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppSpacing.xxl),
 
                     // Save Button
                     SizedBox(
@@ -423,10 +424,10 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                       child: ElevatedButton(
                         onPressed: _isSaving ? null : _saveSettings,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: AppSpacing.roundedMd,
                           ),
                           elevation: 0,
                         ),
@@ -436,14 +437,14 @@ class _QRSettingsPageState extends State<QRSettingsPage> {
                                 width: 20,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: Colors.white,
+                                  color: AppColors.cardBackground,
                                 ),
                               )
                             : const Text(
                                 'Simpan Pengaturan',
                                 style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontSize: AppTypography.titleLarge,
+                                  fontWeight: AppTypography.bold,
                                 ),
                               ),
                       ),

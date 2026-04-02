@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorQuickActions extends StatelessWidget {
   const InstructorQuickActions({super.key});
@@ -41,7 +42,7 @@ class InstructorQuickActions extends StatelessWidget {
         _ActionCard(
           title: 'Materials',
           icon: Icons.book,
-          color: Colors.purple,
+          color: AppColors.accentTeal,
           onTap: () => Navigator.pushNamed(context, '/instructor/materials'),
         ),
         _ActionCard(
@@ -72,12 +73,12 @@ class _ActionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: AppSpacing.roundedMd,
       child: Container(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.cardBackground,
+          borderRadius: AppSpacing.roundedMd,
           boxShadow: [
             BoxShadow(
               color: Colors.grey.withValues(alpha: 0.1),
@@ -98,13 +99,13 @@ class _ActionCard extends StatelessWidget {
               ),
               child: Icon(icon, color: color, size: 28),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Text(
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
+                fontSize: AppTypography.labelMedium,
+                fontWeight: AppTypography.semiBold,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/class_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorClassesPage extends StatefulWidget {
   const InstructorClassesPage({super.key});
@@ -46,14 +47,14 @@ class _InstructorClassesPageState extends State<InstructorClassesPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Classes'),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _classes.isEmpty
               ? const Center(child: Text('No classes assigned'))
               : ListView.builder(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   itemCount: _classes.length,
                   itemBuilder: (context, index) {
                     final classItem = _classes[index];
@@ -61,10 +62,10 @@ class _InstructorClassesPageState extends State<InstructorClassesPage> {
                       margin: const EdgeInsets.only(bottom: 12),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: const Color(0xFF4CAF50),
+                          backgroundColor: AppColors.primary,
                           child: Text(
                             classItem.name[0].toUpperCase(),
-                            style: const TextStyle(color: Colors.white),
+                            style: const TextStyle(color: AppColors.cardBackground),
                           ),
                         ),
                         title: Text(classItem.name),

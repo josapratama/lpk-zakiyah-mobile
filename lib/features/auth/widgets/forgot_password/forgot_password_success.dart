@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ForgotPasswordSuccess extends StatelessWidget {
   final String email;
@@ -15,7 +16,7 @@ class ForgotPasswordSuccess extends StatelessWidget {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppSpacing.xl),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
@@ -35,19 +36,19 @@ class ForgotPasswordSuccess extends StatelessWidget {
           child: const Icon(
             Icons.mark_email_read_rounded,
             size: 50,
-            color: Colors.white,
+            color: AppColors.cardBackground,
           ),
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: AppSpacing.xxl),
         Text(
           isIndonesian ? 'Email Terkirim!' : 'Email Sent!',
           style: const TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: Colors.black87,
+            fontSize: AppTypography.displayMedium,
+            fontWeight: AppTypography.bold,
+            color: AppColors.textPrimary,
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: AppSpacing.md),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
@@ -55,8 +56,8 @@ class ForgotPasswordSuccess extends StatelessWidget {
                 ? 'Kami telah mengirimkan link reset password ke $email. Silakan cek email Anda.'
                 : 'We have sent a password reset link to $email. Please check your email.',
             style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
+              fontSize: AppTypography.titleSmall,
+              color: AppColors.textSecondary,
               height: 1.5,
             ),
             textAlign: TextAlign.center,

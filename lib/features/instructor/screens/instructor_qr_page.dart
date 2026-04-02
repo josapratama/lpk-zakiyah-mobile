@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/class_qr_code_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorQRPage extends StatefulWidget {
   const InstructorQRPage({super.key});
@@ -77,18 +78,18 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
         title: const Text(
           'QR Code Kelas',
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+            fontWeight: AppTypography.bold,
+            color: AppColors.cardBackground,
           ),
         ),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: AppColors.cardBackground),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -103,14 +104,14 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.qr_code_2, size: 80, color: Colors.grey[400]),
-          const SizedBox(height: 16),
+          Icon(Icons.qr_code_2, size: 80, color: AppColors.border),
+          SizedBox(height: AppSpacing.lg),
           Text(
             'Belum ada kelas',
             style: TextStyle(
-              fontSize: 18,
-              color: Colors.grey[600],
-              fontWeight: FontWeight.w500,
+              fontSize: AppTypography.headlineSmall,
+              color: AppColors.textSecondary,
+              fontWeight: AppTypography.medium,
             ),
           ),
         ],
@@ -127,18 +128,18 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
     final qrCode = selectedClass['qrCode'] as ClassQRCodeModel?;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Class Selector
           _buildClassSelector(),
-          const SizedBox(height: 24),
+          SizedBox(height: AppSpacing.xxl),
 
           // QR Code Card
           if (qrCode != null) ...[
             _buildQRCodeCard(qrCode),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             _buildQRInfo(qrCode),
           ] else
             _buildNoQRCard(),
@@ -149,10 +150,10 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
 
   Widget _buildClassSelector() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -167,19 +168,19 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
           const Text(
             'Pilih Kelas',
             style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+              fontSize: AppTypography.titleLarge,
+              fontWeight: AppTypography.bold,
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           DropdownButtonFormField<String>(
             initialValue: _selectedClassId,
             decoration: InputDecoration(
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppSpacing.roundedSm,
               ),
               filled: true,
-              fillColor: Colors.grey[50],
+              fillColor: AppColors.backgroundGrey,
             ),
             items: _classesWithQR.map((item) {
               final classItem = item['class'];
@@ -202,10 +203,10 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
     final isExpired = qrCode.isExpired;
 
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(AppSpacing.xxl),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedLg,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.1),
@@ -225,7 +226,7 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
                   : isExpired
                       ? Colors.red
                       : Colors.orange,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: AppSpacing.roundedFull,
             ),
             child: Text(
               isValid
@@ -234,48 +235,48 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
                       ? 'KADALUARSA'
                       : 'BELUM AKTIF',
               style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
+                color: AppColors.cardBackground,
+                fontSize: AppTypography.labelMedium,
+                fontWeight: AppTypography.bold,
               ),
             ),
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: AppSpacing.xxl),
 
           // QR Code
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.grey[300]!, width: 2),
+              color: AppColors.cardBackground,
+              borderRadius: AppSpacing.roundedMd,
+              border: Border.all(color: AppColors.divider!, width: 2),
             ),
             child: QrImageView(
               data: qrCode.qrCodeData,
               version: QrVersions.auto,
               size: 250,
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.background,
             ),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.lg),
 
           // Class Name
           Text(
             qrCode.className,
             style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+              fontSize: AppTypography.headlineMedium,
+              fontWeight: AppTypography.bold,
             ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
 
           // Date
           Text(
             DateFormat('EEEE, dd MMMM yyyy', 'id_ID').format(qrCode.classDate),
             style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
+              fontSize: AppTypography.titleSmall,
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -285,10 +286,10 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
 
   Widget _buildQRInfo(ClassQRCodeModel qrCode) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -303,11 +304,11 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
           const Text(
             'Informasi QR Code',
             style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+              fontSize: AppTypography.titleLarge,
+              fontWeight: AppTypography.bold,
             ),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.lg),
           _buildInfoRow(
             icon: Iconsax.timer_start,
             label: 'Waktu Kelas',
@@ -343,14 +344,14 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
     return Row(
       children: [
         Container(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(AppSpacing.sm),
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: AppSpacing.roundedSm,
           ),
           child: Icon(icon, color: color, size: 20),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: AppSpacing.md),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -358,16 +359,16 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey[600],
+                  fontSize: AppTypography.labelMedium,
+                  color: AppColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 2),
               Text(
                 value,
                 style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+                  fontSize: AppTypography.titleLarge,
+                  fontWeight: AppTypography.semiBold,
                 ),
               ),
             ],
@@ -379,10 +380,10 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
 
   Widget _buildNoQRCard() {
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(AppSpacing.xxl),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedLg,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -393,31 +394,31 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
       ),
       child: Column(
         children: [
-          Icon(Icons.qr_code_scanner, size: 80, color: Colors.grey[400]),
-          const SizedBox(height: 16),
+          Icon(Icons.qr_code_scanner, size: 80, color: AppColors.border),
+          SizedBox(height: AppSpacing.lg),
           Text(
             'Belum Ada QR Code',
             style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.grey[700],
+              fontSize: AppTypography.headlineSmall,
+              fontWeight: AppTypography.bold,
+              color: AppColors.textPrimary,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           Text(
             'QR code untuk kelas ini belum dibuat untuk hari ini.',
             style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
+              fontSize: AppTypography.titleSmall,
+              color: AppColors.textSecondary,
             ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.lg),
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
               color: Colors.orange[50],
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: AppSpacing.roundedSm,
               border: Border.all(color: Colors.orange[200]!),
             ),
             child: Column(
@@ -426,26 +427,26 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
                 Row(
                   children: [
                     Icon(Icons.info_outline,
-                        size: 20, color: Colors.orange[700]),
-                    const SizedBox(width: 8),
+                        size: AppSpacing.iconSm, color: Colors.orange[700]),
+                    SizedBox(width: AppSpacing.sm),
                     Text(
                       'Kemungkinan Penyebab:',
                       style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
+                        fontSize: AppTypography.bodySmall,
+                        fontWeight: AppTypography.bold,
                         color: Colors.orange[900],
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: AppSpacing.sm),
                 Text(
                   '• Belum ada recurring schedule untuk hari ini\n'
                   '• QR code belum di-generate oleh admin\n'
                   '• Auto-generate QR belum diaktifkan\n'
                   '• Tanggal di luar periode valid schedule',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: AppTypography.labelMedium,
                     color: Colors.orange[900],
                     height: 1.5,
                   ),
@@ -453,7 +454,7 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.lg),
           ElevatedButton.icon(
             onPressed: () {
               // Refresh data
@@ -462,7 +463,7 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
             icon: const Icon(Icons.refresh),
             label: const Text('Refresh'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+              backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(
                 horizontal: 24,
@@ -470,7 +471,7 @@ class _InstructorQRPageState extends State<InstructorQRPage> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           TextButton(
             onPressed: () {
               showDialog(

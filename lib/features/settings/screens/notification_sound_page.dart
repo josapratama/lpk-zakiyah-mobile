@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class NotificationSoundPage extends StatelessWidget {
   @override
@@ -6,7 +7,7 @@ class NotificationSoundPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Notifikasi dan Suara'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
         elevation: 0,
       ),
       body: Center(

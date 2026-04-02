@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../../core/models/class_model.dart';
 import '../../../../core/models/user_model.dart';
 import '../../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class AddStudentToClassPage extends StatefulWidget {
   final ClassModel classItem;
@@ -77,30 +78,30 @@ class _AddStudentToClassPageState extends State<AddStudentToClassPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Add Student'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
       ),
       body: Column(
         children: [
           // Header
           Container(
-            padding: const EdgeInsets.all(16),
-            color: Colors.grey[100],
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            color: AppColors.backgroundGrey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   widget.classItem.name,
                   style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.headlineSmall,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: AppSpacing.xs),
                 Text(
                   'Available slots: $availableSlots',
                   style: TextStyle(
                     color: availableSlots > 0 ? Colors.green : Colors.red,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
               ],
@@ -109,14 +110,14 @@ class _AddStudentToClassPageState extends State<AddStudentToClassPage> {
 
           // Search Bar
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: TextField(
               controller: _searchController,
               decoration: InputDecoration(
                 hintText: 'Search by name or email',
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppSpacing.roundedSm,
                 ),
               ),
               onChanged: _filterUsers,
@@ -140,12 +141,12 @@ class _AddStudentToClassPageState extends State<AddStudentToClassPage> {
                             margin: const EdgeInsets.only(bottom: 12),
                             child: ListTile(
                               leading: CircleAvatar(
-                                backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                                backgroundColor: AppColors.primary,
                                 child: Text(
                                   user.displayName
                                       .substring(0, 1)
                                       .toUpperCase(),
-                                  style: const TextStyle(color: Colors.white),
+                                  style: const TextStyle(color: AppColors.cardBackground),
                                 ),
                               ),
                               title: Text(user.displayName),

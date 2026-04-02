@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorDebugPage extends StatefulWidget {
   const InstructorDebugPage({super.key});
@@ -58,19 +59,19 @@ class _InstructorDebugPageState extends State<InstructorDebugPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Debug Info'),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildSection('User Data', _userData),
-                  const SizedBox(height: 24),
+                  SizedBox(height: AppSpacing.xxl),
                   _buildSection('All Classes', {'classes': _allClasses}),
-                  const SizedBox(height: 24),
+                  SizedBox(height: AppSpacing.xxl),
                   _buildMatchingClasses(),
                 ],
               ),
@@ -81,11 +82,11 @@ class _InstructorDebugPageState extends State<InstructorDebugPage> {
   Widget _buildSection(String title, Map<String, dynamic>? data) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[300]!),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedMd,
+        border: Border.all(color: AppColors.divider!),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,8 +94,8 @@ class _InstructorDebugPageState extends State<InstructorDebugPage> {
           Text(
             title,
             style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+              fontSize: AppTypography.headlineSmall,
+              fontWeight: AppTypography.bold,
             ),
           ),
           const Divider(),
@@ -103,7 +104,7 @@ class _InstructorDebugPageState extends State<InstructorDebugPage> {
               _prettyPrint(data),
               style: const TextStyle(
                 fontFamily: 'monospace',
-                fontSize: 12,
+                fontSize: AppTypography.labelMedium,
               ),
             )
           else
@@ -122,10 +123,10 @@ class _InstructorDebugPageState extends State<InstructorDebugPage> {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: matchingClasses.isEmpty ? Colors.red[50] : Colors.green[50],
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppSpacing.roundedMd,
         border: Border.all(
           color: matchingClasses.isEmpty ? Colors.red : Colors.green,
         ),
@@ -139,12 +140,12 @@ class _InstructorDebugPageState extends State<InstructorDebugPage> {
                 matchingClasses.isEmpty ? Icons.error : Icons.check_circle,
                 color: matchingClasses.isEmpty ? Colors.red : Colors.green,
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: AppSpacing.sm),
               Text(
                 'Matching Classes: ${matchingClasses.length}',
                 style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppTypography.headlineSmall,
+                  fontWeight: AppTypography.bold,
                   color: matchingClasses.isEmpty ? Colors.red : Colors.green,
                 ),
               ),
@@ -159,9 +160,9 @@ class _InstructorDebugPageState extends State<InstructorDebugPage> {
                   'No classes found with instructorId matching your UID.',
                   style: TextStyle(color: Colors.red),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: AppSpacing.sm),
                 Text('Your UID: $uid'),
-                const SizedBox(height: 8),
+                SizedBox(height: AppSpacing.sm),
                 const Text('Available classes:'),
                 ..._allClasses.map((c) => Padding(
                       padding: const EdgeInsets.only(top: 8),
@@ -172,18 +173,18 @@ class _InstructorDebugPageState extends State<InstructorDebugPage> {
                           Text(
                             '  Current instructorId: ${c['instructorId']}',
                             style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey[600],
+                              fontSize: AppTypography.labelMedium,
+                              color: AppColors.textSecondary,
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          SizedBox(height: AppSpacing.xs),
                           ElevatedButton.icon(
                             onPressed: () =>
                                 _assignMeAsInstructor(c['id'], c['name']),
                             icon: const Icon(Icons.person_add, size: 16),
                             label: const Text('Assign Me'),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF4CAF50),
+                              backgroundColor: AppColors.primary,
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 12,
@@ -237,7 +238,7 @@ class _InstructorDebugPageState extends State<InstructorDebugPage> {
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF4CAF50),
+              backgroundColor: AppColors.primary,
             ),
             child: const Text('Ya, Assign'),
           ),

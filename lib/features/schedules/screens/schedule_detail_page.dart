@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/schedule_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ScheduleDetailPage extends StatefulWidget {
   final ScheduleModel schedule;
@@ -31,7 +32,7 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Schedule Details'),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -40,10 +41,10 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
             // Header Card
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.all(AppSpacing.xxl),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [const Color(0xFF4CAF50), Colors.green[700]!],
+                  colors: [AppColors.primary, Colors.green[700]!],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -52,28 +53,28 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     decoration: BoxDecoration(
                       color: Colors.white.withAlpha(50),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AppSpacing.roundedMd,
                     ),
                     child: Icon(
                       widget.schedule.type == 'online'
                           ? Icons.videocam
                           : Icons.room,
-                      size: 48,
-                      color: Colors.white,
+                      size: AppSpacing.iconXxl,
+                      color: AppColors.cardBackground,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   Text(
                     widget.schedule.title,
                     style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white),
+                        fontSize: AppTypography.displaySmall,
+                        fontWeight: AppTypography.bold,
+                        color: AppColors.cardBackground),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Row(
                     children: [
                       Container(
@@ -81,29 +82,29 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                             horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
                           color: Colors.white.withAlpha(50),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: AppSpacing.roundedFull,
                         ),
                         child: Text(
                           widget.schedule.type.toUpperCase(),
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 14),
+                              color: AppColors.cardBackground, fontSize: AppTypography.titleSmall),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: AppSpacing.sm),
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
                           color: _getStatusColor(widget.schedule.status)
                               .withAlpha(100),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: AppSpacing.roundedFull,
                         ),
                         child: Text(
                           widget.schedule.status.toUpperCase(),
                           style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold),
+                              color: AppColors.cardBackground,
+                              fontSize: AppTypography.titleSmall,
+                              fontWeight: AppTypography.bold),
                         ),
                       ),
                     ],
@@ -113,7 +114,7 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
             ),
             // Content
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -121,30 +122,30 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                   if (isEnrolled)
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       decoration: BoxDecoration(
                         color: Colors.green.withAlpha(25),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AppSpacing.roundedMd,
                         border: Border.all(color: Colors.green),
                       ),
                       child: const Row(
                         children: [
                           Icon(Icons.check_circle,
                               color: Colors.green, size: 24),
-                          SizedBox(width: 12),
+                          SizedBox(width: AppSpacing.md),
                           Expanded(
                             child: Text(
                               'You are enrolled in this class',
                               style: TextStyle(
                                   color: Colors.green,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500),
+                                  fontSize: AppTypography.titleLarge,
+                                  fontWeight: AppTypography.medium),
                             ),
                           ),
                         ],
                       ),
                     ),
-                  if (isEnrolled) const SizedBox(height: 16),
+                  if (isEnrolled) SizedBox(height: AppSpacing.lg),
                   // Stats Row
                   Row(
                     children: [
@@ -156,7 +157,7 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                           Colors.blue,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: _buildStatCard(
                           Icons.event_available,
@@ -169,23 +170,23 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: AppSpacing.xxl),
                   // Description
                   const Text('Description',
                       style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 8),
+                          TextStyle(fontSize: AppTypography.headlineSmall, fontWeight: AppTypography.bold)),
+                  SizedBox(height: AppSpacing.sm),
                   Text(
                     widget.schedule.description,
                     style: TextStyle(
-                        fontSize: 16, color: Colors.grey[700], height: 1.5),
+                        fontSize: AppTypography.titleLarge, color: AppColors.textPrimary, height: 1.5),
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: AppSpacing.xxl),
                   // Schedule Details
                   const Text('Schedule Details',
                       style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 12),
+                          TextStyle(fontSize: AppTypography.headlineSmall, fontWeight: AppTypography.bold)),
+                  SizedBox(height: AppSpacing.md),
                   _buildDetailRow(
                       Icons.person, 'Instructor', widget.schedule.instructor),
                   _buildDetailRow(
@@ -203,7 +204,7 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                     _buildDetailRow(Icons.link, 'Meeting Link',
                         widget.schedule.meetingLink!,
                         isLink: true),
-                  const SizedBox(height: 32),
+                  SizedBox(height: AppSpacing.xxxl),
                   // Action Buttons
                   if (canEnroll)
                     SizedBox(
@@ -216,17 +217,17 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                                 width: 20,
                                 height: 20,
                                 child: CircularProgressIndicator(
-                                    color: Colors.white, strokeWidth: 2),
+                                    color: AppColors.cardBackground, strokeWidth: 2),
                               )
                             : const Icon(Icons.add_circle),
                         label: Text(_isLoading
                             ? 'Enrolling...'
                             : 'Enroll in This Class'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF4CAF50),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12)),
+                              borderRadius: AppSpacing.roundedMd),
                         ),
                       ),
                     ),
@@ -251,14 +252,14 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                           foregroundColor: Colors.red,
                           side: const BorderSide(color: Colors.red),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12)),
+                              borderRadius: AppSpacing.roundedMd),
                         ),
                       ),
                     ),
                   if (isEnrolled &&
                       widget.schedule.type == 'online' &&
                       widget.schedule.meetingLink != null) ...[
-                    const SizedBox(height: 12),
+                    SizedBox(height: AppSpacing.md),
                     SizedBox(
                       width: double.infinity,
                       height: 50,
@@ -270,7 +271,7 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                           backgroundColor: Colors.blue,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12)),
+                              borderRadius: AppSpacing.roundedMd),
                         ),
                       ),
                     ),
@@ -278,23 +279,23 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                   if (isFull && !isEnrolled)
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       decoration: BoxDecoration(
                         color: Colors.orange.withAlpha(25),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AppSpacing.roundedMd,
                         border: Border.all(color: Colors.orange),
                       ),
                       child: const Row(
                         children: [
                           Icon(Icons.info, color: Colors.orange, size: 24),
-                          SizedBox(width: 12),
+                          SizedBox(width: AppSpacing.md),
                           Expanded(
                             child: Text(
                               'This class is full',
                               style: TextStyle(
                                   color: Colors.orange,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500),
+                                  fontSize: AppTypography.titleLarge,
+                                  fontWeight: AppTypography.medium),
                             ),
                           ),
                         ],
@@ -312,19 +313,19 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
   Widget _buildStatCard(
       IconData icon, String value, String label, Color color) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: color.withAlpha(25),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppSpacing.roundedMd,
       ),
       child: Column(
         children: [
           Icon(icon, color: color, size: 32),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           Text(value,
               style: TextStyle(
-                  fontSize: 20, fontWeight: FontWeight.bold, color: color)),
-          Text(label, style: TextStyle(fontSize: 14, color: Colors.grey[600])),
+                  fontSize: AppTypography.headlineMedium, fontWeight: AppTypography.bold, color: color)),
+          Text(label, style: TextStyle(fontSize: AppTypography.titleSmall, color: AppColors.textSecondary)),
         ],
       ),
     );
@@ -337,23 +338,23 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: Colors.grey[600]),
-          const SizedBox(width: 12),
+          Icon(icon, size: AppSpacing.iconSm, color: AppColors.textSecondary),
+          SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(label,
-                    style: TextStyle(fontSize: 14, color: Colors.grey[600])),
-                const SizedBox(height: 4),
+                    style: TextStyle(fontSize: AppTypography.titleSmall, color: AppColors.textSecondary)),
+                SizedBox(height: AppSpacing.xs),
                 isLink
                     ? InkWell(
                         onTap: () => _openLink(value),
                         child: Text(
                           value,
                           style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
+                            fontSize: AppTypography.titleSmall,
+                            fontWeight: AppTypography.medium,
                             color: Colors.blue,
                             decoration: TextDecoration.underline,
                           ),
@@ -361,7 +362,7 @@ class _ScheduleDetailPageState extends State<ScheduleDetailPage> {
                       )
                     : Text(value,
                         style: const TextStyle(
-                            fontSize: 14, fontWeight: FontWeight.w500)),
+                            fontSize: AppTypography.titleSmall, fontWeight: AppTypography.medium)),
               ],
             ),
           ),

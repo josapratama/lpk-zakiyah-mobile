@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/class_model.dart';
 import '../../../../core/models/room_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class CreateClassPage extends StatefulWidget {
   final ClassModel? classItem;
@@ -56,12 +57,12 @@ class _CreateClassPageState extends State<CreateClassPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(isEdit ? 'Edit Class' : 'Create Class'),
-        backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+        backgroundColor: AppColors.primary,
       ),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
             // Class Name
             TextFormField(
@@ -78,7 +79,7 @@ class _CreateClassPageState extends State<CreateClassPage> {
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Description
             TextFormField(
@@ -96,7 +97,7 @@ class _CreateClassPageState extends State<CreateClassPage> {
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Capacity
             TextFormField(
@@ -117,7 +118,7 @@ class _CreateClassPageState extends State<CreateClassPage> {
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Room Selection (WAJIB)
             StreamBuilder<List<RoomModel>>(
@@ -131,10 +132,10 @@ class _CreateClassPageState extends State<CreateClassPage> {
 
                 if (rooms.isEmpty) {
                   return Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.orange),
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: AppSpacing.roundedSm,
                     ),
                     child: const Text(
                       'No rooms available. Please create a room first.',
@@ -176,7 +177,7 @@ class _CreateClassPageState extends State<CreateClassPage> {
                 );
               },
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.xxl),
 
             // Submit Button
             SizedBox(
@@ -184,10 +185,10 @@ class _CreateClassPageState extends State<CreateClassPage> {
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _submit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 130, 160, 130),
+                  backgroundColor: AppColors.primary,
                 ),
                 child: _isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
+                    ? const CircularProgressIndicator(color: AppColors.cardBackground)
                     : Text(isEdit ? 'Update Class' : 'Create Class'),
               ),
             ),

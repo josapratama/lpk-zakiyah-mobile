@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import '../../../../core/services/services_exports.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class StudentHeader extends StatelessWidget {
   final DateTime selectedDate;
@@ -40,18 +41,18 @@ class StudentHeader extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color.fromARGB(255, 130, 160, 130),
-            Color.fromARGB(255, 100, 140, 100),
+            AppColors.primary,
+            AppColors.primaryDark,
           ],
         ),
       ),
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(AppSpacing.xl),
       child: Column(
         children: [
           // Welcome Message
           Row(
             children: [
-              const Icon(Iconsax.emoji_happy, color: Colors.white, size: 24),
+              const Icon(Iconsax.emoji_happy, color: AppColors.cardBackground, size: 24),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -60,9 +61,9 @@ class StudentHeader extends StatelessWidget {
                     const Text(
                       'Selamat Datang!',
                       style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
+                        color: AppColors.cardBackground,
+                        fontSize: AppTypography.titleLarge,
+                        fontWeight: AppTypography.medium,
                       ),
                     ),
                     Text(
@@ -70,9 +71,9 @@ class StudentHeader extends StatelessWidget {
                           authService.currentUser?.email ??
                           'User',
                       style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
+                        color: AppColors.cardBackground,
+                        fontSize: AppTypography.headlineMedium,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                   ],
@@ -85,28 +86,28 @@ class StudentHeader extends StatelessWidget {
           GestureDetector(
             onTap: onDateTap,
             child: Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
                 border: Border.all(
                   color: Colors.white.withValues(alpha: 0.3),
                 ),
               ),
               child: Row(
                 children: [
-                  const Icon(Iconsax.calendar, color: Colors.white, size: 20),
+                  const Icon(Iconsax.calendar, color: AppColors.cardBackground, size: 20),
                   const SizedBox(width: 10),
                   Text(
                     '${selectedDate.day} ${_getMonthName(selectedDate.month)} ${selectedDate.year}',
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
+                      color: AppColors.cardBackground,
+                      fontSize: AppTypography.titleLarge,
+                      fontWeight: AppTypography.medium,
                     ),
                   ),
                   const Spacer(),
-                  const Icon(Icons.arrow_drop_down, color: Colors.white),
+                  const Icon(Icons.arrow_drop_down, color: AppColors.cardBackground),
                 ],
               ),
             ),

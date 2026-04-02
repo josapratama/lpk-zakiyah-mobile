@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/providers/language_provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ChangePasswordPage extends StatefulWidget {
   const ChangePasswordPage({super.key});
@@ -89,7 +90,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(lang.t('password_changed')),
-            backgroundColor: const Color(0xFF4CAF50),
+            backgroundColor: AppColors.primary,
           ),
         );
         Navigator.pop(context);
@@ -137,10 +138,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     final lang = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(lang.t('change_password')),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
       ),
@@ -149,7 +150,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
           : !_canChangePassword
               ? _buildRestrictedView()
               : SingleChildScrollView(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(AppSpacing.xl),
                   child: Form(
                     key: _formKey,
                     child: Column(
@@ -157,37 +158,37 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                       children: [
                         // Info Card
                         Container(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(AppSpacing.lg),
                           decoration: BoxDecoration(
                             color: Colors.blue[50],
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: AppSpacing.roundedMd,
                             border: Border.all(color: Colors.blue[200]!),
                           ),
                           child: Row(
                             children: [
                               Icon(Iconsax.info_circle,
                                   color: Colors.blue[700]),
-                              const SizedBox(width: 12),
+                              SizedBox(width: AppSpacing.md),
                               Expanded(
                                 child: Text(
                                   lang.t('password_must_contain'),
-                                  style: const TextStyle(fontSize: 13),
+                                  style: const TextStyle(fontSize: AppTypography.bodySmall),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 24),
+                        SizedBox(height: AppSpacing.xxl),
 
                         // Current Password
                         Text(
                           lang.t('old_password'),
                           style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                            fontSize: AppTypography.titleSmall,
+                            fontWeight: AppTypography.semiBold,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: AppSpacing.sm),
                         TextFormField(
                           controller: _currentPasswordController,
                           obscureText: _obscureCurrentPassword,
@@ -208,10 +209,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                               },
                             ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppSpacing.roundedMd,
                             ),
                             filled: true,
-                            fillColor: Colors.white,
+                            fillColor: AppColors.background,
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -220,17 +221,17 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                             return null;
                           },
                         ),
-                        const SizedBox(height: 20),
+                        SizedBox(height: AppSpacing.xl),
 
                         // New Password
                         Text(
                           lang.t('new_password'),
                           style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                            fontSize: AppTypography.titleSmall,
+                            fontWeight: AppTypography.semiBold,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: AppSpacing.sm),
                         TextFormField(
                           controller: _newPasswordController,
                           obscureText: _obscureNewPassword,
@@ -250,10 +251,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                               },
                             ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppSpacing.roundedMd,
                             ),
                             filled: true,
-                            fillColor: Colors.white,
+                            fillColor: AppColors.background,
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -269,17 +270,17 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                             return null;
                           },
                         ),
-                        const SizedBox(height: 20),
+                        SizedBox(height: AppSpacing.xl),
 
                         // Confirm Password
                         Text(
                           lang.t('confirm_new_password'),
                           style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                            fontSize: AppTypography.titleSmall,
+                            fontWeight: AppTypography.semiBold,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: AppSpacing.sm),
                         TextFormField(
                           controller: _confirmPasswordController,
                           obscureText: _obscureConfirmPassword,
@@ -300,10 +301,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                               },
                             ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppSpacing.roundedMd,
                             ),
                             filled: true,
-                            fillColor: Colors.white,
+                            fillColor: AppColors.background,
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -316,7 +317,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                             return null;
                           },
                         ),
-                        const SizedBox(height: 32),
+                        SizedBox(height: AppSpacing.xxxl),
 
                         // Change Password Button
                         SizedBox(
@@ -325,10 +326,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                           child: ElevatedButton(
                             onPressed: _isSaving ? null : _changePassword,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF4CAF50),
+                              backgroundColor: AppColors.primary,
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: AppSpacing.roundedMd,
                               ),
                             ),
                             child: _isSaving
@@ -337,14 +338,14 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                                     width: 20,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      color: Colors.white,
+                                      color: AppColors.cardBackground,
                                     ),
                                   )
                                 : Text(
                                     lang.t('change_password'),
                                     style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
+                                      fontSize: AppTypography.titleLarge,
+                                      fontWeight: AppTypography.bold,
                                     ),
                                   ),
                           ),
@@ -366,7 +367,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.all(AppSpacing.xxl),
               decoration: BoxDecoration(
                 color: Colors.orange[50],
                 shape: BoxShape.circle,
@@ -377,65 +378,65 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 color: Colors.orange[700],
               ),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.xxl),
             Text(
               lang.t('cannot_change_password'),
               style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
+                fontSize: AppTypography.headlineMedium,
+                fontWeight: AppTypography.bold,
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Text(
               lang
                   .t('password_change_limit')
                   .replaceAll('{days}', _daysUntilChange.toString()),
               style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey[600],
+                fontSize: AppTypography.titleSmall,
+                color: AppColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.xxl),
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
                 color: Colors.blue[50],
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
                 border: Border.all(color: Colors.blue[200]!),
               ),
               child: Row(
                 children: [
                   Icon(Iconsax.info_circle, color: Colors.blue[700]),
-                  const SizedBox(width: 12),
+                  SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Text(
                       lang.t('password_change_info'),
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: AppTypography.bodySmall),
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 32),
+            SizedBox(height: AppSpacing.xxxl),
             SizedBox(
               width: double.infinity,
               height: 50,
               child: OutlinedButton(
                 onPressed: () => Navigator.pop(context),
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: Color(0xFF4CAF50)),
+                  side: const BorderSide(color: AppColors.primary),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: AppSpacing.roundedMd,
                   ),
                 ),
                 child: Text(
                   lang.t('back'),
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF4CAF50),
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.bold,
+                    color: AppColors.primary,
                   ),
                 ),
               ),

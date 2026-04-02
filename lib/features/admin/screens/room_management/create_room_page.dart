@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import '../../../../core/constants/constants.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/room_model.dart';
 
@@ -50,12 +51,12 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(isEdit ? 'Edit Room' : 'Create Room'),
-        backgroundColor: Colors.teal,
+        backgroundColor: AppColors.primary,
       ),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
             // Room Name
             TextFormField(
@@ -73,7 +74,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Location
             TextFormField(
@@ -91,7 +92,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Capacity
             TextFormField(
@@ -113,7 +114,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
                 return null;
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
 
             // Facilities
             TextFormField(
@@ -126,7 +127,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
                 hintText: 'e.g., AC, Projector, Whiteboard, WiFi',
               ),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.xxl),
 
             // Submit Button
             SizedBox(
@@ -134,10 +135,11 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _submit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.teal,
+                  backgroundColor: AppColors.primary,
                 ),
                 child: _isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
+                    ? const CircularProgressIndicator(
+                        color: AppColors.cardBackground)
                     : Text(isEdit ? 'Update Room' : 'Create Room'),
               ),
             ),

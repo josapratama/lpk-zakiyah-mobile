@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/providers/language_provider.dart';
@@ -8,6 +8,7 @@ import '../../../academic/screens/academic_data_page.dart';
 import '../../../chat/screens/instructor_consultation_page.dart';
 import '../../../academic/screens/final_project_page.dart';
 import '../../../academic/screens/learning_progress_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class StudentQuickActions extends StatelessWidget {
   const StudentQuickActions({super.key});
@@ -24,11 +25,11 @@ class StudentQuickActions extends StatelessWidget {
           Text(
             lang.t('quick_actions'),
             style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+              fontSize: AppTypography.headlineSmall,
+              fontWeight: AppTypography.bold,
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: AppSpacing.md),
           SizedBox(
             height: 200, // Fixed height to prevent overflow
             child: GridView.count(
@@ -64,7 +65,7 @@ class StudentQuickActions extends StatelessWidget {
                 _QuickActionItem(
                   icon: Iconsax.task_square,
                   label: lang.t('grades'),
-                  color: Colors.purple,
+                  color: AppColors.accentTeal,
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -108,14 +109,14 @@ class StudentQuickActions extends StatelessWidget {
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => LearningProgressPage(),
+                      builder: (context) => const LearningProgressPage(),
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          SizedBox(height: AppSpacing.xl),
         ],
       ),
     );
@@ -141,8 +142,8 @@ class _QuickActionItem extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.cardBackground,
+          borderRadius: AppSpacing.roundedMd,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.05),
@@ -158,7 +159,7 @@ class _QuickActionItem extends StatelessWidget {
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppSpacing.roundedSm,
               ),
               child: Icon(icon, color: color, size: 22),
             ),
@@ -171,8 +172,8 @@ class _QuickActionItem extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w500,
+                  fontSize: AppTypography.caption,
+                  fontWeight: AppTypography.medium,
                   height: 1.1,
                 ),
               ),

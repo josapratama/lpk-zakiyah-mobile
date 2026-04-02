@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class RegisterHeader extends StatelessWidget {
   final bool isIndonesian;
@@ -14,18 +15,18 @@ class RegisterHeader extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [
-                  Color(0xFF4CAF50),
+                  AppColors.primary,
                   Color(0xFF388E3C),
                 ],
               ),
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF4CAF50).withOpacity(0.3),
+                  color: AppColors.primary.withOpacity(0.3),
                   blurRadius: 20,
                   offset: const Offset(0, 10),
                 ),
@@ -34,26 +35,26 @@ class RegisterHeader extends StatelessWidget {
             child: const Icon(
               Icons.person_add_rounded,
               size: 40,
-              color: Colors.white,
+              color: AppColors.cardBackground,
             ),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.lg),
           Text(
             isIndonesian ? 'Buat Akun Baru' : 'Create New Account',
             style: const TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
+              fontSize: AppTypography.displayMedium,
+              fontWeight: AppTypography.bold,
+              color: AppColors.textPrimary,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           Text(
             isIndonesian
                 ? 'Lengkapi data diri untuk mendaftar'
                 : 'Complete your information to register',
             style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
+              fontSize: AppTypography.titleSmall,
+              color: AppColors.textSecondary,
             ),
             textAlign: TextAlign.center,
           ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:image_picker/image_picker.dart';
@@ -7,6 +7,7 @@ import 'dart:io';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/user_model.dart';
 import '../../../core/providers/language_provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class EditProfilePage extends StatefulWidget {
   const EditProfilePage({super.key});
@@ -132,20 +133,20 @@ class _EditProfilePageState extends State<EditProfilePage> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) => Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppSpacing.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               lang.t('choose_photo_source'),
               style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontSize: AppTypography.headlineSmall,
+                fontWeight: AppTypography.bold,
               ),
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: AppSpacing.xl),
             ListTile(
-              leading: const Icon(Iconsax.camera, color: Color(0xFF4CAF50)),
+              leading: const Icon(Iconsax.camera, color: AppColors.primary),
               title: Text(lang.t('camera')),
               onTap: () {
                 Navigator.pop(context);
@@ -153,7 +154,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               },
             ),
             ListTile(
-              leading: const Icon(Iconsax.gallery, color: Color(0xFF4CAF50)),
+              leading: const Icon(Iconsax.gallery, color: AppColors.primary),
               title: Text(lang.t('gallery')),
               onTap: () {
                 Navigator.pop(context);
@@ -212,7 +213,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(lang.t('profile_updated')),
-            backgroundColor: const Color(0xFF4CAF50),
+            backgroundColor: AppColors.primary,
           ),
         );
         Navigator.pop(context, true);
@@ -239,17 +240,17 @@ class _EditProfilePageState extends State<EditProfilePage> {
     final lang = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(lang.t('edit_profile')),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(AppSpacing.xl),
               child: Form(
                 key: _formKey,
                 child: Column(
@@ -260,7 +261,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         children: [
                           CircleAvatar(
                             radius: 60,
-                            backgroundColor: const Color(0xFF4CAF50),
+                            backgroundColor: AppColors.primary,
                             backgroundImage: _selectedImage != null
                                 ? FileImage(_selectedImage!)
                                 : (_imageUrl != null
@@ -273,8 +274,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         : 'U',
                                     style: const TextStyle(
                                       fontSize: 48,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
+                                      fontWeight: AppTypography.bold,
+                                      color: AppColors.cardBackground,
                                     ),
                                   )
                                 : null,
@@ -285,15 +286,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             child: GestureDetector(
                               onTap: _showImageSourceDialog,
                               child: Container(
-                                padding: const EdgeInsets.all(8),
+                                padding: const EdgeInsets.all(AppSpacing.sm),
                                 decoration: const BoxDecoration(
-                                  color: Color(0xFF4CAF50),
+                                  color: AppColors.primary,
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
                                   Iconsax.camera,
-                                  size: 20,
-                                  color: Colors.white,
+                                  size: AppSpacing.iconSm,
+                                  color: AppColors.cardBackground,
                                 ),
                               ),
                             ),
@@ -301,15 +302,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: AppSpacing.sm),
                     Text(
                       lang.t('tap_to_change_photo'),
                       style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey[600],
+                        fontSize: AppTypography.labelMedium,
+                        color: AppColors.textSecondary,
                       ),
                     ),
-                    const SizedBox(height: 32),
+                    SizedBox(height: AppSpacing.xxxl),
 
                     // Name Field
                     TextFormField(
@@ -318,10 +319,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         labelText: lang.t('full_name'),
                         prefixIcon: const Icon(Iconsax.user),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: AppSpacing.roundedMd,
                         ),
                         filled: true,
-                        fillColor: Colors.white,
+                        fillColor: AppColors.background,
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
@@ -330,7 +331,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
 
                     // Username Field
                     TextFormField(
@@ -340,7 +341,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         prefixIcon: const Icon(Iconsax.user_tag),
                         suffixIcon: _isCheckingUsername
                             ? const Padding(
-                                padding: EdgeInsets.all(12),
+                                padding: EdgeInsets.all(AppSpacing.md),
                                 child: SizedBox(
                                   width: 20,
                                   height: 20,
@@ -351,10 +352,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               )
                             : null,
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: AppSpacing.roundedMd,
                         ),
                         filled: true,
-                        fillColor: Colors.white,
+                        fillColor: AppColors.background,
                         helperText: _userData != null
                             ? '${lang.t('username_changes_left')}: ${2 - _userData!.usernameChangeCount}x'
                             : null,
@@ -388,7 +389,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
 
                     // Email Field (Read-only)
                     TextFormField(
@@ -397,14 +398,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         labelText: lang.t('email'),
                         prefixIcon: const Icon(Iconsax.sms),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: AppSpacing.roundedMd,
                         ),
                         filled: true,
                         fillColor: Colors.grey[200],
                       ),
                       enabled: false,
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
 
                     // Phone Field
                     TextFormField(
@@ -413,14 +414,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         labelText: lang.t('phone_number'),
                         prefixIcon: const Icon(Iconsax.call),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: AppSpacing.roundedMd,
                         ),
                         filled: true,
-                        fillColor: Colors.white,
+                        fillColor: AppColors.background,
                       ),
                       keyboardType: TextInputType.phone,
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppSpacing.lg),
 
                     // Address Field
                     TextFormField(
@@ -429,14 +430,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         labelText: lang.t('address'),
                         prefixIcon: const Icon(Iconsax.location),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: AppSpacing.roundedMd,
                         ),
                         filled: true,
-                        fillColor: Colors.white,
+                        fillColor: AppColors.background,
                       ),
                       maxLines: 3,
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppSpacing.xxl),
 
                     // Save Button
                     SizedBox(
@@ -445,10 +446,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       child: ElevatedButton(
                         onPressed: _isSaving ? null : _saveProfile,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF4CAF50),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: AppSpacing.roundedMd,
                           ),
                         ),
                         child: _isSaving
@@ -457,14 +458,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                 width: 20,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: Colors.white,
+                                  color: AppColors.cardBackground,
                                 ),
                               )
                             : Text(
                                 lang.t('save_changes'),
                                 style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontSize: AppTypography.titleLarge,
+                                  fontWeight: AppTypography.bold,
                                 ),
                               ),
                       ),

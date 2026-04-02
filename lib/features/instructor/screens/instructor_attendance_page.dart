@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/class_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class InstructorAttendancePage extends StatefulWidget {
   const InstructorAttendancePage({super.key});
@@ -60,7 +61,7 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Color(0xFF4CAF50),
+              primary: AppColors.primary,
             ),
           ),
           child: child!,
@@ -76,13 +77,13 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
         title: const Text(
           'Attendance Report',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: AppTypography.bold),
         ),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         elevation: 0,
       ),
       body: _isLoading
@@ -103,14 +104,14 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Iconsax.clipboard_text, size: 80, color: Colors.grey[400]),
-          const SizedBox(height: 16),
+          Icon(Iconsax.clipboard_text, size: 80, color: AppColors.border),
+          SizedBox(height: AppSpacing.lg),
           Text(
             'No Classes Assigned',
             style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.grey[600],
+              fontSize: AppTypography.headlineMedium,
+              fontWeight: AppTypography.bold,
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -120,9 +121,9 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
 
   Widget _buildFilters() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.cardBackground,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -137,20 +138,20 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
           const Text(
             'Select Class',
             style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
+              fontSize: AppTypography.titleSmall,
+              fontWeight: AppTypography.semiBold,
               color: Colors.grey,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           DropdownButtonFormField<String>(
             value: _selectedClassId,
             decoration: InputDecoration(
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppSpacing.roundedMd,
               ),
               filled: true,
-              fillColor: Colors.grey[50],
+              fillColor: AppColors.backgroundGrey,
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
@@ -164,34 +165,34 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
               setState(() => _selectedClassId = value);
             },
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.lg),
           const Text(
             'Select Date',
             style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
+              fontSize: AppTypography.titleSmall,
+              fontWeight: AppTypography.semiBold,
               color: Colors.grey,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           InkWell(
             onTap: _selectDate,
             child: Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey[300]!),
-                borderRadius: BorderRadius.circular(12),
-                color: Colors.grey[50],
+                border: Border.all(color: AppColors.divider!),
+                borderRadius: AppSpacing.roundedMd,
+                color: AppColors.backgroundGrey,
               ),
               child: Row(
                 children: [
-                  const Icon(Iconsax.calendar, color: Color(0xFF4CAF50)),
-                  const SizedBox(width: 12),
+                  const Icon(Iconsax.calendar, color: AppColors.primary),
+                  SizedBox(width: AppSpacing.md),
                   Text(
                     DateFormat('EEEE, dd MMMM yyyy').format(_selectedDate),
                     style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
+                      fontSize: AppTypography.titleLarge,
+                      fontWeight: AppTypography.medium,
                     ),
                   ),
                 ],
@@ -205,11 +206,11 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
 
   Widget _buildAttendanceReport() {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         children: [
           _buildStatisticsCards(),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.lg),
           _buildAttendanceList(),
         ],
       ),
@@ -227,7 +228,7 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
             Colors.green,
           ),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: AppSpacing.md),
         Expanded(
           child: _buildStatCard(
             'Absent',
@@ -236,7 +237,7 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
             Colors.red,
           ),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: AppSpacing.md),
         Expanded(
           child: _buildStatCard(
             'Late',
@@ -252,10 +253,10 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
   Widget _buildStatCard(
       String label, String value, IconData icon, Color color) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedLg,
         border: Border.all(color: color.withValues(alpha: 0.3)),
         boxShadow: [
           BoxShadow(
@@ -268,21 +269,21 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
       child: Column(
         children: [
           Icon(icon, color: color, size: 32),
-          const SizedBox(height: 8),
+          SizedBox(height: AppSpacing.sm),
           Text(
             value,
             style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
+              fontSize: AppTypography.displaySmall,
+              fontWeight: AppTypography.bold,
               color: color,
             ),
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: AppSpacing.xs),
           Text(
             label,
             style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey[600],
+              fontSize: AppTypography.labelMedium,
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -293,8 +294,8 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
   Widget _buildAttendanceList() {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.cardBackground,
+        borderRadius: AppSpacing.roundedLg,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -307,16 +308,16 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Row(
               children: [
-                const Icon(Iconsax.people, color: Color(0xFF4CAF50)),
-                const SizedBox(width: 8),
+                const Icon(Iconsax.people, color: AppColors.primary),
+                SizedBox(width: AppSpacing.sm),
                 const Text(
                   'Student Attendance',
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontSize: AppTypography.titleLarge,
+                    fontWeight: AppTypography.bold,
                   ),
                 ),
               ],
@@ -332,12 +333,12 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
               return ListTile(
                 leading: CircleAvatar(
                   backgroundColor:
-                      const Color(0xFF4CAF50).withValues(alpha: 0.1),
+                      AppColors.primary.withValues(alpha: 0.1),
                   child: Text(
                     'S${index + 1}',
                     style: const TextStyle(
-                      color: Color(0xFF4CAF50),
-                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                      fontWeight: AppTypography.bold,
                     ),
                   ),
                 ),
@@ -350,13 +351,13 @@ class _InstructorAttendancePageState extends State<InstructorAttendancePage> {
                     color: index < 3
                         ? Colors.green.withValues(alpha: 0.1)
                         : Colors.orange.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: AppSpacing.roundedFull,
                   ),
                   child: Text(
                     index < 3 ? 'PRESENT' : 'LATE',
                     style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.labelSmall,
+                      fontWeight: AppTypography.bold,
                       color: index < 3 ? Colors.green : Colors.orange,
                     ),
                   ),

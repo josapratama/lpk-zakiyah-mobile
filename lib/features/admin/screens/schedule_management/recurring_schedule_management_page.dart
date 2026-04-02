@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/services/services_exports.dart';
 import '../../../../core/models/recurring_schedule_model.dart';
 import 'create_recurring_schedule_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class RecurringScheduleManagementPage extends StatefulWidget {
   const RecurringScheduleManagementPage({super.key});
@@ -54,12 +55,12 @@ class _RecurringScheduleManagementPageState
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.calendar_month, size: 64, color: Colors.grey),
-                  SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   Text(
                     'No recurring schedules yet',
-                    style: TextStyle(fontSize: 18, color: Colors.grey),
+                    style: TextStyle(fontSize: AppTypography.headlineSmall, color: Colors.grey),
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Text(
                     'Tap + to create your first schedule',
                     style: TextStyle(color: Colors.grey),
@@ -70,7 +71,7 @@ class _RecurringScheduleManagementPageState
           }
 
           return ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             itemCount: schedules.length,
             itemBuilder: (context, index) {
               final schedule = schedules[index];
@@ -79,27 +80,27 @@ class _RecurringScheduleManagementPageState
                 child: ExpansionTile(
                   leading: CircleAvatar(
                     backgroundColor: _getStatusColor(schedule.status),
-                    child: const Icon(Icons.repeat, color: Colors.white),
+                    child: const Icon(Icons.repeat, color: AppColors.cardBackground),
                   ),
                   title: Text(
                     schedule.className,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(fontWeight: AppTypography.bold),
                   ),
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.xs),
                       Text(schedule.getDayNamesIndonesian()),
                       Text(
                         '${schedule.startTime} - ${schedule.endTime}',
-                        style: const TextStyle(fontSize: 12),
+                        style: const TextStyle(fontSize: AppTypography.labelMedium),
                       ),
                     ],
                   ),
                   trailing: _buildStatusChip(schedule.status),
                   children: [
                     Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -126,7 +127,7 @@ class _RecurringScheduleManagementPageState
                             DateFormat('dd MMM yyyy')
                                 .format(schedule.validUntil),
                           ),
-                          const SizedBox(height: 12),
+                          SizedBox(height: AppSpacing.md),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
@@ -144,11 +145,11 @@ class _RecurringScheduleManagementPageState
                                 icon: const Icon(Icons.edit, size: 18),
                                 label: const Text('Edit'),
                               ),
-                              const SizedBox(width: 8),
+                              SizedBox(width: AppSpacing.sm),
                               TextButton.icon(
                                 onPressed: () => _deleteSchedule(schedule),
                                 icon: const Icon(Icons.delete,
-                                    size: 18, color: Colors.red),
+                                    size: AppSpacing.iconSm, color: Colors.red),
                                 label: const Text('Delete',
                                     style: TextStyle(color: Colors.red)),
                               ),
@@ -172,20 +173,20 @@ class _RecurringScheduleManagementPageState
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
         children: [
-          Icon(icon, size: 16, color: Colors.grey[600]),
-          const SizedBox(width: 8),
+          Icon(icon, size: 16, color: AppColors.textSecondary),
+          SizedBox(width: AppSpacing.sm),
           Text(
             '$label: ',
             style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 14,
+              color: AppColors.textSecondary,
+              fontSize: AppTypography.titleSmall,
             ),
           ),
           Text(
             value,
             style: const TextStyle(
-              fontWeight: FontWeight.w500,
-              fontSize: 14,
+              fontWeight: AppTypography.medium,
+              fontSize: AppTypography.titleSmall,
             ),
           ),
         ],
@@ -198,14 +199,14 @@ class _RecurringScheduleManagementPageState
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: _getStatusColor(status).withOpacity(0.2),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppSpacing.roundedMd,
       ),
       child: Text(
         status.toUpperCase(),
         style: TextStyle(
           color: _getStatusColor(status),
-          fontSize: 10,
-          fontWeight: FontWeight.bold,
+          fontSize: AppTypography.caption,
+          fontWeight: AppTypography.bold,
         ),
       ),
     );

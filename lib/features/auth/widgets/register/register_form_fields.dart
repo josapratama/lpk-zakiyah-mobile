@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class RegisterFormFields extends StatelessWidget {
   final TextEditingController displayNameController;
@@ -46,7 +47,7 @@ class RegisterFormFields extends StatelessWidget {
             return null;
           },
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: AppSpacing.lg),
 
         // Email
         _buildTextField(
@@ -66,7 +67,7 @@ class RegisterFormFields extends StatelessWidget {
             return null;
           },
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: AppSpacing.lg),
 
         // Phone
         _buildTextField(
@@ -83,7 +84,7 @@ class RegisterFormFields extends StatelessWidget {
             return null;
           },
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: AppSpacing.lg),
 
         // Address
         _buildTextField(
@@ -100,7 +101,7 @@ class RegisterFormFields extends StatelessWidget {
             return null;
           },
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: AppSpacing.lg),
 
         // Password
         _buildTextField(
@@ -113,7 +114,7 @@ class RegisterFormFields extends StatelessWidget {
               obscurePassword
                   ? Icons.visibility_outlined
                   : Icons.visibility_off_outlined,
-              color: Colors.grey[600],
+              color: AppColors.textSecondary,
             ),
             onPressed: onTogglePassword,
           ),
@@ -131,7 +132,7 @@ class RegisterFormFields extends StatelessWidget {
             return null;
           },
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: AppSpacing.lg),
 
         // Confirm Password
         _buildTextField(
@@ -144,7 +145,7 @@ class RegisterFormFields extends StatelessWidget {
               obscureConfirmPassword
                   ? Icons.visibility_outlined
                   : Icons.visibility_off_outlined,
-              color: Colors.grey[600],
+              color: AppColors.textSecondary,
             ),
             onPressed: onToggleConfirmPassword,
           ),
@@ -178,8 +179,8 @@ class RegisterFormFields extends StatelessWidget {
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.grey[50],
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.backgroundGrey,
+        borderRadius: AppSpacing.roundedLg,
         border: Border.all(color: Colors.grey[200]!),
       ),
       child: TextFormField(
@@ -187,17 +188,17 @@ class RegisterFormFields extends StatelessWidget {
         keyboardType: keyboardType,
         obscureText: obscureText,
         maxLines: maxLines,
-        style: const TextStyle(fontSize: 15),
+        style: const TextStyle(fontSize: AppTypography.titleMedium),
         decoration: InputDecoration(
           labelText: label,
-          prefixIcon: Icon(icon, color: const Color(0xFF4CAF50)),
+          prefixIcon: Icon(icon, color: AppColors.primary),
           suffixIcon: suffixIcon,
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 20,
             vertical: 16,
           ),
-          labelStyle: TextStyle(color: Colors.grey[600]),
+          labelStyle: TextStyle(color: AppColors.textSecondary),
         ),
         validator: validator,
       ),

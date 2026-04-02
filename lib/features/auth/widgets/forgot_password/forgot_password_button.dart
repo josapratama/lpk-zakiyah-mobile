@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ForgotPasswordButton extends StatelessWidget {
   final bool isLoading;
@@ -20,14 +21,14 @@ class ForgotPasswordButton extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [
-            Color(0xFF4CAF50),
+            AppColors.primary,
             Color(0xFF388E3C),
           ],
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppSpacing.roundedLg,
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF4CAF50).withOpacity(0.3),
+            color: AppColors.primary.withOpacity(0.3),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -39,7 +40,7 @@ class ForgotPasswordButton extends StatelessWidget {
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: AppSpacing.roundedLg,
           ),
         ),
         child: isLoading
@@ -47,16 +48,16 @@ class ForgotPasswordButton extends StatelessWidget {
                 height: 24,
                 width: 24,
                 child: CircularProgressIndicator(
-                  color: Colors.white,
+                  color: AppColors.cardBackground,
                   strokeWidth: 2.5,
                 ),
               )
             : Text(
                 buttonText,
                 style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                  fontSize: AppTypography.titleLarge,
+                  fontWeight: AppTypography.bold,
+                  color: AppColors.cardBackground,
                   letterSpacing: 0.5,
                 ),
               ),

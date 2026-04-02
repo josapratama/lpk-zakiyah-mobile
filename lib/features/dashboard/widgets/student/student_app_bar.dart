@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/providers/language_provider.dart';
@@ -6,6 +6,7 @@ import '../../../../core/providers/language_provider.dart';
 import '../../../settings/screens/notification_sound_page.dart';
 import '../../../settings/screens/language_selector_page.dart';
 import '../../../settings/screens/setting_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class StudentAppBar extends StatelessWidget implements PreferredSizeWidget {
   const StudentAppBar({super.key});
@@ -53,12 +54,12 @@ class StudentAppBar extends StatelessWidget implements PreferredSizeWidget {
             'LKP ZAKIYAH',
             style: TextStyle(color: Colors.white70),
           ),
-          SizedBox(height: 4),
+          SizedBox(height: AppSpacing.xs),
           Text(
             'Program Profesional Computer And English Course',
             style: TextStyle(
               color: Colors.white70,
-              fontSize: 12,
+              fontSize: AppTypography.labelMedium,
             ),
           ),
         ],
@@ -84,7 +85,7 @@ class StudentAppBar extends StatelessWidget implements PreferredSizeWidget {
             color: Color.fromARGB(255, 230, 228, 228),
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: AppSpacing.roundedMd,
           ),
           onSelected: (value) => _onMenuItemSelected(context, value),
           itemBuilder: (BuildContext context) {
@@ -95,8 +96,8 @@ class StudentAppBar extends StatelessWidget implements PreferredSizeWidget {
                 child: Row(
                   children: [
                     Icon(Iconsax.add_square,
-                        color: Color.fromARGB(255, 130, 160, 130), size: 20),
-                    SizedBox(width: 12),
+                        color: AppColors.primary, size: 20),
+                    SizedBox(width: AppSpacing.md),
                     Text('Buat Berita'),
                   ],
                 ),
@@ -107,7 +108,7 @@ class StudentAppBar extends StatelessWidget implements PreferredSizeWidget {
                 child: Row(
                   children: [
                     Icon(Iconsax.notification, color: Colors.orange, size: 20),
-                    SizedBox(width: 12),
+                    SizedBox(width: AppSpacing.md),
                     Text('Notifikasi'),
                   ],
                 ),
@@ -119,7 +120,7 @@ class StudentAppBar extends StatelessWidget implements PreferredSizeWidget {
                   children: [
                     const Icon(Iconsax.language_square,
                         color: Colors.blue, size: 20),
-                    const SizedBox(width: 12),
+                    SizedBox(width: AppSpacing.md),
                     Text(lang.t('language')),
                   ],
                 ),
@@ -130,7 +131,7 @@ class StudentAppBar extends StatelessWidget implements PreferredSizeWidget {
                 child: Row(
                   children: [
                     const Icon(Iconsax.setting_2, color: Colors.grey, size: 20),
-                    const SizedBox(width: 12),
+                    SizedBox(width: AppSpacing.md),
                     Text(lang.t('settings')),
                   ],
                 ),
@@ -145,8 +146,8 @@ class StudentAppBar extends StatelessWidget implements PreferredSizeWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color.fromARGB(255, 130, 160, 130),
-              Color.fromARGB(255, 130, 160, 130),
+              AppColors.primary,
+              AppColors.primary,
             ],
           ),
         ),
