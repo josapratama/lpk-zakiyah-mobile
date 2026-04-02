@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:iconsax/iconsax.dart';
@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/news_model.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class NewsDetailPage extends StatefulWidget {
   final NewsModel news;
@@ -31,10 +32,10 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text('Detail Berita'),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
         actions: [
@@ -63,7 +64,7 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                         return Container(
                           width: double.infinity,
                           height: 250,
-                          color: Colors.grey[300],
+                          color: AppColors.divider,
                           child: const Icon(
                             Icons.image_not_supported,
                             size: 64,
@@ -74,7 +75,7 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                     ),
 
                   Padding(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(AppSpacing.xl),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -88,7 +89,7 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                             ),
                             decoration: BoxDecoration(
                               color: Colors.amber,
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: AppSpacing.roundedFull,
                             ),
                             child: const Row(
                               mainAxisSize: MainAxisSize.min,
@@ -96,15 +97,15 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                                 Icon(
                                   Icons.push_pin,
                                   size: 16,
-                                  color: Colors.white,
+                                  color: AppColors.cardBackground,
                                 ),
                                 SizedBox(width: 6),
                                 Text(
                                   'Berita Penting',
                                   style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.cardBackground,
+                                    fontSize: AppTypography.bodySmall,
+                                    fontWeight: AppTypography.bold,
                                   ),
                                 ),
                               ],
@@ -115,29 +116,29 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                         Text(
                           widget.news.title,
                           style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
+                            fontSize: AppTypography.displaySmall,
+                            fontWeight: AppTypography.bold,
                             height: 1.3,
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: AppSpacing.lg),
 
                         // Author and date
                         Row(
                           children: [
                             CircleAvatar(
                               radius: 20,
-                              backgroundColor: const Color(0xFF4CAF50),
+                              backgroundColor: AppColors.primary,
                               child: Text(
                                 widget.news.authorName[0].toUpperCase(),
                                 style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18,
+                                  color: AppColors.cardBackground,
+                                  fontWeight: AppTypography.bold,
+                                  fontSize: AppTypography.headlineSmall,
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 12),
+                            SizedBox(width: AppSpacing.md),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,16 +146,16 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                                   Text(
                                     widget.news.authorName,
                                     style: const TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w600,
+                                      fontSize: AppTypography.titleMedium,
+                                      fontWeight: AppTypography.semiBold,
                                     ),
                                   ),
                                   Text(
                                     DateFormat('dd MMMM yyyy, HH:mm')
                                         .format(widget.news.createdAt),
                                     style: TextStyle(
-                                      fontSize: 13,
-                                      color: Colors.grey[600],
+                                      fontSize: AppTypography.bodySmall,
+                                      color: AppColors.textSecondary,
                                     ),
                                   ),
                                 ],
@@ -162,13 +163,12 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 20),
+                        SizedBox(height: AppSpacing.xl),
 
                         // Like and comment stats
                         StreamBuilder<NewsModel?>(
-                          stream: _newsService
-                              .getNewsById(widget.news.id)
-                              .asStream(),
+                          stream:
+                              _newsService.getNewsByIdStream(widget.news.id),
                           builder: (context, snapshot) {
                             final news = snapshot.data ?? widget.news;
                             final isLiked = currentUser != null &&
@@ -188,12 +188,12 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                                     decoration: BoxDecoration(
                                       color: isLiked
                                           ? Colors.red.withValues(alpha: 0.1)
-                                          : Colors.grey[100],
+                                          : AppColors.backgroundGrey,
                                       borderRadius: BorderRadius.circular(25),
                                       border: Border.all(
                                         color: isLiked
                                             ? Colors.red
-                                            : Colors.grey[300]!,
+                                            : AppColors.divider,
                                       ),
                                     ),
                                     child: Row(
@@ -202,27 +202,27 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                                           isLiked
                                               ? Iconsax.heart5
                                               : Iconsax.heart,
-                                          size: 20,
+                                          size: AppSpacing.iconSm,
                                           color: isLiked
                                               ? Colors.red
-                                              : Colors.grey[700],
+                                              : AppColors.textPrimary,
                                         ),
-                                        const SizedBox(width: 8),
+                                        SizedBox(width: AppSpacing.sm),
                                         Text(
                                           '${news.likeCount}',
                                           style: TextStyle(
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.w600,
+                                            fontSize: AppTypography.titleMedium,
+                                            fontWeight: AppTypography.semiBold,
                                             color: isLiked
                                                 ? Colors.red
-                                                : Colors.grey[700],
+                                                : AppColors.textPrimary,
                                           ),
                                         ),
                                       ],
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: 12),
+                                SizedBox(width: AppSpacing.md),
 
                                 // Comment count
                                 Container(
@@ -231,26 +231,26 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                                     vertical: 10,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Colors.grey[100],
+                                    color: AppColors.backgroundGrey,
                                     borderRadius: BorderRadius.circular(25),
                                     border: Border.all(
-                                      color: Colors.grey[300]!,
+                                      color: AppColors.divider,
                                     ),
                                   ),
                                   child: Row(
                                     children: [
                                       Icon(
                                         Iconsax.message,
-                                        size: 20,
-                                        color: Colors.grey[700],
+                                        size: AppSpacing.iconSm,
+                                        color: AppColors.textPrimary,
                                       ),
-                                      const SizedBox(width: 8),
+                                      SizedBox(width: AppSpacing.sm),
                                       Text(
                                         '${news.commentCount}',
                                         style: TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w600,
-                                          color: Colors.grey[700],
+                                          fontSize: AppTypography.titleMedium,
+                                          fontWeight: AppTypography.semiBold,
+                                          color: AppColors.textPrimary,
                                         ),
                                       ),
                                     ],
@@ -260,30 +260,30 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                             );
                           },
                         ),
-                        const SizedBox(height: 24),
+                        SizedBox(height: AppSpacing.xxl),
 
                         // Content
                         Text(
                           widget.news.content,
                           style: const TextStyle(
-                            fontSize: 16,
+                            fontSize: AppTypography.titleLarge,
                             height: 1.7,
-                            color: Colors.black87,
+                            color: AppColors.textPrimary,
                           ),
                         ),
-                        const SizedBox(height: 32),
+                        SizedBox(height: AppSpacing.xxxl),
 
                         // Comments section
                         const Divider(thickness: 1),
-                        const SizedBox(height: 16),
+                        SizedBox(height: AppSpacing.lg),
                         const Text(
                           'Komentar',
                           style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontSize: AppTypography.headlineSmall,
+                            fontWeight: AppTypography.bold,
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: AppSpacing.lg),
 
                         // Comments list
                         StreamBuilder<List<CommentModel>>(
@@ -294,7 +294,7 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                                 ConnectionState.waiting) {
                               return const Center(
                                 child: Padding(
-                                  padding: EdgeInsets.all(20),
+                                  padding: EdgeInsets.all(AppSpacing.xl),
                                   child: CircularProgressIndicator(),
                                 ),
                               );
@@ -305,12 +305,12 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                             if (comments.isEmpty) {
                               return Center(
                                 child: Padding(
-                                  padding: const EdgeInsets.all(20),
+                                  padding: const EdgeInsets.all(AppSpacing.xl),
                                   child: Text(
                                     'Belum ada komentar',
                                     style: TextStyle(
-                                      color: Colors.grey[600],
-                                      fontSize: 14,
+                                      color: AppColors.textSecondary,
+                                      fontSize: AppTypography.titleSmall,
                                     ),
                                   ),
                                 ),
@@ -338,9 +338,9 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
 
           // Comment input
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.cardBackground,
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.05),
@@ -354,16 +354,16 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                 children: [
                   CircleAvatar(
                     radius: 18,
-                    backgroundColor: const Color(0xFF4CAF50),
+                    backgroundColor: AppColors.primary,
                     child: Text(
                       currentUser?.displayName?[0].toUpperCase() ?? 'U',
                       style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
+                        color: AppColors.cardBackground,
+                        fontWeight: AppTypography.bold,
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: TextField(
                       controller: _commentController,
@@ -371,16 +371,16 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                         hintText: 'Tulis komentar...',
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(25),
-                          borderSide: BorderSide(color: Colors.grey[300]!),
+                          borderSide: BorderSide(color: AppColors.divider),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(25),
-                          borderSide: BorderSide(color: Colors.grey[300]!),
+                          borderSide: BorderSide(color: AppColors.divider),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(25),
                           borderSide:
-                              const BorderSide(color: Color(0xFF4CAF50)),
+                              const BorderSide(color: AppColors.primary),
                         ),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 20,
@@ -392,7 +392,7 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                       onSubmitted: (_) => _submitComment(),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: AppSpacing.sm),
                   IconButton(
                     onPressed: _isSubmitting ? null : _submitComment,
                     icon: _isSubmitting
@@ -402,7 +402,7 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Iconsax.send_1),
-                    color: const Color(0xFF4CAF50),
+                    color: AppColors.primary,
                     iconSize: 24,
                   ),
                 ],
@@ -424,7 +424,7 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
         children: [
           CircleAvatar(
             radius: 18,
-            backgroundColor: const Color(0xFF4CAF50),
+            backgroundColor: AppColors.primary,
             backgroundImage: comment.userPhotoUrl != null
                 ? NetworkImage(comment.userPhotoUrl!)
                 : null,
@@ -432,19 +432,19 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                 ? Text(
                     comment.userName[0].toUpperCase(),
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
+                      color: AppColors.cardBackground,
+                      fontWeight: AppTypography.bold,
                     ),
                   )
                 : null,
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: AppSpacing.md),
           Expanded(
             child: Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
-                color: Colors.grey[100],
-                borderRadius: BorderRadius.circular(12),
+                color: AppColors.backgroundGrey,
+                borderRadius: AppSpacing.roundedMd,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -455,8 +455,8 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                         child: Text(
                           comment.userName,
                           style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
+                            fontWeight: AppTypography.semiBold,
+                            fontSize: AppTypography.titleSmall,
                           ),
                         ),
                       ),
@@ -471,11 +471,11 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: AppSpacing.xs),
                   Text(
                     comment.comment,
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: AppTypography.titleSmall,
                       height: 1.4,
                     ),
                   ),
@@ -483,8 +483,8 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                   Text(
                     DateFormat('dd MMM yyyy, HH:mm').format(comment.createdAt),
                     style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey[600],
+                      fontSize: AppTypography.labelMedium,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],

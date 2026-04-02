@@ -30,7 +30,15 @@ class NewsService {
     });
   }
 
-  // Get single news
+  // Get single news (real-time stream)
+  Stream<NewsModel?> getNewsByIdStream(String newsId) {
+    return _newsCollection.doc(newsId).snapshots().map((doc) {
+      if (!doc.exists) return null;
+      return NewsModel.fromFirestore(doc);
+    });
+  }
+
+  // Get single news (one-time)
   Future<NewsModel?> getNewsById(String newsId) async {
     try {
       final doc = await _newsCollection.doc(newsId).get();
@@ -62,6 +70,7 @@ class NewsService {
         authorName: authorName,
         createdAt: DateTime.now(),
         isPinned: isPinned,
+        commentCount: 0, // explicit init
       );
 
       final docRef = await _newsCollection.add(news.toFirestore());
@@ -158,7 +167,8 @@ class NewsService {
 
         final data = snapshot.data() as Map<String, dynamic>?;
         final currentCount = data?['commentCount'] ?? 0;
-        transaction.update(newsDoc, {'commentCount': currentCount - 1});
+        final newCount = (currentCount as int) > 0 ? currentCount - 1 : 0;
+        transaction.update(newsDoc, {'commentCount': newCount});
       });
     } catch (e) {
       throw Exception('Failed to delete comment: $e');

@@ -1,10 +1,13 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import '../../../core/services/services_exports.dart';
 import '../../../core/models/news_model.dart';
+import '../../../core/models/user_model.dart';
+import '../../admin/screens/news_management/create_news_page.dart';
 import 'news_detail_page.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class NewsFeedPage extends StatefulWidget {
   const NewsFeedPage({super.key});
@@ -15,25 +18,52 @@ class NewsFeedPage extends StatefulWidget {
 
 class _NewsFeedPageState extends State<NewsFeedPage> {
   final NewsService _newsService = NewsService();
+  final AuthService _authService = AuthService();
   final currentUser = FirebaseAuth.instance.currentUser;
+  UserModel? _userData;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUserData();
+  }
+
+  Future<void> _loadUserData() async {
+    if (currentUser == null) return;
+    final data = await _authService.getUserData(currentUser!.uid);
+    if (mounted) setState(() => _userData = data);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundGrey,
       appBar: AppBar(
         title: const Text('Berita'),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
       ),
+      floatingActionButton:
+          (_userData?.isAdmin == true || _userData?.isInstructor == true)
+              ? FloatingActionButton.extended(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const CreateNewsPage()),
+                  ),
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: Colors.white,
+                  icon: const Icon(Iconsax.add),
+                  label: const Text('Buat Berita'),
+                )
+              : null,
       body: StreamBuilder<List<NewsModel>>(
         stream: _newsService.getNewsStream(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
               child: CircularProgressIndicator(
-                color: Color(0xFF4CAF50),
+                color: AppColors.primary,
               ),
             );
           }
@@ -44,12 +74,12 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Icon(Icons.error_outline, size: 64, color: Colors.red),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.lg),
                   Text(
                     'Gagal memuat berita',
                     style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey[600],
+                      fontSize: AppTypography.titleLarge,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -65,13 +95,13 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.article_outlined,
-                      size: 64, color: Colors.grey[400]),
-                  const SizedBox(height: 16),
+                      size: 64, color: AppColors.border),
+                  SizedBox(height: AppSpacing.lg),
                   Text(
                     'Belum ada berita',
                     style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey[600],
+                      fontSize: AppTypography.titleLarge,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -80,7 +110,7 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
           }
 
           return ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             itemCount: newsList.length,
             itemBuilder: (context, index) {
               final news = newsList[index];
@@ -98,7 +128,7 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppSpacing.roundedLg,
       ),
       elevation: 2,
       child: InkWell(
@@ -110,7 +140,7 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
             ),
           );
         },
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppSpacing.roundedLg,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -130,7 +160,7 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                         return Container(
                           width: double.infinity,
                           height: 200,
-                          color: Colors.grey[300],
+                          color: AppColors.divider,
                           child: const Icon(
                             Icons.image_not_supported,
                             size: 64,
@@ -150,23 +180,23 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                           ),
                           decoration: BoxDecoration(
                             color: Colors.amber,
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: AppSpacing.roundedFull,
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
                                 Icons.push_pin,
-                                size: 14,
-                                color: Colors.white,
+                                size: AppSpacing.iconXs,
+                                color: AppColors.cardBackground,
                               ),
-                              SizedBox(width: 4),
+                              SizedBox(width: AppSpacing.xs),
                               Text(
                                 'Penting',
                                 style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.cardBackground,
+                                  fontSize: AppTypography.labelMedium,
+                                  fontWeight: AppTypography.bold,
                                 ),
                               ),
                             ],
@@ -179,7 +209,7 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
 
             // Content
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -187,42 +217,42 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                   Text(
                     news.title,
                     style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontSize: AppTypography.headlineSmall,
+                      fontWeight: AppTypography.bold,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
 
                   // Content preview
                   Text(
                     news.content,
                     style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey[700],
+                      fontSize: AppTypography.titleSmall,
+                      color: AppColors.textPrimary,
                       height: 1.5,
                     ),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
 
                   // Author and date
                   Row(
                     children: [
                       CircleAvatar(
                         radius: 16,
-                        backgroundColor: const Color(0xFF4CAF50),
+                        backgroundColor: AppColors.primary,
                         child: Text(
                           news.authorName[0].toUpperCase(),
                           style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                            color: AppColors.cardBackground,
+                            fontWeight: AppTypography.bold,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: AppSpacing.sm),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -230,15 +260,15 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                             Text(
                               news.authorName,
                               style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
+                                fontSize: AppTypography.bodySmall,
+                                fontWeight: AppTypography.semiBold,
                               ),
                             ),
                             Text(
                               DateFormat('dd MMM yyyy').format(news.createdAt),
                               style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey[600],
+                                fontSize: AppTypography.labelMedium,
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ],
@@ -246,7 +276,7 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.md),
 
                   // Actions
                   Row(
@@ -254,7 +284,7 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                       // Like button
                       InkWell(
                         onTap: () => _toggleLike(news.id),
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: AppSpacing.roundedFull,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
@@ -264,23 +294,25 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                             children: [
                               Icon(
                                 isLiked ? Iconsax.heart5 : Iconsax.heart,
-                                size: 20,
-                                color: isLiked ? Colors.red : Colors.grey[600],
+                                size: AppSpacing.iconSm,
+                                color: isLiked
+                                    ? Colors.red
+                                    : AppColors.textSecondary,
                               ),
                               const SizedBox(width: 6),
                               Text(
                                 '${news.likeCount}',
                                 style: TextStyle(
-                                  fontSize: 14,
-                                  color: Colors.grey[700],
-                                  fontWeight: FontWeight.w600,
+                                  fontSize: AppTypography.titleSmall,
+                                  color: AppColors.textPrimary,
+                                  fontWeight: AppTypography.semiBold,
                                 ),
                               ),
                             ],
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: AppSpacing.sm),
 
                       // Comment button
                       InkWell(
@@ -292,7 +324,7 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                             ),
                           );
                         },
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: AppSpacing.roundedFull,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
@@ -302,16 +334,16 @@ class _NewsFeedPageState extends State<NewsFeedPage> {
                             children: [
                               Icon(
                                 Iconsax.message,
-                                size: 20,
-                                color: Colors.grey[600],
+                                size: AppSpacing.iconSm,
+                                color: AppColors.textSecondary,
                               ),
                               const SizedBox(width: 6),
                               Text(
                                 '${news.commentCount}',
                                 style: TextStyle(
-                                  fontSize: 14,
-                                  color: Colors.grey[700],
-                                  fontWeight: FontWeight.w600,
+                                  fontSize: AppTypography.titleSmall,
+                                  color: AppColors.textPrimary,
+                                  fontWeight: AppTypography.semiBold,
                                 ),
                               ),
                             ],
