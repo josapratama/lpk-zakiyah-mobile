@@ -1,10 +1,11 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart';
 import '../../../core/providers/language_provider.dart';
+import 'package:lpkzkyh/core/constants/constants.dart';
 
 class ChatBotPage extends StatefulWidget {
   const ChatBotPage({super.key});
@@ -137,10 +138,10 @@ class _ChatBotPageState extends State<ChatBotPage> {
     final lang = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(lang.t('chatbot_title')),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
         actions: [
@@ -165,25 +166,25 @@ class _ChatBotPageState extends State<ChatBotPage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Iconsax.message_question,
-                            size: 64, color: Colors.grey[400]),
-                        const SizedBox(height: 16),
+                            size: 64, color: AppColors.border),
+                        SizedBox(height: AppSpacing.lg),
                         Text(
                           lang.t('ask_anything'),
                           style:
-                              TextStyle(fontSize: 16, color: Colors.grey[600]),
+                              TextStyle(fontSize: AppTypography.titleLarge, color: AppColors.textSecondary),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: AppSpacing.sm),
                         Text(
                           lang.t('start_conversation'),
                           style:
-                              TextStyle(fontSize: 14, color: Colors.grey[500]),
+                              TextStyle(fontSize: AppTypography.titleSmall, color: AppColors.textSecondary),
                         ),
                       ],
                     ),
                   )
                 : ListView.builder(
                     controller: _scrollController,
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     itemCount: _chat.length,
                     itemBuilder: (context, index) {
                       final msg = _chat[index];
@@ -202,8 +203,8 @@ class _ChatBotPageState extends State<ChatBotPage> {
                           ),
                           decoration: BoxDecoration(
                             color:
-                                isUser ? const Color(0xFF4CAF50) : Colors.white,
-                            borderRadius: BorderRadius.circular(16),
+                                isUser ? AppColors.primary : Colors.white,
+                            borderRadius: AppSpacing.roundedLg,
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withValues(alpha: 0.05),
@@ -215,8 +216,8 @@ class _ChatBotPageState extends State<ChatBotPage> {
                           child: Text(
                             message,
                             style: TextStyle(
-                              color: isUser ? Colors.white : Colors.black87,
-                              fontSize: 15,
+                              color: isUser ? Colors.white : AppColors.textPrimary,
+                              fontSize: AppTypography.titleMedium,
                               height: 1.4,
                             ),
                           ),
@@ -227,15 +228,15 @@ class _ChatBotPageState extends State<ChatBotPage> {
           ),
           if (_isLoading)
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Row(
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
+                      color: AppColors.cardBackground,
+                      borderRadius: AppSpacing.roundedLg,
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.05),
@@ -252,14 +253,14 @@ class _ChatBotPageState extends State<ChatBotPage> {
                           height: 16,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Colors.grey[600],
+                            color: AppColors.textSecondary,
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        SizedBox(width: AppSpacing.md),
                         Text(
                           lang.t('ai_typing'),
                           style:
-                              TextStyle(color: Colors.grey[600], fontSize: 14),
+                              TextStyle(color: AppColors.textSecondary, fontSize: AppTypography.titleSmall),
                         ),
                       ],
                     ),
@@ -268,9 +269,9 @@ class _ChatBotPageState extends State<ChatBotPage> {
               ),
             ),
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.cardBackground,
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.05),
@@ -285,7 +286,7 @@ class _ChatBotPageState extends State<ChatBotPage> {
                   Expanded(
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Colors.grey[100],
+                        color: AppColors.backgroundGrey,
                         borderRadius: BorderRadius.circular(25),
                       ),
                       child: TextField(
@@ -302,15 +303,15 @@ class _ChatBotPageState extends State<ChatBotPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: AppSpacing.sm),
                   Container(
                     decoration: const BoxDecoration(
-                      color: Color(0xFF4CAF50),
+                      color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),
                     child: IconButton(
                       icon: const Icon(Iconsax.send_1),
-                      color: Colors.white,
+                      color: AppColors.cardBackground,
                       onPressed: _isLoading ? null : _sendMessage,
                     ),
                   ),
